@@ -275,6 +275,27 @@ nav.tabs .plus svg{stroke:#fff!important;width:28px;height:28px;stroke-width:2.8
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast button{color:var(--y);font-weight:900;padding:6px 8px;flex:none}
 .toast span{padding-right:8px}
+/* MEDALS */
+.md{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-left:4px;flex:none}
+.ph b .md{width:17px;height:17px}
+.medal{margin:0 16px 16px;padding:14px;border-radius:20px;background:var(--card);display:flex;gap:14px;align-items:center}
+.medal>.md{width:54px;height:54px;margin:0}
+.medal .t{flex:1}
+.medal b{display:block;font-size:16px;font-weight:900}
+.medal small{color:var(--mut);font-size:13px;font-weight:600}
+.medal .bar{margin:8px 0 0}
+.medal .bar i{background:var(--mc,var(--bl))}
+.lvl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.lvl span{display:flex;align-items:center;gap:3px;font-size:12px;font-weight:800;color:var(--mut);background:var(--bg);border-radius:9px;padding:3px 8px 3px 4px}
+.lvl span.on{color:var(--ink)}
+.lvl span:not(.on) .md{filter:grayscale(1);opacity:.45}
+.lvl .md{margin:0;width:18px;height:18px}
+.leader{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:0 12px 8px;border-radius:18px;background:var(--card)}
+.leader .n{font:900 18px Nunito,sans-serif;width:22px;text-align:center;color:var(--mut);flex:none}
+.leader .tx{flex:1}
+.leader b{display:block;font-size:15px;font-weight:900}
+.leader small{color:var(--mut);font-size:12.5px;font-weight:600}
+.leader .md{width:30px;height:30px;margin:0}
 .sample{font-size:12.5px;font-weight:600;color:var(--mut);text-align:center;padding:4px 16px 18px}
 .offline{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:50%;transform:translateX(-50%);z-index:7;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;padding:6px 12px;border-radius:10px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -506,6 +527,12 @@ const AVC=['#006bdd','#008a00','#c98a00','#111111','#0089a8','#6b4fe0','#d6336c'
 const avColor=u=>AVC[[...String(u)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
 const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'?';
 const VOTES_NEEDED=5;
+/* medaglie: numero di post proposti (eventi, proposte, uscite) */
+const MEDALS=[{k:'gold',l:'Oro',min:6,c:'#e8a800',c2:'#ffd54a'},{k:'silver',l:'Argento',min:3,c:'#8e99a8',c2:'#dfe5ec'},{k:'bronze',l:'Bronzo',min:1,c:'#b0652a',c2:'#e9a66b'}];
+const postCount=u=>S.posts.filter(p=>p.author===u).length;
+const medalOf=u=>{const n=postCount(u);return MEDALS.find(m=>n>=m.min)||null};
+const medalSVG=(m,lbl)=>`<svg class="md" viewBox="0 0 24 24" ${lbl?`role="img" aria-label="Medaglia ${m.l}"`:'aria-hidden="true"'}><path d="M7 1h4l2 7H9z" fill="#006bdd"/><path d="M13 1h4l-2 7h-4z" fill="#00b000"/><circle cx="12" cy="15" r="7.5" fill="${m.c}"/><circle cx="12" cy="15" r="5.3" fill="${m.c2}"/><path d="m12 11.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="${m.c}"/></svg>`;
+const medalTag=u=>{const m=medalOf(u);return m?medalSVG(m,true):''};
 const KEY='fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=2;
 /* tratti arrotondati come nel logo, da usare come decorazione */
 const PIPES=(c,o)=>`<g fill="none" stroke="${c}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"><path d="M250 -30v90a30 30 0 0 0 30 30h150"/><path d="M430 190H330a30 30 0 0 0-30 30v40a30 30 0 0 0 30 30h40"/><path d="M-30 300h80a30 30 0 0 1 30 30v60"/></g>`;
@@ -537,6 +564,11 @@ function seed(){
     {type:'proposta',author:'sara_l',title:'Open mic di Natale',text:'Una serata libera per chi suona, canta o recita. Cerchiamo un locale o la sala del Comune.',date:addD(20),time:'21:00',place:'Da definire',cat:'musica',likes:['giulia_f','marco.m','fede_g','ale_c','demo'],votes:['giulia_f','fede_g'],going:[],comments:[c('fede_g','Porto la chitarra',40)],ts:now-48*H},
     {type:'evento',author:'giulia_f',title:'Raccolta alimentare natalizia',text:'Banchetto davanti alla Chiesa Madre per raccogliere beni per le famiglie in difficoltà. Cerchiamo volontari a turni di 2 ore.',date:addD(9),time:'10:00',place:'Chiesa Madre',cat:'volontariato',likes:['ale_c','sara_l'],votes:[],going:['ale_c'],comments:[],ts:now-60*H},
     {type:'proposta',author:'fede_g',title:'Laboratorio di fotografia con lo smartphone',text:'Tre incontri per imparare a fare foto migliori dei vicoli e dei panorami di Gangi. Poi mostra finale!',date:'',time:'',place:'Biblioteca comunale',cat:'cultura',likes:['sara_l'],votes:['sara_l','giulia_f','marco.m','ale_c','demo'],going:[],comments:[],ts:now-72*H},
+    {type:'evento',author:'giulia_f',title:'Festa d\'autunno con castagne',text:'Caldarroste, vino novello per i maggiorenni e musica popolare.',date:addD(-20),time:'18:00',place:'Piazza del Popolo',cat:'festa',likes:['sara_l','marco.m','ale_c'],votes:[],going:['sara_l','marco.m','ale_c','fede_g'],comments:[],ts:now-30*24*H},
+    {type:'uscita',author:'giulia_f',title:'Visita alle Petralie',text:'Giro dei borghi vicini con pranzo insieme.',date:addD(-35),time:'09:00',place:'Piazza San Paolo',cat:'cultura',likes:['fede_g'],votes:[],going:['fede_g','ale_c'],comments:[],ts:now-45*24*H},
+    {type:'evento',author:'giulia_f',title:'Assemblea del Forum',text:'Bilancio delle attività e nuove idee per l\'inverno.',date:addD(-12),time:'19:00',place:'Biblioteca comunale',cat:'volontariato',likes:['marco.m','sara_l'],votes:[],going:['marco.m','sara_l','ale_c'],comments:[],ts:now-18*24*H},
+    {type:'evento',author:'giulia_f',title:'Pulizia del parco',text:'Guanti e sacchi forniti dal Comune.',date:addD(-50),time:'09:30',place:'Villa comunale',cat:'natura',likes:['ale_c'],votes:[],going:['ale_c','marco.m'],comments:[],ts:now-60*24*H},
+    {type:'evento',author:'sara_l',title:'Concerto acustico in biblioteca',text:'Tre band del paese, ingresso libero.',date:addD(-8),time:'21:00',place:'Biblioteca comunale',cat:'musica',likes:['giulia_f','fede_g'],votes:[],going:['giulia_f','fede_g'],comments:[],ts:now-15*24*H},
     {type:'evento',author:'sara_l',title:'Capodanno dei giovani',text:'Musica, buffet condiviso e brindisi a mezzanotte. Contributo spese 10 euro.',date:addD(31),time:'21:30',place:'Sala polivalente',cat:'festa',likes:['giulia_f','marco.m','ale_c','fede_g'],votes:[],going:['giulia_f','marco.m','fede_g','ale_c'],comments:[],ts:now-90*H}
   ].map(p=>({id:uid(),img:'',promoted:false,edited:0,...p}));
   const acts=[];
@@ -636,7 +668,7 @@ function postHTML(p){
   const gl=inCal(p)&&!past?`<a class="gcal" href="${esc(gcal(p))}" target="_blank" rel="noopener noreferrer">${ic(P.ext)}Aggiungi a Google Calendar</a>`:'';
   const cn=p.comments.length,fg=img?'#ffffff':T.fg;
   return `<article class="post" id="post-${p.id}" aria-labelledby="t-${p.id}">
-  <div class="ph">${avatar(p.author)}<div class="who"><b>${esc(u.name)}</b><small>@${esc(p.author)} · ${ago(p.ts)}</small></div><span class="tag" style="background:${T.bg};color:${T.fg}">${T.l}</span><button type="button" class="ib" data-a="menu" data-id="${p.id}" aria-label="Opzioni post">${ic(P.dots)}</button></div>
+  <div class="ph">${avatar(p.author)}<div class="who"><b>${esc(u.name)}${medalTag(p.author)}</b><small>@${esc(p.author)} · ${ago(p.ts)}</small></div><span class="tag" style="background:${T.bg};color:${T.fg}">${T.l}</span><button type="button" class="ib" data-a="menu" data-id="${p.id}" aria-label="Opzioni post">${ic(P.dots)}</button></div>
   <div class="cover ${fg==='#111111'?'lt':''}" data-dbl="${p.id}" style="color:${fg}">${cover(p)}<h2 id="t-${p.id}">${esc(p.title)}</h2>${meta?`<div class="meta">${meta}</div>`:''}<svg class="heart" viewBox="0 0 24 24" aria-hidden="true">${P.heart}</svg></div>
   <div class="acts"><button type="button" class="ib" data-a="like" data-id="${p.id}" aria-pressed="${liked}" aria-label="Mi piace">${ic(P.heart)}</button><button type="button" class="ib" data-a="com" data-id="${p.id}" aria-label="Commenti (${cn})">${ic(P.chat)}</button><button type="button" class="ib" data-a="share" data-id="${p.id}" aria-label="Condividi">${ic(P.send)}</button><span class="sp"></span>
   ${p.type!=='proposta'?`<button type="button" class="go" data-a="going" data-id="${p.id}" aria-pressed="${going}" ${past?'disabled':''}>${ic(going?P.check:P.hand)}${going?'Partecipo':'Partecipa'} · ${p.going.length}</button>`:''}</div>
@@ -685,7 +717,8 @@ function vExplore(){
   <div id="exMain" ${res?'hidden':''}>
   <div class="hero"><svg class="pp" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.16)}</svg><h3>Hai un'idea per Gangi?</h3><p>Proponila: se raggiunge ${VOTES_NEEDED} adesioni diventa un evento nel calendario di tutti.</p><button type="button" class="btn" data-a="new" data-id="proposta">Proponi un'idea</button></div>
   <div class="sec" style="padding-top:4px"><h3>Classifica proposte</h3><small>per adesioni</small></div>
-  <div>${pr.map((p,i)=>rowHTML(p,i)).join('')||'<div class="empty">Nessuna proposta ancora.</div>'}</div></div>`;
+  <div>${pr.map((p,i)=>rowHTML(p,i)).join('')||'<div class="empty">Nessuna proposta ancora.</div>'}</div>
+  <div class="sec" style="padding-top:14px"><h3>Chi propone di più</h3><small>medaglie</small></div>${leaders()}</div>`;
 }
 function vCal(){
   const y=calM.getFullYear(),mo=calM.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,start=new Date(y,mo,1-first),t=today(),m=me(),now=new Date();
@@ -707,13 +740,24 @@ function vCal(){
   <div class="sec" style="padding-top:8px"><h3>Prossimi appuntamenti</h3></div>
   ${next.map(row).join('')||'<div class="empty">Nessun appuntamento in arrivo.</div>'}`;
 }
+function medalCard(u){
+  const n=postCount(u),m=medalOf(u),asc=[...MEDALS].reverse(),next=asc.find(x=>n<x.min);
+  const prev=m?m.min:0,pc=next?Math.round(n/next.min*100):100;
+  const head=m?`Medaglia ${m.l}`:'Nessuna medaglia ancora',sub=next?`${plur(n,'post proposto','post proposti')} · ancora ${next.min-n} per ${next.k==='gold'?"l'":'il '}${next.l}`:`${plur(n,'post proposto','post proposti')} · livello massimo raggiunto!`;
+  return `<div class="medal" style="--mc:${(m||MEDALS[2]).c}">${m?medalSVG(m):`<svg class="md" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="7.5" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 3"/></svg>`}<div class="t"><b>${head}</b><small>${sub}</small><div class="bar" role="progressbar" aria-label="Progresso verso la prossima medaglia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div>
+  <div class="lvl">${asc.map(x=>`<span class="${n>=x.min?'on':''}">${medalSVG(x)}${x.l} ${x.min}+</span>`).join('')}</div></div></div>`;
+}
+function leaders(){
+  const L=Object.keys(S.users).map(u=>({u,n:postCount(u)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||a.u.localeCompare(b.u)).slice(0,5);
+  return L.map((x,i)=>{const m=medalOf(x.u);return`<div class="leader"><span class="n">${i+1}</span>${avatar(x.u)}<span class="tx"><b>${esc(S.users[x.u].name)}</b><small>@${esc(x.u)} · ${plur(x.n,'post proposto','post proposti')}</small></span>${m?medalSVG(m,true):''}</div>`}).join('')||'<div class="empty">Ancora nessun proponente.</div>';
+}
 function vProfile(){
   const m=me(),u=S.users[m],mine=S.posts.filter(p=>p.author===m).sort((a,b)=>b.ts-a.ts),joined=S.posts.filter(p=>p.author!==m&&(p.going.includes(m)||p.votes.includes(m))).sort((a,b)=>(a.date||'z').localeCompare(b.date||'z'));
   const likes=mine.reduce((a,p)=>a+p.likes.length,0),list=ptab==='mine'?mine:joined;
   const grid=list.length?`<div class="pgrid">${list.map(p=>{const im=bgImg(p.img),T=TYPES[p.type];return`<button type="button" class="${im?'phb':''}" data-a="goto" data-id="${p.id}" style="background-color:${T.bg};color:${im?'#fff':T.fg};${im}">${ic(P[T.ic])}<span>${esc(p.title)}</span></button>`}).join('')}</div>`:
     `<div class="empty">${ic(P.star)}<br>${ptab==='mine'?'Non hai ancora pubblicato nulla.':'Non partecipi ancora a nessun evento.'}<br>${ptab==='mine'?'<button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="new" data-id="proposta">Pubblica la tua prima idea</button>':''}</div>`;
   return `<h2 class="sr">Il tuo profilo</h2><div class="pf"><div class="big">${avatar(m)}<button type="button" class="cam" data-a="edit" aria-label="Cambia foto profilo">${ic(P.cam)}</button></div><div class="stats"><div><b>${mine.length}</b><small>Post</small></div><div><b>${joined.length}</b><small>Adesioni</small></div><div><b>${likes}</b><small>Mi piace</small></div></div></div>
-  <div class="bio"><b>${esc(u.name)}</b><p>@${esc(m)}</p>${u.bio?`<p style="color:var(--ink)">${esc(u.bio)}</p>`:''}</div>
+  <div class="bio"><b>${esc(u.name)}${medalTag(m)}</b><p>@${esc(m)}</p>${u.bio?`<p style="color:var(--ink)">${esc(u.bio)}</p>`:''}</div>${medalCard(m)}
   <div class="pbtns"><button type="button" class="btn ghost" data-a="edit">${ic(P.edit)}Modifica</button><button type="button" class="btn ghost" data-a="logout">${ic(P.logout)}Esci</button></div>
   ${PWA&&!standalone()?`<div style="padding:0 16px 16px"><button type="button" class="btn ghost" data-a="install">${ic(P.dl)}Installa l'app sul telefono</button></div>`:''}
   <div class="ptabs" role="tablist"><button type="button" role="tab" data-a="ptab" data-id="mine" aria-selected="${ptab==='mine'}">I miei post</button><button type="button" role="tab" data-a="ptab" data-id="joined" aria-selected="${ptab==='joined'}">Partecipo</button></div>${grid}`;
@@ -848,15 +892,16 @@ $('#cForm').addEventListener('submit',e=>{e.preventDefault();
     closeSheet(true);render(true);toast('Post aggiornato');return;
   }
   const m=me(),p={id:uid(),type:cType,author:m,title:t,text:x,date:d,time:tm,place:pl,cat:cCat,img:cImg,likes:[],votes:cType==='proposta'?[m]:[],going:cType!=='proposta'?[m]:[],comments:[],ts:Date.now(),promoted:false,edited:0};
-  S.posts.push(p);
+  const before=medalOf(m);S.posts.push(p);
   if(!save()){S.posts.pop();return}
-  closeSheet(true);filter='tutti';go('feed');vib(15);toast(cType==='proposta'?'Proposta pubblicata':'Aggiunto al calendario condiviso');
+  const after=medalOf(m);closeSheet(true);filter='tutti';go('feed');
+  if(after&&after!==before){vib([15,40,15,40,15]);toast(`Nuova medaglia: ${after.l}!`)}else{vib(15);toast(cType==='proposta'?'Proposta pubblicata':'Aggiunto al calendario condiviso')}
 });
 
 /* ================= COMMENTS ================= */
 let curPost=null;
 function openCom(id,from){curPost=byId(id);if(!curPost)return;$('#comHd').textContent='Commenti';drawCom();openSheet('#sCom',from)}
-function drawCom(){const p=curPost,m=me();$('#comList').innerHTML=p.comments.length?p.comments.map(c=>`<div class="cm">${avatar(c.u,34)}<div class="t"><p><b>@${esc(c.u)}</b> ${esc(c.t)}</p><small>${ago(c.ts)}</small></div>${c.u===m||p.author===m?`<button type="button" class="ib" data-del="${esc(c.id)}" aria-label="Elimina commento">${ic(P.trash)}</button>`:''}</div>`).join(''):'<div class="empty">Nessun commento. Scrivi il primo!</div>'}
+function drawCom(){const p=curPost,m=me();$('#comList').innerHTML=p.comments.length?p.comments.map(c=>`<div class="cm">${avatar(c.u,34)}<div class="t"><p><b>@${esc(c.u)}</b>${medalTag(c.u)} ${esc(c.t)}</p><small>${ago(c.ts)}</small></div>${c.u===m||p.author===m?`<button type="button" class="ib" data-del="${esc(c.id)}" aria-label="Elimina commento">${ic(P.trash)}</button>`:''}</div>`).join(''):'<div class="empty">Nessun commento. Scrivi il primo!</div>'}
 $('#comList').onclick=e=>{const b=e.target.closest('[data-del]');if(!b||!curPost)return;const p=curPost,i=p.comments.findIndex(c=>c.id===b.dataset.del);if(i<0)return;const [c]=p.comments.splice(i,1);save();drawCom();refreshPost(p.id);
   toast('Commento eliminato',{label:'Annulla',fn:()=>{p.comments.splice(i,0,c);save();if(curPost===p)drawCom();refreshPost(p.id)}})};
 $('#comForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#comIn').value.trim();if(!v||!curPost)return;
