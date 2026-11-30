@@ -1,7 +1,7 @@
 {
- "name": "Forum Giovani Gangi",
- "short_name": "Forum Giovani",
- "description": "Proposte, eventi, uscite e calendario condiviso del Forum Giovani Gangi",
+ "name": "MadonieLink",
+ "short_name": "MadonieLink",
+ "description": "Proposte, eventi, uscite e calendario condiviso per i giovani delle Madonie",
  "id": "./",
  "start_url": "./",
  "scope": "./",
