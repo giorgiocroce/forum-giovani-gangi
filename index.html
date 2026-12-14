@@ -428,6 +428,69 @@ select{font:700 14.5px Nunito,system-ui,sans-serif;width:100%;min-height:46px;bo
 .check{justify-content:flex-start}
 .job .go:not([aria-pressed=true]),.lrow .go,.ntc .go{background:var(--bg)}
 .segx button{font-size:13.5px;line-height:1.1;text-align:center}
+/* v5: fluidità e home */
+main{view-transition-name:main}
+header.top{view-transition-name:hdr;border-bottom-color:transparent;transition:border-color .25s,box-shadow .25s}
+header.top.sc{border-bottom-color:var(--line);box-shadow:0 8px 24px -20px rgba(0,0,0,.5)}
+nav.tabs{view-transition-name:tabs}
+::view-transition-old(main),::view-transition-new(main){animation-duration:.36s;animation-timing-function:cubic-bezier(.2,.9,.3,1);animation-fill-mode:both}
+html[data-dir=fwd]::view-transition-old(main){animation-name:vOutL}
+html[data-dir=fwd]::view-transition-new(main){animation-name:vInR}
+html[data-dir=back]::view-transition-old(main){animation-name:vOutR}
+html[data-dir=back]::view-transition-new(main){animation-name:vInL}
+::view-transition-old(hdr),::view-transition-new(hdr){animation-duration:.2s}
+@keyframes vInR{from{transform:translateX(34%);opacity:0}}
+@keyframes vOutL{to{transform:translateX(-16%);opacity:0}}
+@keyframes vInL{from{transform:translateX(-16%);opacity:0}}
+@keyframes vOutR{to{transform:translateX(34%);opacity:0}}
+html.vt .view,html[data-dir=none] .view{animation:none}
+.view.in-fwd{animation:vInR .36s var(--ease) both}
+.view.in-back{animation:vInL .36s var(--ease) both}
+.rise{animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+main{scroll-behavior:auto;-webkit-overflow-scrolling:touch}
+.rest,.lrow,.evrow,.prow,.job,.area,.rank{transition:transform .18s var(--ease)}
+.rest:active,.lrow:active,.evrow:active,.prow:active,.rank:active{transform:scale(.975)}
+.hh{position:relative;margin:6px 12px 4px;border-radius:30px;overflow:hidden;padding:16px 20px 104px;background:linear-gradient(180deg,light-dark(#dff0ff,#13233d),light-dark(#f4faff,#0f1a2c));isolation:isolate}
+.hh .hhbg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;will-change:transform}
+.hh h2{font-size:clamp(29px,8.4vw,38px);margin-top:4px}
+.hdate{margin:12px 0 0;font-weight:800;font-size:13px;text-transform:capitalize;color:var(--mut)}
+.hsub{margin:6px 0 0;font-weight:700;font-size:15px;color:var(--mut);max-width:26ch}
+.townbtn,.minetag{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px 0 9px;border-radius:18px;background:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));color:var(--ink);font-weight:900;font-size:14px;box-shadow:0 6px 16px -8px rgba(0,0,0,.3)}
+.townbtn svg,.minetag svg{width:17px;height:17px}
+.minetag{background:var(--gr);color:#fff}
+.bh{padding-bottom:110px}
+.bst{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.bst span{background:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));border-radius:14px;padding:6px 10px;font-weight:700;font-size:12px;color:var(--mut);text-align:center;min-width:62px}
+.bst b{display:block;font:900 19px/1.1 Nunito,sans-serif;color:var(--ink)}
+.hl{display:flex;gap:10px;overflow-x:auto;padding:0 12px 8px;scroll-snap-type:x mandatory;scroll-padding:0 12px;scrollbar-width:none;overscroll-behavior-x:contain}
+.hl::-webkit-scrollbar{display:none}
+.hlc{flex:none;width:min(68vw,250px);min-height:156px;border-radius:24px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;text-align:left;position:relative;overflow:hidden;isolation:isolate;scroll-snap-align:start;transition:transform .18s var(--ease);box-shadow:0 12px 24px -18px rgba(0,0,0,.6)}
+.hlc:active{transform:scale(.96)}
+.hlc>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hlc small{font-weight:900;font-size:12.5px;opacity:.85;display:flex;gap:4px;align-items:center}
+.hlc b{font:900 19px/1.12 Nunito,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hlc span{display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px;opacity:.92}
+.hlc svg.i{width:15px;height:15px}
+.hlc.urg{background:var(--red);color:#fff}
+.mapcard{margin:0 12px;border-radius:26px;overflow:hidden;background:var(--card)}
+.mapcard.small{margin-top:12px}
+.map{display:block;width:100%;height:auto}
+.map .land{fill:light-dark(#eef7ea,#132017)}
+.map .sea{fill:light-dark(#cfe6ff,#10284a)}
+.map .seat{font:italic 800 10px Nunito,sans-serif;fill:light-dark(#3a6ea8,#7fb0ec);text-anchor:middle}
+.map .ridge{stroke:light-dark(#c3e2b9,#2b4a30);stroke-width:6}
+.map .peak{font:700 9px Nunito,sans-serif;fill:var(--mut);text-anchor:middle}
+.pin{cursor:pointer;outline:none}
+.pin .dot{fill:var(--ink);stroke:light-dark(#eef7ea,#132017);stroke-width:2.5}
+.pin.mine .dot{fill:var(--bl)}
+.pin.act .dot{fill:var(--gr)}
+.pin .cnt{font:900 9.5px Nunito,sans-serif;fill:var(--bg);text-anchor:middle;pointer-events:none}
+.pin .lb{font:800 11px Nunito,sans-serif;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:light-dark(#eef7ea,#132017);stroke-width:3px}
+.pin .pulse{fill:var(--y);animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.pin:focus-visible .dot{stroke:var(--bl);stroke-width:4}
+.more2{color:var(--blink);font-weight:900;font-size:14px;min-height:36px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:700px){.cover{aspect-ratio:16/11}}
 </style>
@@ -1094,12 +1157,6 @@ function secSub(v){
   }
   return '';
 }
-function vMenu(){
-  const m=me();
-  return `${installCard()}<div class="hi"><h2>Ciao ${esc(S.users[m].name.split(' ')[0])}</h2><p>Cosa cerchi oggi sulle Madonie?</p></div>
-  <nav class="areas" aria-label="Sezioni">${SECS.map(([v,l,i,bg,fg])=>`<button type="button" class="area" data-a="open" data-id="${v}" style="background:${bg};color:${fg}"><svg class="bg" viewBox="0 0 400 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.18)}</svg><span class="big" style="${fg==='#111'?'background:rgba(255,255,255,.4)':''}">${ic(P[i])}</span><span class="tx"><b>${l}</b><small>${secSub(v)}</small></span><span class="chev">${ic(P.right)}</span></button>`).join('')}</nav>
-  <button type="button" class="prow" data-a="open" data-id="profile" style="margin-top:6px">${avatar(m)}<span class="tx"><b>Il tuo profilo</b><small>Post, prenotazioni, biglietti e candidature</small></span>${ic(P.right)}</button>`;
-}
 function vIdee(){
   const pr=S.posts.filter(p=>p.type==='proposta').sort((a,b)=>(a.promoted-b.promoted)||b.votes.length-a.votes.length||b.likes.length-a.likes.length);
   return `<div class="sec"><h2>Idee</h2></div><div class="hero"><svg class="pp" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.16)}</svg><h3>Hai un'idea per Gangi?</h3><p>Proponila: se raggiunge ${VOTES_NEEDED} adesioni diventa un evento nel calendario di tutti.</p><button type="button" class="btn" data-a="new" data-id="proposta">Proponi un'idea</button></div>
@@ -1149,13 +1206,14 @@ function vProfile(){
   ${PWA&&!standalone()?`<div style="padding:0 16px 16px"><button type="button" class="btn ghost" data-a="install">${ic(P.dl)}Installa l'app sul telefono</button></div>`:''}
   <div class="ptabs" role="tablist"><button type="button" role="tab" data-a="ptab" data-id="mine" aria-selected="${ptab==='mine'}">Post</button><button type="button" role="tab" data-a="ptab" data-id="joined" aria-selected="${ptab==='joined'}">Eventi</button><button type="button" role="tab" data-a="ptab" data-id="pren" aria-selected="${ptab==='pren'}">Prenotazioni</button><button type="button" role="tab" data-a="ptab" data-id="lavoro" aria-selected="${ptab==='lavoro'}">Lavoro</button></div>${grid}`;
 }
-const VIEWS={menu:[vMenu,'MadonieLink'],feed:[vFeed,'Eventi'],idee:[vIdee,'Eventi'],cal:[vCal,'Eventi'],profile:[vProfile,'Profilo'],sport:[vSport,'Sport e tempo libero'],food:[vFood,'Food & Drink'],lavoro:[vJobs,'Job'],stay:[vStay,'Strutture ricettive'],mob:[vMob,'Mobilità'],edu:[vEdu,'Formazione'],avvisi:[vAvvisi,'Avvisi e info'],cerca:[vCerca,'Cerca']};
+const VIEWS={menu:[vMenu,'MadonieLink'],feed:[vFeed,'Eventi'],idee:[vIdee,'Eventi'],cal:[vCal,'Eventi'],profile:[vProfile,'Profilo'],sport:[vSport,'Sport e tempo libero'],food:[vFood,'Food & Drink'],lavoro:[vJobs,'Job'],stay:[vStay,'Strutture ricettive'],mob:[vMob,'Mobilità'],edu:[vEdu,'Formazione'],avvisi:[vAvvisi,'Avvisi e info'],borgo:[vBorgo,'Il borgo'],cerca:[vCerca,'Cerca']};
 const EVENTI=['feed','idee','cal','profile'];
 function render(keep){
   if(!me())return;
   const mn=$('#main'),st=mn.scrollTop;
-  mn.innerHTML=`<div class="view"${keep?' style="animation:none"':''}>${VIEWS[view][0]()}</div>`;
-  if(keep)mn.scrollTop=st;
+  const dir=document.documentElement.dataset.dir||'fade';
+  mn.innerHTML=`<div class="view${keep?'':' in-'+dir}"${keep?' style="animation:none"':''}>${VIEWS[view][0]()}</div>`;
+  if(keep)mn.scrollTop=st;else stagger();
   const q=$('#q');if(q)q.addEventListener('input',onSearch);
   badge();
 }
@@ -1169,13 +1227,23 @@ function refreshPost(id){
 let sTimer;
 function onSearch(e){query=e.target.value;clearTimeout(sTimer);sTimer=setTimeout(()=>{const q=query.trim().toLowerCase(),box=$('#exRes'),main=$('#exMain');if(!box)return;
   if(!q){box.innerHTML='';main.hidden=false;return}box.innerHTML=resAll(q);main.hidden=true},150)}
+let menuScroll=0;
 function go(v,opts={}){
   if(v==='explore')v='idee';if(v==='ristoranti')v='food';
-  if(!VIEWS[v])v='menu';view=v;
-  const ev=EVENTI.includes(v);$('#tabs').hidden=!ev;$('#main').classList.toggle('notabs',!ev);
-  $('#bBack').hidden=v==='menu';$('#hMark').hidden=v!=='menu';
-  $$('#tabs [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  $('#hTitle').textContent=VIEWS[v][1];render();$('#main').scrollTop=0;
+  if(!VIEWS[v])v='menu';
+  const prev=view,mn=$('#main');if(v==='borgo'&&prev!=='borgo')lastFrom=prev;if(prev==='menu')menuScroll=mn.scrollTop;
+  const dir=prev===v?'fade':DEPTH(v)>DEPTH(prev)?'fwd':DEPTH(v)<DEPTH(prev)?'back':'fade';
+  const apply=()=>{
+    view=v;const ev=EVENTI.includes(v);$('#tabs').hidden=!ev;mn.classList.toggle('notabs',!ev);
+    $('#bBack').hidden=v==='menu';$('#hMark').hidden=v!=='menu';
+    $$('#tabs [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+    $('#hTitle').textContent=v==='borgo'?BORGO:VIEWS[v][1];render();mn.scrollTop=v==='menu'&&dir==='back'?menuScroll:0;$('header.top').classList.toggle('sc',mn.scrollTop>6);
+  };
+  document.documentElement.dataset.dir=opts.noAnim?'none':dir;
+  if(document.startViewTransition&&!reduced()&&!opts.noAnim&&me()&&!$('#app').hidden){
+    document.documentElement.classList.add('vt');
+    try{const t=document.startViewTransition(apply);t.finished.finally(()=>document.documentElement.classList.remove('vt'))}catch(e){document.documentElement.classList.remove('vt');apply()}
+  }else apply();
   if(!opts.noHash){try{if(location.hash!=='#'+v)history.replaceState(history.state,'','#'+v)}catch(e){}}
 }
 
@@ -1617,6 +1685,7 @@ $('#gBd').addEventListener('click',e=>{
     case'co-back':DR&&DR.back&&DR.back();break;
     case'toorders':closeSheet(true);ptab='pren';go('profile');break;
     case'close':closeSheet();break;
+    case'settown':setTown(id);closeSheet(true);render(true);break;
     case'ocancel':{const o=S.orders.find(z=>z.id===id);if(!o)break;const prev=o.st;o.st='Annullato';if(!save()){o.st=prev;break}setGen(KIND[o.kind]?KIND[o.kind][0]:'Prenotazione',okHTML(o,true));render(true);toast('Prenotazione annullata');break}
     case'unapply':{const i=S.apps.findIndex(a=>a.jid===id&&a.u===me());if(i>=0){S.apps.splice(i,1);save();closeSheet(true);render(true);toast('Candidatura ritirata')}break}
   }
@@ -1659,6 +1728,107 @@ $('#gBd').addEventListener('submit',e=>{
     S.msgs.push({id:uid(),from:m,to:f.dataset.to,t,ts:Date.now()});if(!save()){S.msgs.pop();return}closeSheet(true);vib(15);toast('Messaggio inviato a @'+f.dataset.to)}
 });
 
+/* ================= HOME v5: saluto, da non perdere, mappa dei borghi ================= */
+const MAPXY={'Cefalù':[176,36],'Collesano':[62,92],'Isnello':[128,100],'Castelbuono':[222,92],'Piano Battaglia':[140,154],'Polizzi Generosa':[58,196],'Geraci Siculo':[272,152],'Petralia Sottana':[160,212],'Petralia Soprana':[218,244],'Castellana Sicula':[92,258],'Gangi':[310,226]};
+const myTown=()=>{const u=S.users[me()];return u&&TOWNS.includes(u.town)?u.town:'Gangi'};
+function greet(){const h=new Date().getHours();return h<5?'Buonanotte':h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'}
+function townStats(t){
+  const td=today(),wk=addD(7);
+  return{ev:S.posts.filter(p=>p.town===t&&inCal(p)&&p.date>=td).length,week:S.posts.filter(p=>p.town===t&&inCal(p)&&p.date>=td&&p.date<=wk).length,
+    food:S.places.filter(x=>x.sec==='food'&&x.town===t).length,stay:S.places.filter(x=>x.sec==='stay'&&x.town===t).length,
+    sport:S.places.filter(x=>x.sec==='sport'&&x.town===t).length+S.matches.filter(x=>x.town===t&&x.date>=td).length,
+    av:S.notices.filter(n=>n.town===t).length};
+}
+const MTNS=`<g transform="translate(0 52)"><path d="M0 150 60 96 104 128 160 70 214 118 262 84 330 140 400 104V220H0z" fill="#00b000" opacity=".9"/><path d="M0 178 74 132 128 160 196 112 268 158 330 126 400 160V220H0z" fill="#006bdd"/><path d="M0 204 90 172 170 196 250 168 330 192 400 178V220H0z" fill="#004fa8" opacity=".55"/></g>`;
+function hlCards(){
+  const td=today(),wk=addD(7),t=myTown(),out=[];
+  const ev=S.posts.filter(p=>inCal(p)&&p.date>=td&&p.date<=wk).sort((a,b)=>((b.town===t)-(a.town===t))||(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
+  ev.forEach(p=>{const T=TYPES[p.type];out.push(`<button type="button" class="hlc" data-a="goto" data-id="${p.id}" style="background:${T.bg};color:${T.fg}"><svg viewBox="0 0 240 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES(T.fg==='#111111'?'#ffffff':'#ffffff',.22)}</svg><small>${p.date===td?'Oggi':esc(fmtD(p.date))} · ${esc(p.time||'')}</small><b>${esc(p.title)}</b><span>${ic(P.pin)}${esc(p.town)}${p.tix?` · ${p.tix.price?eur(p.tix.price):'gratis'}`:''}</span></button>`)});
+  S.matches.filter(x=>x.date>=td&&x.players.length+(x.ext||0)<x.need&&!x.players.includes(me())).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,2).forEach((x,i)=>{
+    out.splice(Math.min(out.length,1+i*2),0,`<button type="button" class="hlc" data-a="hlmatch" style="background:#111;color:#fff"><svg viewBox="0 0 240 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.14)}</svg><small>Cercano giocatori</small><b>${esc(x.sport)}: mancano ${x.need-x.players.length-(x.ext||0)}</b><span>${ic(P.pin)}${esc(x.town)} · ${esc(fmtD(x.date))}</span></button>`)});
+  const u=S.notices.filter(n=>n.urgent).sort((a,b)=>b.ts-a.ts)[0];
+  if(u)out.unshift(`<button type="button" class="hlc urg" data-a="open" data-id="avvisi"><small>${ic(P.mega)}Avviso urgente</small><b>${esc(u.title)}</b><span>${esc(u.town==='Madonie'?'Tutte le Madonie':u.town)} · ${ago(u.ts)}</span></button>`);
+  const of=S.places.filter(x=>x.offer&&x.sec==='food').sort((a,b)=>(b.town===t)-(a.town===t))[0];
+  if(of)out.push(`<button type="button" class="hlc" data-a="place" data-id="${of.id}" style="background:#ffbe00;color:#111"><svg viewBox="0 0 240 150" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.3)}</svg><small>Offerta</small><b>${esc(of.offer)}</b><span>${esc(of.name)} · ${esc(of.town)}</span></button>`);
+  return out.join('');
+}
+function mapSVG(sel){
+  const t=myTown();
+  return `<svg class="map" viewBox="0 0 360 290" role="group" aria-label="Mappa dei borghi delle Madonie">
+  <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f7e9"/><stop offset="1" stop-color="#f6fbf2"/></linearGradient></defs>
+  <rect width="360" height="290" rx="22" class="land"/>
+  <path class="sea" d="M0 22Q0 0 22 0H338Q360 0 360 22V44C330 52 300 38 270 48S210 62 180 54 120 40 90 52 30 60 0 50z"/>
+  <text x="300" y="24" class="seat">Mar Tirreno</text>
+  <g class="ridge" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M96 150 120 124 140 140 164 112 190 138" /><path d="M40 238 66 214 84 228 104 206 126 230"/><path d="M236 196 258 176 276 190 296 168 320 190"/></g>
+  
+  ${Object.entries(MAPXY).map(([n,[x,y]])=>{const st=townStats(n),hot=st.week>0,mine=n===t,act=n===sel;
+    return `<g class="pin ${mine?'mine':''} ${act?'act':''}" role="button" tabindex="0" data-a="borgo" data-id="${esc(n)}" aria-label="${esc(n)}: ${plur(st.ev,'evento','eventi')} in arrivo" transform="translate(${x} ${y})"><rect x="-36" y="-16" width="72" height="46" fill="transparent"/>${hot?'<circle r="13" class="pulse"/>':''}<circle r="${mine?10:8}" class="dot"/>${st.ev?`<text y="3.6" class="cnt">${st.ev}</text>`:''}<text y="${mine?24:22}" class="lb">${esc(n)}</text></g>`}).join('')}
+  </svg>`;
+}
+function vMenu(){
+  const m=me(),t=myTown(),st=townStats(t),hl=hlCards();
+  return `${installCard()}<section class="hh"><svg class="hhbg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="318" cy="66" r="30" fill="#ffbe00"/>${MTNS}</svg>
+  <button type="button" class="townbtn" data-a="town" aria-label="Il tuo paese: ${esc(t)}. Cambia">${ic(P.pin)}${esc(t)}${ic('<path d="m6 9 6 6 6-6"/>')}</button>
+  <p class="hdate">${esc(new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</p>
+  <h2>${greet()}, ${esc(S.users[m].name.split(' ')[0])}</h2>
+  <p class="hsub">${st.week?`${plur(st.week,'evento','eventi')} questa settimana a ${esc(t)}`:`Scopri cosa succede sulle Madonie`}</p></section>
+  ${hl?`<div class="sec"><h3>Da non perdere</h3><small>prossimi 7 giorni</small></div><div class="hl" role="list">${hl}</div>`:''}
+  <div class="sec"><h3>Sezioni</h3></div>
+  <nav class="areas" aria-label="Sezioni">${SECS.map(([v,l,i,bg,fg])=>`<button type="button" class="area" data-a="open" data-id="${v}" style="background:${bg};color:${fg}"><svg class="bg" viewBox="0 0 400 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.18)}</svg><span class="big" style="${fg==='#111'?'background:rgba(255,255,255,.4)':''}">${ic(P[i])}</span><span class="tx"><b>${l}</b><small>${secSub(v)}</small></span><span class="chev">${ic(P.right)}</span></button>`).join('')}</nav>
+  <div class="sec"><h3>I borghi delle Madonie</h3><small>tocca un paese</small></div>
+  <div class="mapcard">${mapSVG()}</div>
+  <button type="button" class="prow" data-a="open" data-id="profile" style="margin-top:12px">${avatar(m)}<span class="tx"><b>Il tuo profilo</b><small>Post, prenotazioni, biglietti e candidature</small></span>${ic(P.right)}</button>`;
+}
+let BORGO='Gangi';
+function miniRow(x){const a=avgOf(x),c=RCOL[(x.c||0)%3];return `<button type="button" class="lrow" style="width:calc(100% - 24px);text-align:left" data-a="place" data-id="${x.id}"><span class="co" style="background:${c.bg};color:${c.fg};width:46px;height:46px">${ic(P[x.ic]||P.fork)}</span><span class="tx"><b>${esc(x.name)}</b><small>${esc(pcat(x))}${a?' · ★ '+fmtAvg(a):''}${x.offer?' · '+esc(x.offer):''}</small></span>${ic(P.right)}</button>`}
+function vBorgo(){
+  const T=BORGO,td=today(),st=townStats(T),mine=T===myTown();
+  const ev=S.posts.filter(p=>p.town===T&&inCal(p)&&p.date>=td).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,6);
+  const mt=S.matches.filter(x=>x.town===T&&x.date>=td).sort((a,b)=>a.date.localeCompare(b.date));
+  const pl=sec=>S.places.filter(x=>x.sec===sec&&x.town===T).sort((a,b)=>avgOf(b)-avgOf(a));
+  const fo=pl('food'),sy=pl('stay'),sp=pl('sport'),ed=pl('edu'),mo=pl('mob');
+  const nt=S.notices.filter(n=>n.town===T||n.town==='Madonie').sort((a,b)=>(b.urgent-a.urgent)||b.ts-a.ts).slice(0,3);
+  const bus=LINES.filter(l=>l.stops.includes(T)),rd=S.rides.filter(r=>r.date>=td&&(r.from===T||r.to===T));
+  const blk=(title,more,html)=>html?`<div class="sec"><h3>${title}</h3>${more?`<button type="button" class="more2" data-a="borgomore" data-id="${more}">Vedi tutto</button>`:''}</div>${html}`:'';
+  return `<section class="hh bh"><svg class="hhbg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="338" cy="58" r="24" fill="#ffbe00"/>${MTNS}</svg><p class="hdate" style="text-transform:none">Borgo delle Madonie</p><h2>${esc(T)}</h2>
+  <div class="bst">${[[st.ev,'eventi'],[st.food,'locali'],[st.stay,'alloggi'],[st.sport,'sport']].map(([n,l])=>`<span><b>${n}</b>${l}</span>`).join('')}</div>
+  ${mine?'<span class="minetag">'+ic(P.check)+'Il tuo paese</span>':`<button type="button" class="townbtn" data-a="settown" data-id="${esc(T)}">${ic(P.pin)}Imposta come il mio paese</button>`}</section>
+  <div class="mapcard small">${mapSVG(T)}</div>
+  ${blk('Eventi in arrivo','feed',ev.map(p=>rowHTML(p)).join(''))}
+  ${blk('Partite e uscite','sport',mt.map(matchHTML).join(''))}
+  ${blk('Dove mangiare','food',fo.map(miniRow).join(''))}
+  ${blk('Dove dormire','stay',sy.map(miniRow).join(''))}
+  ${blk('Sport e avventura','sport',sp.map(miniRow).join(''))}
+  ${blk('Corsi e scuole','edu',ed.map(miniRow).join(''))}
+  ${blk('Come arrivare','mob',bus.map(busHTML).join('')+rd.map(rideHTML).join('')+mo.map(miniRow).join(''))}
+  ${blk('Avvisi','avvisi',nt.map(noticeHTML).join(''))}
+  ${!ev.length&&!fo.length&&!sy.length&&!mt.length?emptyB(P.mtn,'Ancora poco qui: pubblica tu il primo evento!',`<br><button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="new" data-id="evento">Crea un evento</button>`):''}`;
+}
+function borgoMore(sec){const T=BORGO;
+  if(sec==='feed'){F.etown=T;filter='tutti';F.edate='tutte'}else if(sec==='sport'){F.stown=T}else if(sec==='food'){F.ftown=T}else if(sec==='stay'){F.htown=T}else if(sec==='edu'){F.utown=T}else if(sec==='mob'){F.mtown=T;F.mtab='bus'}else if(sec==='avvisi'){F.atown=T;F.atab='avvisi'}
+  go(sec);
+}
+function setTown(t){const u=S.users[me()];if(!u||!TOWNS.includes(t))return;u.town=t;save();vib(15);toast('Il tuo paese: '+t)}
+function townPicker(from){openGen('Il tuo paese',`<p class="hint" style="margin-top:0">Mettiamo in primo piano eventi, locali e avvisi del tuo paese.</p><div class="slots" style="margin-top:10px">${TOWNS.map(t=>`<button type="button" class="chip" data-g="settown" data-id="${esc(t)}" aria-pressed="${t===myTown()}">${esc(t)}</button>`).join('')}</div>`,from)}
+
+/* ================= FLUIDITÀ: transizioni, gesti, animazioni ================= */
+const DEPTH=v=>v==='menu'?0:v==='borgo'?2:1;
+function stagger(){if(reduced())return;const items=$$('#main .view > *, #main .areas > .area, #main .hl > .hlc').slice(0,26);items.forEach((el,i)=>{el.style.setProperty('--i',Math.min(i,14));el.classList.add('rise')})}
+let swipe=null;
+(()=>{const mn=$('#main');
+  mn.addEventListener('scroll',()=>{const y=mn.scrollTop;$('header.top').classList.toggle('sc',y>6);const h=mn.querySelector('.hhbg');if(h&&y<400)h.style.transform=`translateY(${y*.35}px)`},{passive:true});
+  mn.addEventListener('touchstart',e=>{if(view==='menu'||openS||e.touches.length>1)return;const x=e.touches[0].clientX;if(x>28)return;swipe={x0:x,y0:e.touches[0].clientY,dx:0,lock:null}},{passive:true});
+  mn.addEventListener('touchmove',e=>{if(!swipe)return;const t=e.touches[0],dx=t.clientX-swipe.x0,dy=t.clientY-swipe.y0;
+    if(swipe.lock==null&&(Math.abs(dx)>8||Math.abs(dy)>8))swipe.lock=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y';
+    if(swipe.lock!=='x')return;swipe.dx=Math.max(0,dx);const v=mn.querySelector('.view');if(v){v.style.animation='none';v.style.transform=`translateX(${swipe.dx}px)`;v.style.opacity=String(1-Math.min(.5,swipe.dx/600))}},{passive:true});
+  const end=()=>{if(!swipe)return;const s=swipe;swipe=null;const v=mn.querySelector('.view');
+    if(s.lock==='x'&&s.dx>90){vib(8);if(v){v.style.transition='transform .2s var(--ease),opacity .2s';v.style.transform='translateX(100%)';v.style.opacity='0'}setTimeout(()=>goBack(true),reduced()?0:180)}
+    else if(v){v.style.transition='transform .25s var(--ease),opacity .25s';v.style.transform='';v.style.opacity=''}};
+  mn.addEventListener('touchend',end);mn.addEventListener('touchcancel',end);
+})();
+function goBack(noAnim){go(view==='borgo'&&lastFrom!=='menu'&&VIEWS[lastFrom]?lastFrom:'menu',{noAnim})}
+let lastFrom='menu';
+
 /* ================= RICERCA GLOBALE ================= */
 function resAll(q){
   const has=a=>a.filter(Boolean).join(' ').toLowerCase().includes(q);
@@ -1687,7 +1857,7 @@ $('#bNotif').onclick=e=>{
 };
 $('#notList').onclick=e=>{const b=e.target.closest('[data-goto]');if(b){closeSheet(true);gotoPost(b.dataset.goto)}};
 $('#bSearch').onclick=()=>{go('cerca');requestAnimationFrame(()=>$('#q')&&$('#q').focus())};
-$('#bBack').onclick=()=>go('menu');
+$('#bBack').onclick=()=>goBack();
 
 /* ================= SHEETS ================= */
 let openS=null,opener=null,pushed=false;
@@ -1855,6 +2025,11 @@ $('#main').addEventListener('click',e=>{
     case'sub':go(id==='tavoli'?'food':id);break;
     case'seg':case'fset':F[b.dataset.k]=id;render(true);{const nb=document.querySelector(`#main [data-a="${a}"][data-k="${b.dataset.k}"][data-id="${CSS.escape(id)}"]`);nb&&nb.focus({preventScroll:true})}break;
     case'place':openPlace(id,b);break;
+    case'town':townPicker(b);break;
+    case'borgo':BORGO=id;go('borgo');break;
+    case'settown':setTown(id);render(true);break;
+    case'borgomore':borgoMore(id);break;
+    case'hlmatch':F.stab='partite';F.stipo='tutti';F.ssport='tutti';F.stown='tutti';go('sport');break;
     case'tix':p&&openTix(p,b);break;
     case'order':{const o=S.orders.find(z=>z.id===id);if(o)openGen((KIND[o.kind]||KIND.acquisto)[0],okHTML(o,true),b);break}
     case'mnew':openGen('Organizza',matchForm(),b);break;
@@ -1878,6 +2053,7 @@ $('#main').addEventListener('click',e=>{
   }
 });
 $('#main').addEventListener('change',e=>{const sl=e.target.closest('[data-f]');if(!sl)return;F[sl.dataset.f]=sl.value;render(true);const n=document.getElementById(sl.id);n&&n.focus({preventScroll:true})});
+$('#main').addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 let lastTap=0,lastId=null;
 $('#main').addEventListener('pointerup',e=>{const c=e.target.closest('[data-dbl]');if(!c||(e.pointerType==='mouse'&&e.button!==0))return;const now=Date.now(),id=c.dataset.dbl;if(now-lastTap<320&&lastId===id){const p=byId(id);p&&like(p,true);lastTap=0}else{lastTap=now;lastId=id}});
 
