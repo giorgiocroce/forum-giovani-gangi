@@ -2042,7 +2042,7 @@ $('#bSearch').onclick=()=>{go('cerca');requestAnimationFrame(()=>$('#q')&&$('#q'
 $('#bBack').onclick=()=>goBack();
 
 /* ================= SHEETS ================= */
-let openS=null,opener=null,pushed=false;
+let openS=null,opener=null,pushed=false,skipNav=0,supHash=false;
 function openSheet(id,from){
   if(openS)closeSheet(true);
   openS=$(id);opener=from||document.activeElement;const s=$('#scrim');s.hidden=false;
@@ -2053,11 +2053,11 @@ function openSheet(id,from){
 function closeSheet(silent){
   if(!openS)return;const s=$('#scrim'),el=openS;el.classList.remove('on');el.style.transform='';s.classList.remove('on');openS=null;$('#app').inert=false;
   setTimeout(()=>{if(!openS)s.hidden=true},320);
-  if(pushed){pushed=false;try{history.back()}catch(e){}}
+  if(pushed){pushed=false;skipNav=1;try{history.back()}catch(e){}}
   if(!silent&&opener&&document.contains(opener))opener.focus({preventScroll:true});
 }
-window.addEventListener('popstate',()=>{if(openS){pushed=false;closeSheet()}});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(me()&&VIEWS[h]&&h!==view)go(h,{noHash:true})});
+window.addEventListener('popstate',()=>{if(skipNav){skipNav=0;if(location.hash.slice(1)!==view){supHash=true;try{history.replaceState(history.state,'','#'+view)}catch(e){}}return}if(openS){pushed=false;closeSheet()}});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(supHash){supHash=false;return}if(me()&&VIEWS[h]&&h!==view)go(h,{noHash:true})});
 $('#scrim').onclick=()=>closeSheet();
 $$('[data-close]').forEach(b=>b.onclick=()=>closeSheet());
 document.addEventListener('keydown',e=>{
