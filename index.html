@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MadonieLink</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="MadonieLink: proposte, eventi, uscite e calendario condiviso per i giovani delle Madonie.">
+<meta name="description" content="MadonieLink: eventi, sport, food, lavoro, alloggi, trasporti, formazione e avvisi delle Madonie.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -377,6 +377,57 @@ main.notabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
 .ptabs{grid-template-columns:repeat(4,1fr)!important}
 .sample{font-size:12.5px;font-weight:600;color:var(--mut);text-align:center;padding:4px 16px 18px}
 .offline{position:absolute;top:calc(env(safe-area-inset-top,0px) + 64px);left:50%;transform:translateX(-50%);z-index:7;background:var(--ink);color:var(--bg);font-size:13px;font-weight:800;padding:6px 12px;border-radius:10px;white-space:nowrap}
+/* v3: otto sezioni */
+header.top h1{font-size:clamp(18px,5.4vw,23px)}
+.areas{gap:10px}
+.area{min-height:88px;padding:14px 16px;border-radius:24px;gap:14px}
+.area .big{width:52px;height:52px;border-radius:16px}
+.area .big svg{width:28px;height:28px}
+.area b{font-size:20px}
+.area small{font-size:13px}
+@media(prefers-color-scheme:dark){.area{box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}}
+.fbar{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;padding:0 12px 14px}
+.fbar label{margin:0 0 4px;font-size:12px;color:var(--mut);display:block}
+select{font:700 14.5px Nunito,system-ui,sans-serif;width:100%;min-height:46px;border-radius:13px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+.sheet select{min-height:50px;font-size:16px}
+.bz{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-left:4px}
+.chip:disabled{opacity:.35;text-decoration:line-through}
+.itm{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.itm .tx{flex:1}
+.itm b{display:block;font-weight:900;font-size:15px;line-height:1.25}
+.itm small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}
+.itm .pr{font-weight:900;white-space:nowrap}
+.itm .btn{width:auto;min-height:40px;padding:0 14px;font-size:14px;border-radius:12px;flex:none}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:36px;height:36px;border-radius:11px;background:var(--card);font:900 19px Nunito,sans-serif}
+.qty b{min-width:16px;text-align:center;font-weight:900}
+.cartbar{position:sticky;bottom:0;margin:14px 0 0;padding:10px 10px 10px 14px;border-radius:18px;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:10px;z-index:2}
+.cartbar .tx{flex:1;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}
+.cartbar .tx svg{width:20px;height:20px}
+.cartbar .btn{width:auto;min-height:42px;padding:0 16px;font-size:15px;background:var(--y);color:#111}
+.sum{background:var(--card);border-radius:18px;padding:10px 14px}
+.sum .r{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14.5px;padding:3px 0}
+.sum .r.t{font-weight:900;font-size:17px}
+.sum .r+.r.t{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.paym{display:grid;gap:8px}
+.paym button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:2.5px solid transparent;text-align:left;font-weight:800}
+.paym button[aria-checked=true]{border-color:var(--ink)}
+.paym small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+.okbox{text-align:center;padding:4px 0 14px}
+.okbox .ck{width:64px;height:64px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;margin:6px auto 10px}
+.okbox .ck svg{width:34px;height:34px;stroke-width:3}
+.qr{width:150px;height:150px;margin:14px auto 8px;display:block;background:#fff;padding:8px;border-radius:14px}
+.code{font:900 22px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.ntc{margin:0 12px 10px;padding:14px;border-radius:20px;background:var(--card);border-left:6px solid var(--bl)}
+.ntc.urg{border-left-color:var(--red)}
+.ntc b{display:block;font-weight:900;font-size:15.5px;line-height:1.25}
+.ntc p{margin:6px 0 4px;font-size:14.5px}
+.ntc small{color:var(--mut);font-weight:700;font-size:12.5px}
+.job .tx>small{display:block}
+.go:disabled{opacity:.5}
+.check{justify-content:flex-start}
+.job .go:not([aria-pressed=true]),.lrow .go,.ntc .go{background:var(--bg)}
+.segx button{font-size:13.5px;line-height:1.1;text-align:center}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:700px){.cover{aspect-ratio:16/11}}
 </style>
@@ -394,7 +445,7 @@ main.notabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
     <h1 id="authTitle">Madonie<span style="color:var(--blink)">Link</span></h1>
   </div>
   <div>
-  <p class="tagline">Proponi idee, organizza eventi e scopri cosa succede sulle Madonie.</p>
+  <p class="tagline">Eventi, sport, locali, lavoro e servizi: tutte le Madonie in un'app.</p>
   <form class="authcard" id="authForm" novalidate>
     <div class="seg" role="tablist" aria-label="Accesso o registrazione">
       <button type="button" role="tab" id="tLogin" aria-selected="true">Accedi</button>
@@ -403,6 +454,7 @@ main.notabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
     <div id="regOnly" hidden>
       <label for="aName">Nome e cognome</label>
       <input id="aName" autocomplete="name" maxlength="40" placeholder="Es. Giulia Ferrara">
+      <label class="check" for="aBiz"><input type="checkbox" id="aBiz">Account business (attività, associazione o ente)</label>
     </div>
     <label for="aUser">Nome utente</label>
     <input id="aUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" placeholder="@nomeutente" aria-describedby="aErr">
@@ -455,6 +507,13 @@ main.notabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
     <label for="cPlace">Luogo</label>
     <input id="cPlace" maxlength="60" placeholder="Es. Piazza del Popolo" list="places">
     <datalist id="places"><option value="Piazza del Popolo"><option value="Chiesa Madre"><option value="Villa comunale"><option value="Campo comunale"><option value="Biblioteca comunale"><option value="Sala polivalente"><option value="Torre dei Ventimiglia"></datalist>
+    <label for="cTown">Paese</label>
+    <select id="cTown"></select>
+    <div id="cTixBox" hidden>
+      <label class="check" for="cTixOn"><input type="checkbox" id="cTixOn">Prenotazione posti o biglietti in app</label>
+      <div class="two" id="cTixF" hidden><div><label for="cPrice">Prezzo (€)</label><input id="cPrice" type="number" min="0" max="500" step="0.5" inputmode="decimal" value="0"></div><div><label for="cSeats">Posti</label><input id="cSeats" type="number" min="1" max="5000" inputmode="numeric" value="50"></div></div>
+      <p class="hint" id="cTixH"></p>
+    </div>
     <span class="lab" id="catL">Categoria</span>
     <div class="cats" id="cCats" role="radiogroup" aria-labelledby="catL"></div>
     <span class="lab">Foto di copertina (facoltativa)</span>
@@ -515,7 +574,7 @@ main.notabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
   </div>
 </div>
 
-<!-- GENERIC SHEET (lavoro, ristoranti) -->
+<!-- GENERIC SHEET (schede, prenotazioni, pagamenti, moduli) -->
 <div class="sheet" id="sGen" role="dialog" aria-modal="true" aria-labelledby="gHd">
   <div class="grab" aria-hidden="true"></div>
   <div class="hd"><h3 id="gHd"></h3><button class="ib" data-close aria-label="Chiudi"></button></div>
@@ -535,6 +594,7 @@ main.notabs{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
     <label for="eHead">Titolo professionale</label><input id="eHead" maxlength="60" placeholder="Es. Studente di ingegneria gestionale">
     <label for="eSkills">Competenze <span class="cnt">separate da virgola</span></label><input id="eSkills" maxlength="160" placeholder="Es. Excel, Inglese, Fotografia">
     <label class="check" for="eOtw"><input type="checkbox" id="eOtw">Sto cercando lavoro</label>
+    <label class="check" for="eBiz"><input type="checkbox" id="eBiz">Account business (attività, associazione o ente)</label>
     <div class="err" id="eErr" role="alert"></div>
     <button class="btn" type="submit">Salva</button>
     <div style="height:10px"></div>
@@ -615,6 +675,24 @@ const P={
   flame:'<path d="M12 21c-4 0-7-3-7-7 0-4 4-6 4-10 3 2 4 4 4 6 1-1 1.5-2 1.5-3 2.5 2 4.5 4.5 4.5 7 0 4-3 7-7 7z"/>',
   leaf:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19 13 11"/>',
   cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
+  bed:'<path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+  bus:'<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="14.5" r=".9"/><circle cx="16" cy="14.5" r=".9"/>',
+  cap:'<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+  mega:'<path d="M3 10v4h4l6 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  car:'<path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+  bike:'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8 8.5 5H6M12 16l3-8"/>',
+  ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10"/>',
+  cart:'<path d="M3 4h2l2.5 11h11L21 8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  card:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/>',
+  cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 4 6"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4a3 3 0 0 0 4 4M16 6h4a3 3 0 0 1-4 4M12 13v4M8 21h8M9 17h6"/>',
+  cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  church:'<path d="M12 2v4M10 4h4M6 21V11l6-5 6 5v10zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+  dumb:'<path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/>',
+  wave:'<path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 20c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><circle cx="15" cy="6" r="2"/><path d="m6 11 4-4 3 3"/>',
+  beer:'<path d="M6 8h10v12H6z"/><path d="M16 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-2.5A3 3 0 0 1 16 8"/>',
+  bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   pot:'<path d="M3 10h18M5 10v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/>'
 };
 /* colori dal logo */
@@ -623,7 +701,7 @@ const TYPES={
   proposta:{l:'Proposta',bg:'#006bdd',fg:'#ffffff',ic:'bulb',h:'Un\'idea da votare. Con 5 "Ci sto" si può portare in calendario.'},
   uscita:{l:'Uscita',bg:'#00a000',fg:'#ffffff',ic:'mtn',h:'Una gita o una serata tra amici: va in calendario e si conta chi c\'è.'}
 };
-const CATS={sport:['Sport','ball'],cultura:['Cultura','book'],musica:['Musica','music'],natura:['Natura','tree'],volontariato:['Volontariato','hands'],festa:['Festa','party']};
+const CATS={spontanee:['Iniziative spontanee','hand'],sociali:['Sociali e ricreative','users'],cultura:['Cultura','book'],sport:['Sport','ball'],musica:['Musica','music'],religione:['Religiosi','church'],intrattenimento:['Intrattenimento','party']};
 const AVC=['#006bdd','#008a00','#c98a00','#111111','#0089a8','#6b4fe0','#d6336c'];
 const avColor=u=>AVC[[...String(u)].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
 const ini=n=>String(n).trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'?';
@@ -634,9 +712,169 @@ const postCount=u=>S.posts.filter(p=>p.author===u).length;
 const medalOf=u=>{const n=postCount(u);return MEDALS.find(m=>n>=m.min)||null};
 const medalSVG=(m,lbl)=>`<svg class="md" viewBox="0 0 24 24" ${lbl?`role="img" aria-label="Medaglia ${m.l}"`:'aria-hidden="true"'}><path d="M7 1h4l2 7H9z" fill="#006bdd"/><path d="M13 1h4l-2 7h-4z" fill="#00b000"/><circle cx="12" cy="15" r="7.5" fill="${m.c}"/><circle cx="12" cy="15" r="5.3" fill="${m.c2}"/><path d="m12 11.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="${m.c}"/></svg>`;
 const medalTag=u=>{const m=medalOf(u);return m?medalSVG(m,true):''};
-const KEY='fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=2;
+const KEY='fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=3;
 /* tratti arrotondati come nel logo, da usare come decorazione */
 const PIPES=(c,o)=>`<g fill="none" stroke="${c}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"><path d="M170 120 250 10 310 90 360 30 440 130"/><path d="M-40 380 40 270 100 350 150 300 230 400"/></g><circle cx="300" cy="-10" r="40" fill="${c}" opacity="${o}"/>`;
+
+/* ================= DATI v3: otto sezioni ================= */
+const TOWNS=['Gangi','Petralia Soprana','Petralia Sottana','Castelbuono','Polizzi Generosa','Geraci Siculo','Collesano','Isnello','Castellana Sicula','Cefalù','Piano Battaglia'];
+const OLDCAT={natura:'sociali',volontariato:'sociali',festa:'intrattenimento'};
+function mkCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='ML-';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s}
+function seedUsers(now){
+  const H=36e5;
+  return{
+    demo:{name:'Giorgio Demo',plain:'demo1234',bio:'Account di prova di MadonieLink.',joined:now-30*24*H},
+    giulia_f:{name:'Giulia Ferrara',bio:'Coordinamento eventi'},
+    'marco.m':{name:'Marco Macaluso',bio:'Sport e outdoor'},
+    sara_l:{name:'Sara Li Puma',bio:'Musica e cultura'},
+    ale_c:{name:'Alessio Cuccia',bio:'Volontariato'},
+    fede_g:{name:'Federica Gennaro',bio:''},
+    madonielive:{name:'Madonie Live',bio:'Concerti ed eventi dal vivo sulle Madonie',biz:true},
+    'comitato.feste':{name:'Comitato Feste Gangi',bio:'Feste, tradizioni e presepi',biz:true},
+    'teatro.borgo':{name:'Teatro del Borgo',bio:'Stagione teatrale e spettacoli',biz:true},
+    'info.madonie':{name:'Info Madonie',bio:'Avvisi e comunicazioni dal territorio',biz:true}
+  };
+}
+function v3Posts(now){
+  const H=36e5;
+  return[
+    {type:'evento',author:'madonielive',title:'Madonie Acoustic Night',text:'Tre band acustiche del territorio sotto le luci di Natale. Vin brulé e dolci al chiosco.',date:addD(10),time:'21:00',place:'Piazza Margherita',town:'Castelbuono',cat:'musica',tix:{price:12,seats:150,sold:87},likes:['sara_l','fede_g','giulia_f'],votes:[],going:['sara_l','fede_g'],comments:[],ts:now-20*H},
+    {type:'evento',author:'comitato.feste',title:'Presepe vivente nei vicoli',text:'Oltre cento figuranti tra botteghe, mestieri antichi e la Natività. Ingresso libero con prenotazione per gestire i turni di visita.',date:addD(11),time:'17:30',place:'Centro storico',town:'Gangi',cat:'religione',tix:{price:0,seats:400,sold:230},likes:['giulia_f','ale_c','marco.m'],votes:[],going:['ale_c'],comments:[],ts:now-28*H},
+    {type:'evento',author:'teatro.borgo',title:'Commedia dialettale in due atti',text:'La compagnia del Teatro del Borgo porta in scena una commedia brillante in siciliano.',date:addD(5),time:'21:00',place:'Teatro comunale',town:'Petralia Soprana',cat:'intrattenimento',tix:{price:8,seats:120,sold:64},likes:['sara_l'],votes:[],going:[],comments:[],ts:now-40*H},
+    {type:'evento',author:'madonielive',title:'Corsa dei Babbi Natale',text:'5 km non competitivi per le vie del paese, con cappello da Babbo Natale incluso nell\'iscrizione. Il ricavato va alla scuola.',date:addD(8),time:'10:00',place:'Piazza Umberto I',town:'Polizzi Generosa',cat:'sport',tix:{price:5,seats:300,sold:120},likes:['marco.m','ale_c'],votes:[],going:['marco.m'],comments:[],ts:now-52*H},
+    {type:'uscita',author:'fede_g',title:'Tombolata tra amici',text:'Portate qualcosa da mangiare, le cartelle le metto io!',date:addD(2),time:'20:00',place:'Sala parrocchiale',town:'Geraci Siculo',cat:'spontanee',likes:['sara_l','ale_c'],votes:[],going:['fede_g','sara_l'],comments:[],ts:now-8*H},
+    {type:'evento',author:'sara_l',title:'Novena di Natale con canti',text:'Canti tradizionali della novena con zampogne e ciaramelle, poi cioccolata calda per tutti.',date:addD(4),time:'18:30',place:'Chiesa Madre',town:'Geraci Siculo',cat:'religione',likes:['giulia_f'],votes:[],going:['sara_l','giulia_f'],comments:[],ts:now-14*H},
+    {type:'evento',author:'teatro.borgo',title:'Serata stand-up comedy',text:'Quattro comici siciliani, un microfono e nessuna pietà.',date:addD(17),time:'21:30',place:'Cine-teatro',town:'Castelbuono',cat:'intrattenimento',tix:{price:10,seats:90,sold:30},likes:['marco.m','fede_g'],votes:[],going:[],comments:[],ts:now-70*H}
+  ];
+}
+function seedPlaces(){
+  const D=864e5,now=Date.now(),r=(u,stars,t,d)=>({id:uid(),u,stars,t,ts:now-d*D});
+  const I=(n,p,k,o={})=>({id:uid(),n,p,k,...o});
+  const L=[
+    /* FOOD AND DRINK */
+    {sec:'food',cat:'ristoranti',name:'Trattoria del Faggio',cuisine:'Siciliana',town:'Gangi',price:2,offer:'-20% under 30',ic:'pot',c:0,takeaway:true,desc:'Cucina di casa con pasta fresca, ragù di maiale nero e verdure dell\'orto.',hours:'Mar-Dom 12:30-15, 19:30-23',phone:'0921 555 0111',
+      items:[I('Tagliere delle Madonie',12,'menu',{g:'Antipasti',d:'Salumi, provola e ricotta fresca'}),I('Tagliatelle ai funghi',11,'menu',{g:'Primi'}),I('Maccheroni al ragù di maiale nero',12,'menu',{g:'Primi'}),I('Salsiccia alla brace con patate',10,'menu',{g:'Secondi'}),I('Cannolo',4,'menu',{g:'Dolci'})],
+      reviews:[r('giulia_f',5,'Le tagliatelle ai funghi sono una poesia.',3),r('marco.m',4,'Porzioni abbondanti, servizio veloce.',10)]},
+    {sec:'food',cat:'pizzerie',name:'Pizzeria Monte Alto',cuisine:'Forno a legna',town:'Petralia Soprana',price:1,offer:'Bibita offerta il giovedì',ic:'pizza',c:1,takeaway:true,delivery:true,desc:'Pizza con farine di grani antichi siciliani e forno a legna.',hours:'Tutti i giorni 19-24',phone:'0921 555 0123',
+      items:[I('Margherita',6,'menu',{g:'Pizze'}),I('Capricciosa',8,'menu',{g:'Pizze'}),I('Madonita',9,'menu',{g:'Pizze',d:'Provola, salsiccia e funghi'}),I('Calzone al forno',7,'menu',{g:'Pizze'}),I('Bibita in lattina',2.5,'menu',{g:'Bevande'}),I('Birra artigianale',3.5,'menu',{g:'Bevande'})],
+      reviews:[r('sara_l',5,'Impasto leggerissimo!',5),r('fede_g',4,'Ottima, un po\' di attesa il sabato.',14),r('ale_c',5,'La migliore della zona.',20)]},
+    {sec:'food',cat:'ristoranti',name:'Braceria Il Pastore',cuisine:'Carne alla brace',town:'Polizzi Generosa',price:2,offer:'',ic:'flame',c:2,takeaway:true,desc:'Carni locali alla brace, salsiccia e formaggi delle Madonie.',hours:'Gio-Dom 19:30-23:30',phone:'0921 555 0135',
+      items:[I('Grigliata mista',16,'menu',{g:'Brace'}),I('Salsiccia al ceppo',9,'menu',{g:'Brace'}),I('Patate al forno',4,'menu',{g:'Contorni'}),I('Selezione di formaggi',10,'menu',{g:'Antipasti'})],
+      reviews:[r('marco.m',5,'Salsiccia pazzesca.',7)]},
+    {sec:'food',cat:'ristoranti',name:'Agriturismo Valle dei Noci',cuisine:'Agriturismo',town:'Castelbuono',price:3,offer:'-15% gruppi da 6',ic:'leaf',c:1,desc:'Menu fisso con prodotti dell\'azienda, vista sui boschi.',hours:'Ven-Dom pranzo e cena',phone:'0921 555 0147',
+      items:[I('Menu degustazione',30,'menu',{g:'Menu',d:'Antipasti, due primi, secondo, dolce'}),I('Menu bambini',15,'menu',{g:'Menu'})],
+      reviews:[r('giulia_f',4,'Posto magico, perfetto per le feste.',30)]},
+    {sec:'food',cat:'ristoranti',name:'Bistrot della Torre',cuisine:'Vegetariana',town:'Geraci Siculo',price:2,offer:'-20% under 30',ic:'leaf',c:0,takeaway:true,desc:'Piatti vegetariani creativi con legumi e ortaggi del territorio.',hours:'Mer-Lun 12-15, 19-22:30',phone:'0921 555 0159',
+      items:[I('Zuppa di legumi delle Madonie',9,'menu',{g:'Piatti'}),I('Parmigiana di melanzane',10,'menu',{g:'Piatti'}),I('Insalata di arance e finocchi',8,'menu',{g:'Piatti'})],reviews:[]},
+    {sec:'food',cat:'bar',name:'Pasticceria Nuvola',cuisine:'Bar e pasticceria',town:'Gangi',price:1,offer:'Cornetto + caffè 2 €',ic:'cup',c:2,takeaway:true,desc:'Cannoli riempiti al momento e dolci alla manna.',hours:'Tutti i giorni 7-21',phone:'0921 555 0162',
+      items:[I('Caffè',1.2,'menu',{g:'Caffetteria'}),I('Cappuccino',1.6,'menu',{g:'Caffetteria'}),I('Cornetto',1.5,'menu',{g:'Pasticceria'}),I('Cannolo',3,'menu',{g:'Pasticceria'}),I('Granita con brioche',4,'menu',{g:'Pasticceria'})],
+      reviews:[r('sara_l',5,'Cannolo da 10 e lode.',2),r('ale_c',5,'Colazione top.',8)]},
+    {sec:'food',cat:'pub',name:'Pub Il Lupo',cuisine:'Birre artigianali',town:'Castelbuono',price:2,offer:'Happy hour 19-21',ic:'beer',c:0,takeaway:true,delivery:true,desc:'Birre del territorio alla spina, panini e musica dal vivo il venerdì.',hours:'Mar-Dom 19-2',phone:'0921 555 0171',
+      items:[I('Birra artigianale alla spina',5,'menu',{g:'Da bere'}),I('Panino con porchetta',8,'menu',{g:'Da mangiare'}),I('Hamburger del Lupo',11,'menu',{g:'Da mangiare'}),I('Patatine fritte',4,'menu',{g:'Da mangiare'})],
+      reviews:[r('marco.m',4,'Birre ottime, panino enorme.',6)]},
+    {sec:'food',cat:'rosticcerie',name:'Rosticceria La Lanterna',cuisine:'Rosticceria siciliana',town:'Petralia Sottana',price:1,offer:'',ic:'flame',c:2,takeaway:true,delivery:true,desc:'Arancine, rollò e sfincione sfornati tutto il giorno.',hours:'Tutti i giorni 10-22',phone:'0921 555 0183',
+      items:[I('Arancina al ragù',2,'menu',{g:'Rosticceria'}),I('Rollò con würstel',2,'menu',{g:'Rosticceria'}),I('Calzone fritto',2.5,'menu',{g:'Rosticceria'}),I('Sfincione',2.5,'menu',{g:'Rosticceria'}),I('Pizzetta',1.5,'menu',{g:'Rosticceria'})],
+      reviews:[r('fede_g',5,'Arancine come quelle della nonna.',4)]},
+    {sec:'food',cat:'fastfood',name:'Madonie Burger',cuisine:'Fast food',town:'Castellana Sicula',price:1,offer:'Menu studenti 9 €',ic:'fork',c:1,takeaway:true,delivery:true,desc:'Burger con carne locale, wrap e patatine. Consegna nei paesi vicini.',hours:'Tutti i giorni 12-15, 18-24',phone:'0921 555 0195',
+      items:[I('Burger classico',7,'menu',{g:'Burger'}),I('Chicken wrap',7,'menu',{g:'Burger'}),I('Patatine',3,'menu',{g:'Contorni'}),I('Menu completo',11,'menu',{g:'Menu',d:'Burger, patatine e bibita'})],reviews:[]},
+    /* SPORT E TEMPO LIBERO */
+    {sec:'sport',cat:'classici',name:'Centro Sportivo Le Querce',town:'Gangi',sports:['Calcetto','Tennis','Padel'],ic:'ball',c:2,desc:'Campi illuminati, spogliatoi con docce e bar interno.',hours:'Tutti i giorni 9-23',phone:'0921 555 0210',
+      items:[I('Campo di calcetto',50,'slot',{d:'Calcetto a 5, erba sintetica'}),I('Campo da padel',28,'slot',{d:'Coperto'}),I('Campo da tennis',16,'slot',{d:'Terra rossa'}),I('Lezione di padel con maestro',30,'lez',{d:'Fino a 4 persone'})],
+      reviews:[r('marco.m',5,'Campi tenuti benissimo.',9)]},
+    {sec:'sport',cat:'classici',name:'Palestra Energy Madonie',town:'Petralia Sottana',sports:['Palestra'],ic:'dumb',c:0,offer:'Prima settimana gratis',desc:'Sala pesi, corsi di gruppo e personal trainer.',hours:'Lun-Sab 7-22',phone:'0921 555 0222',
+      items:[I('Abbonamento sala pesi',35,'abb'),I('Corso funzionale',30,'abb',{d:'3 volte a settimana'}),I('Ingresso giornaliero',8,'tix',{u:'/ingresso'}),I('Personal training',25,'lez')],
+      reviews:[r('ale_c',4,'Ambiente giovane, orari comodi.',12)]},
+    {sec:'sport',cat:'classici',name:'Palazzetto Alte Madonie',town:'Geraci Siculo',sports:['Pallavolo','Basket'],ic:'ball',c:1,desc:'Palazzetto polivalente per pallavolo e basket, con tribuna.',hours:'Lun-Dom 15-23',phone:'0921 555 0234',
+      items:[I('Campo di pallavolo o basket',40,'slot'),I('Corso di pallavolo ragazzi',25,'abb',{d:'Martedì e giovedì'})],reviews:[]},
+    {sec:'sport',cat:'classici',name:'Campo di calcio Valle Verde',town:'Castelbuono',sports:['Calcio','Calcetto'],ic:'ball',c:0,desc:'Campo a 11 e campo a 7 in erba sintetica.',hours:'Tutti i giorni 9-22',phone:'0921 555 0246',
+      items:[I('Campo a 11',90,'slot'),I('Campo a 7',55,'slot')],reviews:[r('fede_g',4,'Spogliatoi un po\' piccoli ma campo ottimo.',22)]},
+    {sec:'sport',cat:'classici',name:'Piscina Acqua Madonie',town:'Cefalù',sports:['Nuoto'],ic:'wave',c:2,desc:'Vasca da 25 metri coperta, corsi per tutte le età.',hours:'Lun-Sab 8-21',phone:'0921 555 0258',
+      items:[I('Nuoto libero',7,'tix',{u:'/ingresso'}),I('Corso di nuoto',45,'abb',{d:'2 lezioni a settimana'}),I('Lezione privata',25,'lez')],reviews:[]},
+    {sec:'sport',cat:'avventura',name:'Madonie Outdoor',town:'Petralia Sottana',sports:['Escursionismo','Trekking urbano'],ic:'mtn',c:1,desc:'Guide certificate per escursioni, ciaspolate e passeggiate tra i borghi.',hours:'Su prenotazione',phone:'0921 555 0260',
+      items:[I('Escursione guidata a Pizzo Carbonara',25,'tix',{d:'Giornata intera, pranzo al sacco'}),I('Trekking urbano tra i borghi',12,'tix',{d:'3 ore'}),I('Ciaspolata al tramonto',30,'tix',{d:'Ciaspole incluse'})],
+      reviews:[r('giulia_f',5,'Guida preparatissima, panorami incredibili.',15)]},
+    {sec:'sport',cat:'avventura',name:'Parco Avventura Faggi Alti',town:'Piano Battaglia',sports:['Parco avventura','Zip line'],ic:'tree',c:0,offer:'Combo a 28 €',desc:'Percorsi sospesi tra i faggi per ragazzi e adulti e zip line di 300 metri.',hours:'Sab-Dom 10-17',phone:'0921 555 0272',
+      items:[I('Percorso avventura',18,'tix'),I('Zip line sulla faggeta',15,'tix'),I('Combo percorso + zip line',28,'tix')],reviews:[r('sara_l',5,'Divertimento puro!',25)]},
+    {sec:'sport',cat:'avventura',name:'Belvedere Swing',town:'Polizzi Generosa',sports:['Altalena gigante'],ic:'mtn',c:2,desc:'Altalena gigante affacciata sulla valle, con foto ricordo.',hours:'Tutti i giorni 10-tramonto',phone:'0921 555 0284',
+      items:[I('Volo sull\'altalena gigante',10,'tix',{d:'Circa 5 minuti'})],reviews:[]},
+    {sec:'sport',cat:'avventura',name:'Rocce Madonie',town:'Isnello',sports:['Arrampicata'],ic:'mtn',c:0,desc:'Corsi e uscite in falesia con istruttori qualificati, attrezzatura inclusa.',hours:'Su prenotazione',phone:'0921 555 0296',
+      items:[I('Corso base di arrampicata',120,'corso',{start:addD(20),d:'4 incontri'}),I('Uscita in falesia',35,'tix',{d:'Mezza giornata'})],reviews:[]},
+    {sec:'sport',cat:'avventura',name:'Volo Libero Madonie',town:'Collesano',sports:['Parapendio'],ic:'send',c:1,desc:'Voli in biposto con istruttore e corsi per ottenere l\'attestato.',hours:'Meteo permettendo',phone:'0921 555 0308',
+      items:[I('Volo in biposto',110,'tix',{d:'Con video del volo'}),I('Corso di parapendio',690,'corso',{start:addD(40),d:'10 giornate'})],reviews:[r('marco.m',5,'Esperienza da rifare.',40)]},
+    /* STRUTTURE RICETTIVE */
+    {sec:'stay',cat:'hotel',name:'Hotel Le Cime',town:'Piano Battaglia',price:3,offer:'Skipass scontato',ic:'bed',c:2,desc:'Hotel di montagna a due passi dalle piste, con ristorante e centro benessere.',hours:'Check-in 14-20',phone:'0921 555 0410',
+      items:[I('Camera doppia',95,'room',{cap:2,d:'Colazione inclusa'}),I('Camera familiare',140,'room',{cap:4,d:'Colazione inclusa'})],reviews:[r('giulia_f',4,'Camere calde e colazione ricca.',18)]},
+    {sec:'stay',cat:'bb',name:'B&B Il Vicolo',town:'Gangi',price:1,ic:'bed',c:0,desc:'Tre camere nel centro storico, colazione con dolci fatti in casa.',hours:'Check-in 15-21',phone:'0921 555 0422',
+      items:[I('Camera doppia',70,'room',{cap:2,d:'Colazione inclusa'}),I('Camera singola',45,'room',{cap:1})],reviews:[r('sara_l',5,'Accoglienza fantastica.',33)]},
+    {sec:'stay',cat:'agri',name:'Masseria del Frassino',town:'Castelbuono',price:2,ic:'leaf',c:1,desc:'Masseria tra i frassini da manna, piscina estiva e cucina contadina.',hours:'Check-in 15-19',phone:'0921 555 0434',
+      items:[I('Camera con vista',85,'room',{cap:2}),I('Appartamento',120,'room',{cap:5})],reviews:[]},
+    {sec:'stay',cat:'rifugi',name:'Rifugio Faggeto',town:'Polizzi Generosa',price:1,ic:'mtn',c:2,desc:'Rifugio di montagna lungo i sentieri del parco, cena con prodotti locali.',hours:'Aperto tutto l\'anno',phone:'0921 555 0446',
+      items:[I('Posto letto in camerata',28,'room',{cap:1,d:'Mezza pensione +15 €'}),I('Camera doppia',70,'room',{cap:2})],reviews:[r('marco.m',5,'Ideale dopo una giornata sui sentieri.',50)]},
+    {sec:'stay',cat:'case',name:'Casa vacanze Le Torri',town:'Petralia Soprana',price:2,ic:'home',c:0,desc:'Appartamento indipendente con cucina e terrazza panoramica.',hours:'Check-in flessibile',phone:'0921 555 0458',
+      items:[I('Appartamento 4 posti',90,'room',{cap:4})],reviews:[]},
+    {sec:'stay',cat:'ostelli',name:'Ostello Borgo Antico',town:'Geraci Siculo',price:1,offer:'-10% under 30',ic:'bed',c:1,desc:'Ostello giovane con cucina comune e sala giochi.',hours:'Check-in 14-22',phone:'0921 555 0460',
+      items:[I('Letto in dormitorio',24,'room',{cap:1}),I('Camera privata',55,'room',{cap:2})],reviews:[]},
+    /* ISTRUZIONE E FORMAZIONE */
+    {sec:'edu',cat:'scuole',name:'Istituto Superiore delle Madonie',town:'Gangi',ic:'cap',c:2,desc:'Licei e istituto tecnico: open day, orientamento e calendario scolastico.',hours:'Segreteria Lun-Sab 8-13',phone:'0921 555 0510',
+      items:[I('Open day',0,'corso',{start:addD(13),d:'Sabato mattina'}),I('Colloquio di orientamento',0,'lez',{d:'Con un docente'})],reviews:[]},
+    {sec:'edu',cat:'lingue',name:'Centro Lingue Madonie',town:'Petralia Sottana',ic:'book',c:0,offer:'-10% studenti',desc:'Corsi di inglese e spagnolo in piccoli gruppi e preparazione alle certificazioni.',hours:'Lun-Ven 15-20',phone:'0921 555 0522',
+      items:[I('Inglese B1',180,'corso',{start:addD(25),d:'10 settimane, 2 ore a settimana'}),I('Preparazione certificazione B2',250,'corso',{start:addD(30),d:'12 settimane'}),I('Spagnolo base',150,'corso',{start:addD(27),d:'8 settimane'}),I('Conversazione con madrelingua',20,'lez')],
+      reviews:[r('fede_g',5,'Insegnanti bravissimi.',60)]},
+    {sec:'edu',cat:'informatica',name:'Digital Lab',town:'Gangi',ic:'brief',c:1,desc:'Corsi pratici di informatica, social e programmazione.',hours:'Lun-Ven 9-19',phone:'0921 555 0534',
+      items:[I('Excel per il lavoro',120,'corso',{start:addD(18),d:'6 lezioni'}),I('Social media marketing',140,'corso',{start:addD(21),d:'6 lezioni'}),I('Coding per ragazzi',40,'abb',{d:'Un pomeriggio a settimana'})],reviews:[]},
+    {sec:'edu',cat:'patente',name:'Autoscuola Madonie',town:'Castelbuono',ic:'car',c:2,desc:'Patenti AM, A e B, corsi di teoria serali.',hours:'Lun-Ven 9-12:30, 16-19:30',phone:'0921 555 0546',
+      items:[I('Patente B, pacchetto completo',650,'corso',{start:addD(10),d:'Teoria + 10 guide'}),I('Patente AM',250,'corso',{start:addD(10)}),I('Guida extra',35,'lez')],reviews:[r('ale_c',4,'Istruttori pazienti.',80)]},
+    {sec:'edu',cat:'arte',name:'Scuola di musica Accordi',town:'Polizzi Generosa',ic:'music',c:0,desc:'Strumento, canto e laboratorio teatrale per tutte le età.',hours:'Lun-Sab 15-20',phone:'0921 555 0558',
+      items:[I('Chitarra',50,'abb',{d:'Una lezione a settimana'}),I('Canto',55,'abb',{d:'Una lezione a settimana'}),I('Laboratorio di teatro',40,'abb')],reviews:[]},
+    {sec:'edu',cat:'ripetizioni',name:'Doposcuola Il Quaderno',town:'Geraci Siculo',ic:'book',c:1,desc:'Ripetizioni e aiuto compiti per scuole medie e superiori.',hours:'Lun-Ven 14:30-19',phone:'0921 555 0560',
+      items:[I('Ripetizioni di matematica',15,'lez'),I('Doposcuola',80,'abb')],reviews:[]},
+    /* MOBILITA E TRASPORTI */
+    {sec:'mob',cat:'taxi',name:'Taxi Madonie',town:'Gangi',ic:'car',c:0,desc:'Corse in tutti i paesi delle Madonie, anche di notte. Chiama per un preventivo.',hours:'24 ore su 24',phone:'0921 555 0610',items:[],reviews:[]},
+    {sec:'mob',cat:'taxi',name:'NCC Petralia Tour',town:'Petralia Sottana',ic:'car',c:2,desc:'Noleggio con conducente per aeroporti, stazioni ed eventi.',hours:'Su prenotazione',phone:'0921 555 0622',
+      items:[I('Transfer aeroporto di Palermo',120,'tix',{u:'/auto',d:'Fino a 4 persone'}),I('Transfer stazione di Cefalù',60,'tix',{u:'/auto'})],reviews:[]},
+    {sec:'mob',cat:'noleggio',name:'E-bike Madonie Rent',town:'Castelbuono',ic:'bike',c:1,desc:'E-bike e mountain bike con casco, mappa dei percorsi e assistenza.',hours:'Tutti i giorni 9-18',phone:'0921 555 0634',
+      items:[I('E-bike, giornata intera',35,'tix',{u:'/bici'}),I('E-bike, mezza giornata',22,'tix',{u:'/bici'}),I('Tour guidato in e-bike',45,'tix')],reviews:[]},
+    {sec:'mob',cat:'noleggio',name:'Noleggio Sci Piano Battaglia',town:'Piano Battaglia',ic:'mtn',c:0,desc:'Sci, scarponi, ciaspole e slittini ai piedi delle piste.',hours:'Stagione invernale 8:30-17',phone:'0921 555 0646',
+      items:[I('Attrezzatura da sci completa',25,'tix',{u:'/giorno'}),I('Ciaspole',10,'tix',{u:'/giorno'}),I('Slittino',8,'tix',{u:'/giorno'})],reviews:[]}
+  ];
+  return L.map(x=>({id:uid(),offer:'',reviews:[],items:[],...x}));
+}
+function seedMore(){
+  const H=36e5,D=24*H,now=Date.now();
+  const matches=[
+    {sport:'Calcetto',kind:'partita',author:'marco.m',town:'Gangi',place:'Centro Sportivo Le Querce',date:addD(1),time:'20:00',need:10,ext:0,players:['marco.m','ale_c','fede_g','sara_l'],level:'Tutti i livelli',fee:5,note:'Campo già prenotato, dividiamo la quota.'},
+    {sport:'Padel',kind:'partita',author:'giulia_f',town:'Gangi',place:'Centro Sportivo Le Querce',date:addD(2),time:'18:00',need:4,ext:0,players:['giulia_f','sara_l','ale_c'],level:'Intermedio',fee:7,note:'Manca il quarto!'},
+    {sport:'Pallavolo',kind:'torneo',author:'ale_c',town:'Geraci Siculo',place:'Palazzetto Alte Madonie',date:addD(9),time:'15:00',need:24,ext:11,players:['ale_c','fede_g'],level:'Tutti i livelli',fee:3,note:'Torneo misto 4 contro 4: iscriviti da solo, le squadre le facciamo noi.'},
+    {sport:'Escursionismo',kind:'partita',author:'marco.m',town:'Petralia Sottana',place:'Piazza del Duomo',date:addD(6),time:'08:30',need:12,ext:3,players:['marco.m','giulia_f'],level:'Principiante',fee:0,note:'Anello facile di 9 km, pranzo al sacco.'},
+    {sport:'Tennis',kind:'partita',author:'fede_g',town:'Castelbuono',place:'Campo comunale',date:addD(3),time:'17:00',need:2,ext:0,players:['fede_g'],level:'Principiante',fee:0,note:'Cerco qualcuno per un singolo tranquillo.'}
+  ].map(x=>({id:uid(),ts:now-6*H,...x}));
+  const seeks=[
+    {u:'fede_g',title:'Grafica e social media per attività locali',town:'Gangi',type:'Part-time',skills:['Canva','Instagram','Fotografia'],desc:'Diplomata in grafica, curo già due pagine di attività del paese.',days:1},
+    {u:'ale_c',title:'Cameriere per la stagione estiva',town:'Castelbuono',type:'Stagionale',skills:['Servizio in sala','Inglese B1'],desc:'Due stagioni di esperienza, disponibile da giugno a settembre.',days:3},
+    {u:'sara_l',title:'Insegnante di chitarra e canto',town:'Geraci Siculo',type:'Part-time',skills:['Chitarra','Canto','Didattica'],desc:'Diplomata al conservatorio, lezioni anche a domicilio.',days:5},
+    {u:'marco.m',title:'Istruttore sportivo o accompagnatore',town:'Petralia Sottana',type:'Tempo pieno',skills:['BLSD','Calcio','Trekking'],desc:'Laurea in scienze motorie, cerco lavoro con bambini e ragazzi.',days:8}
+  ].map(s=>({id:uid(),ts:now-s.days*D,...s}));
+  const rides=[
+    {u:'marco.m',kind:'offro',from:'Gangi',to:'Palermo',date:addD(1),time:'07:00',seats:3,riders:['fede_g'],price:8,note:'Arrivo all\'università entro le 9.'},
+    {u:'giulia_f',kind:'offro',from:'Castelbuono',to:'Cefalù',date:addD(2),time:'08:15',seats:2,riders:[],price:3,note:''},
+    {u:'ale_c',kind:'cerco',from:'Petralia Soprana',to:'Piano Battaglia',date:addD(5),time:'08:00',seats:2,riders:[],price:0,note:'Per una giornata sulla neve, divido la benzina.'},
+    {u:'sara_l',kind:'offro',from:'Geraci Siculo',to:'Gangi',date:addD(3),time:'18:00',seats:3,riders:[],price:0,note:'Andata e ritorno in serata.'},
+    {u:'fede_g',kind:'cerco',from:'Gangi',to:'Petralia Sottana',date:addD(1),time:'15:00',seats:1,riders:[],price:0,note:''}
+  ].map(x=>({id:uid(),ts:now-5*H,...x}));
+  const notices=[
+    {u:'info.madonie',cat:'meteo',town:'Madonie',urgent:true,title:'Allerta gialla per neve e vento',text:'Da stasera a domani possibili nevicate sopra i 900 metri e raffiche forti. Limitate gli spostamenti non necessari.',h:4},
+    {u:'info.madonie',cat:'viabilita',town:'Petralia Sottana',urgent:true,title:'Strada per Piano Battaglia: catene a bordo',text:'Fino a nuovo avviso obbligo di pneumatici invernali o catene a bordo. Possibili chiusure temporanee durante le nevicate.',h:7},
+    {u:'info.madonie',cat:'servizi',town:'Gangi',urgent:false,title:'Interruzione idrica giovedì mattina',text:'Giovedì dalle 8 alle 14 acqua sospesa in parte del centro storico per lavori sulla rete.',h:20},
+    {u:'info.madonie',cat:'ambiente',town:'Castelbuono',urgent:false,title:'Raccolta differenziata: calendario delle feste',text:'Il 25 dicembre e il 1° gennaio la raccolta è sospesa e recuperata il giorno dopo.',h:50},
+    {u:'info.madonie',cat:'comune',town:'Polizzi Generosa',urgent:false,title:'Sportello giovani: nuovi orari',text:'Lo sportello informagiovani è aperto il martedì e il giovedì dalle 16 alle 19.',h:72},
+    {u:'info.madonie',cat:'salute',town:'Geraci Siculo',urgent:false,title:'Vaccino antinfluenzale in ambulatorio',text:'Ogni mercoledì mattina senza prenotazione per over 60 e persone fragili.',h:96},
+    {u:'giulia_f',cat:'viabilita',town:'Gangi',urgent:false,title:'Lampioni spenti in villa comunale',text:'Da tre sere metà dei lampioni non funziona, attenzione la sera.',h:26},
+    {u:'info.madonie',cat:'bandi',town:'Madonie',urgent:false,title:'Servizio civile: posti nei comuni delle Madonie',text:'Progetti di 12 mesi per ragazzi dai 18 ai 28 anni in biblioteche, protezione civile e servizi sociali.',h:120},
+    {u:'info.madonie',cat:'bandi',town:'Madonie',urgent:false,title:'Contributi per studenti universitari pendolari',text:'Rimborso parziale degli abbonamenti per chi studia fuori paese. Domande entro fine gennaio.',h:170},
+    {u:'info.madonie',cat:'bandi',town:'Cefalù',urgent:false,title:'Corso gratuito per animatori turistici',text:'120 ore con stage in strutture del territorio, posti limitati.',h:200}
+  ].map(n=>({id:uid(),ts:now-n.h*H,...n}));
+  return{matches,seeks,rides,notices,msgs:[],orders:[]};
+}
 
 /* ================= HASH PASSWORD ================= */
 async function hashPw(user,pw){
@@ -648,14 +886,7 @@ async function hashPw(user,pw){
 /* ================= STORE ================= */
 function seed(){
   const H=36e5,now=Date.now();
-  const users={
-    demo:{name:'Giorgio Demo',plain:'demo1234',bio:'Account di prova di MadonieLink.',joined:now-30*24*H},
-    giulia_f:{name:'Giulia Ferrara',bio:'Coordinamento eventi'},
-    'marco.m':{name:'Marco Macaluso',bio:'Sport e outdoor'},
-    sara_l:{name:'Sara Li Puma',bio:'Musica e cultura'},
-    ale_c:{name:'Alessio Cuccia',bio:'Volontariato'},
-    fede_g:{name:'Federica Gennaro',bio:''}
-  };
+  const users=seedUsers(now);
   const c=(u,t,h)=>({id:uid(),u,t,ts:now-h*H});
   const posts=[
     {type:'evento',author:'giulia_f',title:'Cinema sotto le stelle in piazza',text:'Proiezione all\'aperto con maxi schermo, coperte e pop corn. Portate una sedia pieghevole!\nIl film lo scegliamo insieme nei commenti.',date:addD(3),time:'20:30',place:'Piazza del Popolo',cat:'cultura',likes:['marco.m','sara_l','ale_c','fede_g'],votes:[],going:['marco.m','sara_l','fede_g'],comments:[c('sara_l','Voto per un classico italiano!',5),c('marco.m','Porto io le casse per l\'audio',3)],ts:now-6*H},
@@ -671,7 +902,7 @@ function seed(){
     {type:'evento',author:'giulia_f',title:'Pulizia del parco',text:'Guanti e sacchi forniti dal Comune.',date:addD(-50),time:'09:30',place:'Villa comunale',cat:'natura',likes:['ale_c'],votes:[],going:['ale_c','marco.m'],comments:[],ts:now-60*24*H},
     {type:'evento',author:'sara_l',title:'Concerto acustico in biblioteca',text:'Tre band del paese, ingresso libero.',date:addD(-8),time:'21:00',place:'Biblioteca comunale',cat:'musica',likes:['giulia_f','fede_g'],votes:[],going:['giulia_f','fede_g'],comments:[],ts:now-15*24*H},
     {type:'evento',author:'sara_l',title:'Capodanno dei giovani',text:'Musica, buffet condiviso e brindisi a mezzanotte. Contributo spese 10 euro.',date:addD(31),time:'21:30',place:'Sala polivalente',cat:'festa',likes:['giulia_f','marco.m','ale_c','fede_g'],votes:[],going:['giulia_f','marco.m','fede_g','ale_c'],comments:[],ts:now-90*H}
-  ].map(p=>({id:uid(),img:'',promoted:false,edited:0,...p}));
+  ].concat(v3Posts(now)).map(p=>({id:uid(),img:'',promoted:false,edited:0,tix:null,...p,cat:OLDCAT[p.cat]||p.cat,town:p.town||'Gangi'}));
   const acts=[];
   posts.forEach(p=>{let k=1;p.likes.forEach(u=>acts.push({to:p.author,from:u,k:'like',pid:p.id,ts:p.ts+(k++)*9e5}));p.votes.forEach(u=>acts.push({to:p.author,from:u,k:'vote',pid:p.id,ts:p.ts+(k++)*9e5}));p.comments.forEach(cm=>acts.push({to:p.author,from:cm.u,k:'com',pid:p.id,ts:cm.ts}))});
   return{v:SCHEMA,users,posts,acts:acts.filter(a=>a.to!==a.from&&a.ts<now),me:null,seen:{},viewed:{},...seedExtra()};
@@ -686,23 +917,25 @@ function seedExtra(){
     {title:'Barista per il fine settimana',company:'Bar Belvedere',town:'Polizzi Generosa',type:'Part-time',pay:'9 € l\'ora',desc:'Banco e caffetteria il sabato e la domenica, ottimo per studenti.',req:['Maggiore età','Precisione e cortesia'],contact:'091 555 0178',days:1},
     {title:'Operatore agricolo per la raccolta della manna',company:'Cooperativa Terre Alte',town:'Castelbuono',type:'Stagionale',pay:'Da concordare',desc:'Lavoro all\'aperto nei frassineti, con formazione sulle tecniche tradizionali.',req:['Resistenza fisica','Disponibilità luglio-agosto'],contact:'coop@terrealte.example',days:12}
   ].map(j=>({id:uid(),author:null,ts:now-j.days*D,...j}));
-  const rests=[
-    {name:'Trattoria del Faggio',cuisine:'Siciliana tradizionale',town:'Gangi',price:2,offer:'-20% under 30',ic:'pot',c:0,desc:'Cucina di casa con pasta fresca, ragù di maiale nero e verdure dell\'orto.',hours:'Mar-Dom 12:30-15, 19:30-23',phone:'0921 555 0111',reviews:[r('giulia_f',5,'Le tagliatelle ai funghi sono una poesia.',3),r('marco.m',4,'Porzioni abbondanti, servizio veloce.',10)]},
-    {name:'Pizzeria Monte Alto',cuisine:'Pizzeria',town:'Petralia Soprana',price:1,offer:'Bibita offerta il giovedì',ic:'pizza',c:1,desc:'Pizza con farine di grani antichi siciliani e forno a legna.',hours:'Tutti i giorni 19-24',phone:'0921 555 0123',reviews:[r('sara_l',5,'Impasto leggerissimo!',5),r('fede_g',4,'Ottima, un po\' di attesa il sabato.',14),r('ale_c',5,'La migliore della zona.',20)]},
-    {name:'Braceria Il Pastore',cuisine:'Carne alla brace',town:'Polizzi Generosa',price:2,offer:'',ic:'flame',c:2,desc:'Carni locali alla brace, salsiccia e formaggi delle Madonie.',hours:'Gio-Dom 19:30-23:30',phone:'0921 555 0135',reviews:[r('marco.m',5,'Salsiccia pazzesca.',7)]},
-    {name:'Agriturismo Valle dei Noci',cuisine:'Agriturismo',town:'Castelbuono',price:3,offer:'-15% gruppi da 6',ic:'leaf',c:1,desc:'Menu fisso con prodotti dell\'azienda, vista sui boschi.',hours:'Ven-Dom pranzo e cena',phone:'0921 555 0147',reviews:[r('giulia_f',4,'Posto magico, perfetto per le feste.',30)]},
-    {name:'Bistrot della Torre',cuisine:'Vegetariana',town:'Geraci Siculo',price:2,offer:'-20% under 30',ic:'leaf',c:0,desc:'Piatti vegetariani creativi con legumi e ortaggi del territorio.',hours:'Mer-Lun 12-15, 19-22:30',phone:'0921 555 0159',reviews:[]},
-    {name:'Pasticceria Nuvola',cuisine:'Dolci e caffè',town:'Gangi',price:1,offer:'Cornetto + caffè 2 €',ic:'cup',c:2,desc:'Cannoli riempiti al momento e dolci alla manna.',hours:'Tutti i giorni 7-21',phone:'0921 555 0162',reviews:[r('sara_l',5,'Cannolo da 10 e lode.',2),r('ale_c',5,'Colazione top.',8)]}
-  ].map(x=>({id:uid(),...x}));
-  return{jobs,rests,bookings:[],apps:[],saved:{}};
+  return{jobs,places:seedPlaces(),apps:[],saved:{},...seedMore()};
 }
 function migrate(s){
   if(!s||typeof s!=='object'||!s.users||!Array.isArray(s.posts))return null;
-  s.v=SCHEMA;s.acts=Array.isArray(s.acts)?s.acts:[];s.seen=s.seen||{};s.viewed=s.viewed||{};
-  if(!Array.isArray(s.jobs)||!Array.isArray(s.rests)){const x=seedExtra();s.jobs=Array.isArray(s.jobs)?s.jobs:x.jobs;s.rests=Array.isArray(s.rests)?s.rests:x.rests}
-  s.bookings=Array.isArray(s.bookings)?s.bookings:[];s.apps=Array.isArray(s.apps)?s.apps:[];s.saved=s.saved||{};
+  const oldV=s.v||1;s.v=SCHEMA;s.acts=Array.isArray(s.acts)?s.acts:[];s.seen=s.seen||{};s.viewed=s.viewed||{};
+  const x=seedExtra();
+  ['jobs','apps','matches','seeks','rides','notices','msgs','orders'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=x[k]});
+  s.saved=s.saved||{};
+  if(!Array.isArray(s.places)){
+    s.places=x.places;
+    (Array.isArray(s.rests)?s.rests:[]).forEach(r=>{const n=s.places.find(p=>p.name===r.name);if(n&&Array.isArray(r.reviews))r.reviews.forEach(v=>{if(!n.reviews.some(z=>z.u===v.u&&z.t===v.t))n.reviews.push(v)})});
+    (Array.isArray(s.bookings)?s.bookings:[]).forEach(b=>{const r=(s.rests||[]).find(z=>z.id===b.rid),n=r&&s.places.find(p=>p.name===r.name);if(n)s.orders.push({id:b.id||uid(),u:b.u,kind:'tavolo',title:'Tavolo per '+plur(b.people||2,'persona','persone'),place:n.name,pid:n.id,date:b.date,time:b.time,qty:b.people||2,total:0,note:b.note||'',st:'Richiesta inviata',code:mkCode(),ts:b.ts||Date.now()})});
+  }
+  delete s.rests;delete s.bookings;
+  const su=seedUsers(Date.now());for(const k in su)if(!s.users[k]&&k!=='demo')s.users[k]=su[k];
   for(const k in s.users){const u=s.users[k];if(u.pass&&!u.hash&&!u.plain)u.plain=u.pass;delete u.pass}
-  s.posts.forEach(p=>{p.id=String(p.id||uid());['likes','votes','going','comments'].forEach(f=>p[f]=Array.isArray(p[f])?p[f]:[]);p.comments.forEach(c=>c.id=c.id||uid());p.img=safeImg(p.img);p.type=TYPES[p.type]?p.type:'proposta';p.cat=CATS[p.cat]?p.cat:'festa';p.date=validISO(p.date||'')?p.date:'';p.title=String(p.title||'');p.text=String(p.text||'')});
+  if(oldV<3)v3Posts(Date.now()).forEach(p=>s.posts.push({id:uid(),img:'',promoted:false,edited:0,...p}));
+  s.posts.forEach(p=>{p.id=String(p.id||uid());['likes','votes','going','comments'].forEach(f=>p[f]=Array.isArray(p[f])?p[f]:[]);p.comments.forEach(c=>c.id=c.id||uid());p.img=safeImg(p.img);p.type=TYPES[p.type]?p.type:'proposta';p.cat=CATS[p.cat]?p.cat:(OLDCAT[p.cat]||'sociali');p.town=TOWNS.includes(p.town)?p.town:'Gangi';p.date=validISO(p.date||'')?p.date:'';p.title=String(p.title||'');p.text=String(p.text||'');
+    p.tix=p.tix&&typeof p.tix==='object'?{price:Math.max(0,Number(p.tix.price)||0),seats:Math.max(1,parseInt(p.tix.seats,10)||1),sold:Math.max(0,parseInt(p.tix.sold,10)||0)}:null});
   return s;
 }
 function load(){
@@ -756,7 +989,7 @@ $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)re
     const h=await hashPw(u,pw);
     if(reg){
       if(S.users[u])return setErr('#aErr','Questo nome utente è già preso','#aUser');
-      S.users[u]={name:n,hash:h,bio:'',joined:Date.now()};
+      S.users[u]={name:n,hash:h,bio:'',joined:Date.now(),biz:$('#aBiz').checked};
     }else{
       const x=S.users[u],ok=x&&((x.hash&&x.hash===h)||(x.plain&&x.plain===pw));
       if(!ok)return setErr('#aErr','Nome utente o password non corretti','#aPass');
@@ -781,7 +1014,7 @@ function avatar(u,size){const x=S.users[u]||{name:u},st=size?`width:${size}px;he
 function postHTML(p){
   const u=S.users[p.author]||{name:p.author},T=TYPES[p.type],m=me(),img=safeImg(p.img);
   const liked=p.likes.includes(m),going=p.going.includes(m),voted=p.votes.includes(m),past=p.date&&p.date<today();
-  const meta=[p.date?`<span>${ic(P.cal)}${esc(fmtD(p.date))}</span>`:'',p.time?`<span>${ic(P.clock)}${esc(p.time)}</span>`:'',p.place?`<span>${ic(P.pin)}${esc(p.place)}</span>`:''].join('');
+  const meta=[p.date?`<span>${ic(P.cal)}${esc(fmtD(p.date))}</span>`:'',p.time?`<span>${ic(P.clock)}${esc(p.time)}</span>`:'',(p.place||p.town)?`<span>${ic(P.pin)}${esc([p.place,p.town].filter(Boolean).join(', '))}</span>`:''].join('');
   let extra='';
   if(p.type==='proposta'){
     const n=p.votes.length,pc=Math.min(100,n/VOTES_NEEDED*100),can=n>=VOTES_NEEDED&&!p.promoted;
@@ -792,17 +1025,17 @@ function postHTML(p){
   const gl=inCal(p)&&!past?`<a class="gcal" href="${esc(gcal(p))}" target="_blank" rel="noopener noreferrer">${ic(P.ext)}Aggiungi a Google Calendar</a>`:'';
   const cn=p.comments.length,fg=img?'#ffffff':T.fg;
   return `<article class="post" id="post-${p.id}" aria-labelledby="t-${p.id}">
-  <div class="ph">${avatar(p.author)}<div class="who"><b>${esc(u.name)}${medalTag(p.author)}</b><small>@${esc(p.author)} · ${ago(p.ts)}</small></div><span class="tag" style="background:${T.bg};color:${T.fg}">${T.l}</span><button type="button" class="ib" data-a="menu" data-id="${p.id}" aria-label="Opzioni post">${ic(P.dots)}</button></div>
+  <div class="ph">${avatar(p.author)}<div class="who"><b>${esc(u.name)}${bizTag(p.author)}${medalTag(p.author)}</b><small>@${esc(p.author)} · ${ago(p.ts)}</small></div><span class="tag" style="background:${T.bg};color:${T.fg}">${T.l}</span><button type="button" class="ib" data-a="menu" data-id="${p.id}" aria-label="Opzioni post">${ic(P.dots)}</button></div>
   <div class="cover ${fg==='#111111'?'lt':''}" data-dbl="${p.id}" style="color:${fg}">${cover(p)}<h2 id="t-${p.id}">${esc(p.title)}</h2>${meta?`<div class="meta">${meta}</div>`:''}<svg class="heart" viewBox="0 0 24 24" aria-hidden="true">${P.heart}</svg></div>
   <div class="acts"><button type="button" class="ib" data-a="like" data-id="${p.id}" aria-pressed="${liked}" aria-label="Mi piace">${ic(P.heart)}</button><button type="button" class="ib" data-a="com" data-id="${p.id}" aria-label="Commenti (${cn})">${ic(P.chat)}</button><button type="button" class="ib" data-a="share" data-id="${p.id}" aria-label="Condividi">${ic(P.send)}</button><span class="sp"></span>
-  ${p.type!=='proposta'?`<button type="button" class="go" data-a="going" data-id="${p.id}" aria-pressed="${going}" ${past?'disabled':''}>${ic(going?P.check:P.hand)}${going?'Partecipo':'Partecipa'} · ${p.going.length}</button>`:''}</div>
+  ${p.type!=='proposta'?(p.tix&&!past?(()=>{const mt=myTix(p),left=tixLeft(p);return`<button type="button" class="go" data-a="tix" data-id="${p.id}" aria-pressed="${!!mt}" ${!mt&&!left?'disabled':''}>${ic(mt?P.check:P.ticket)}${mt?(p.tix.price?'Hai il biglietto':'Posto prenotato'):!left?'Esaurito':p.tix.price?'Biglietti · '+eur(p.tix.price):'Prenota gratis'}</button>`})():`<button type="button" class="go" data-a="going" data-id="${p.id}" aria-pressed="${going}" ${past?'disabled':''}>${ic(going?P.check:P.hand)}${going?'Partecipo':'Partecipa'} · ${p.going.length}</button>`):''}</div>
   <div class="pb"><span class="likes">${plur(p.likes.length,'mi piace','mi piace')}</span><p><b>@${esc(p.author)}</b> ${esc(p.text)}</p>${p.edited?'<span class="ed">Modificato</span>':''}${cn?`<button type="button" class="more" data-a="com" data-id="${p.id}">${cn===1?'Mostra 1 commento':'Mostra tutti i '+cn+' commenti'}</button>`:''}</div>
   ${extra}${gl}</article>`;
 }
 function gcal(p){
   const [h,mi]=(p.time||'18:00').split(':').map(Number),d=parse(p.date);d.setHours(h||0,mi||0);
   const e=new Date(d.getTime()+2*36e5),f=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(p.title)+'&dates='+f(d)+'/'+f(e)+'&ctz=Europe/Rome&details='+encodeURIComponent((p.text||'')+'\n\nMadonieLink')+'&location='+encodeURIComponent((p.place?p.place+', ':'')+'Gangi PA');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(p.title)+'&dates='+f(d)+'/'+f(e)+'&ctz=Europe/Rome&details='+encodeURIComponent((p.text||'')+'\n\nMadonieLink')+'&location='+encodeURIComponent((p.place?p.place+', ':'')+(p.town||'Gangi')+' PA');
 }
 function rowHTML(p,i){
   const T=TYPES[p.type],im=bgImg(p.img);
@@ -822,12 +1055,12 @@ function installCard(){
 
 /* ================= VIEWS ================= */
 function vFeed(){
-  const t=today(),up=S.posts.filter(p=>inCal(p)&&p.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,10);
-  const list=S.posts.filter(p=>filter==='tutti'||p.type===filter).sort((a,b)=>b.ts-a.ts);
+  const t=today(),up=S.posts.filter(p=>inCal(p)&&p.date>=t&&evMatch(p,false)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,10);
+  const list=S.posts.filter(p=>(filter==='tutti'||p.type===filter)&&evMatch(p)).sort((a,b)=>F.edate!=='tutte'?(a.date+a.time).localeCompare(b.date+b.time):b.ts-a.ts);
   const viewed=S.viewed[me()]||[];
   return `<h2 class="sr">Bacheca eventi</h2><div class="stories" role="list" aria-label="Prossimi eventi">${up.map(p=>{const d=parse(p.date),im=bgImg(p.img),T=TYPES[p.type];return`<button type="button" role="listitem" class="story" data-a="goto" data-id="${p.id}" aria-label="${esc(p.title)}, ${esc(fmtLong(p.date))}"><span class="ring ${viewed.includes(p.id)?'seen':''}"><div style="background-color:${T.bg};color:${T.fg};${im}">${im?'':`${d.getDate()}<br>${MES[d.getMonth()]}`}</div></span><span>${esc(p.title)}</span></button>`}).join('')}</div>
-  <div class="chips" role="group" aria-label="Filtra per tipo">${[['tutti','Tutti'],['evento','Eventi'],['proposta','Proposte'],['uscita','Uscite']].map(([k,l])=>`<button type="button" class="chip" data-a="filter" data-id="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div>
-  <div id="feedList">${list.length?list.map(postHTML).join(''):`<div class="empty">${ic(P.bulb)}<br>Ancora niente qui. Tocca + per pubblicare il primo post.</div>`}</div>
+  <div class="chips" role="group" aria-label="Filtra per tipo">${[['tutti','Tutti'],['evento','Eventi'],['proposta','Proposte'],['uscita','Uscite']].map(([k,l])=>`<button type="button" class="chip" data-a="filter" data-id="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}</div>${evFilters(true)}
+  <div id="feedList">${list.length?list.map(postHTML).join(''):`<div class="empty">${ic(P.bulb)}<br>Nessun post con questi filtri. Tocca + per pubblicarne uno.</div>`}</div>
   <p class="sample">I contenuti iniziali sono di esempio.</p>`;
 }
 const searchPosts=q=>S.posts.filter(p=>[p.title,p.text,p.place,p.author,CATS[p.cat][0],TYPES[p.type].l].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts);
@@ -835,19 +1068,37 @@ function resHTML(r){return `<div class="sec" style="padding-top:0"><h3>${plur(r.
 function vCerca(){
   const q=query.trim().toLowerCase(),res=q?resAll(q):null;
   return `<div class="sec"><h2>Cerca</h2></div>
-  <div class="search" role="search">${ic(P.search)}<label for="q" class="sr">Cerca</label><input id="q" type="search" placeholder="Eventi, lavoro, ristoranti, persone" value="${esc(query)}" autocomplete="off" enterkeyhint="search"></div>
-  <div id="exRes">${res||''}</div><div id="exMain" ${res?'hidden':''}><div class="empty">${ic(P.search)}<br>Cerca in tutte e tre le sezioni.</div></div>`;
+  <div class="search" role="search">${ic(P.search)}<label for="q" class="sr">Cerca</label><input id="q" type="search" placeholder="Eventi, sport, locali, lavoro, corsi…" value="${esc(query)}" autocomplete="off" enterkeyhint="search"></div>
+  <div id="exRes">${res||''}</div><div id="exMain" ${res?'hidden':''}><div class="empty">${ic(P.search)}<br>Cerca in tutte le sezioni di MadonieLink.</div></div>`;
+}
+const SECS=[
+  ['feed','Attività ed eventi','star','#00a000','#fff'],
+  ['sport','Sport e tempo libero','ball','#006bdd','#fff'],
+  ['food','Food & Drink','fork','#ffbe00','#111'],
+  ['lavoro','Job','brief','#111111','#fff'],
+  ['stay','Strutture ricettive','bed','#00a000','#fff'],
+  ['mob','Mobilità e trasporti','bus','#006bdd','#fff'],
+  ['edu','Istruzione e formazione','cap','#ffbe00','#111'],
+  ['avvisi','Avvisi e informazioni','mega','#111111','#fff']];
+function secSub(v){
+  const t=today(),pl=sec=>S.places.filter(x=>x.sec===sec);
+  switch(v){
+    case'feed':{const up=S.posts.filter(p=>inCal(p)&&p.date>=t).length,ideas=S.posts.filter(p=>p.type==='proposta'&&!p.promoted).length;return `${plur(up,'evento in arrivo','eventi in arrivo')} · ${plur(ideas,'idea da votare','idee da votare')}`}
+    case'sport':{const m=S.matches.filter(x=>x.date>=t&&x.players.length+(x.ext||0)<x.need).length;return `${plur(pl('sport').length,'struttura','strutture')} · ${plur(m,'partita aperta','partite aperte')}`}
+    case'food':return `${plur(pl('food').length,'locale','locali')} · ${pl('food').filter(x=>x.delivery).length} con consegna`;
+    case'lavoro':return `${plur(S.jobs.length,'offerta','offerte')} · ${plur(S.seeks.length,'domanda','domande')}`;
+    case'stay':{const p=pl('stay').flatMap(x=>x.items.map(i=>i.p)).filter(Boolean);return `${plur(pl('stay').length,'struttura','strutture')}${p.length?' · da '+eur(Math.min(...p))+' a notte':''}`}
+    case'mob':return `${plur(LINES.length,'linea bus','linee bus')} · ${plur(S.rides.filter(r=>r.date>=t).length,'passaggio','passaggi')}`;
+    case'edu':return `${plur(pl('edu').reduce((a,x)=>a+x.items.filter(i=>i.k==='corso'||i.k==='abb').length,0),'corso','corsi')} · ${plur(pl('edu').length,'scuola o centro','scuole e centri')}`;
+    case'avvisi':{const u=S.notices.filter(n=>n.urgent).length;return `${plur(S.notices.length,'avviso','avvisi')}${u?` · ${u} ${u===1?'urgente':'urgenti'}`:''}`}
+  }
+  return '';
 }
 function vMenu(){
-  const m=me(),t=today(),up=S.posts.filter(p=>inCal(p)&&p.date>=t).length,ideas=S.posts.filter(p=>p.type==='proposta'&&!p.promoted).length;
-  const wk=Date.now()-7*864e5,newJobs=S.jobs.filter(j=>j.ts>wk).length,offers=S.rests.filter(x=>x.offer).length;
-  const A=[
-    ['ristoranti','Ristoranti',P.fork,'#ffbe00','#111',`${plur(S.rests.length,'locale','locali')} · ${offers} con offerte`],
-    ['lavoro','Lavoro',P.brief,'#006bdd','#fff',`${plur(S.jobs.length,'offerta','offerte')}${newJobs?` · ${newJobs} questa settimana`:''}`],
-    ['feed','Eventi',P.star,'#00a000','#fff',`${plur(up,'evento in arrivo','eventi in arrivo')} · ${plur(ideas,'idea da votare','idee da votare')}`]];
+  const m=me();
   return `${installCard()}<div class="hi"><h2>Ciao ${esc(S.users[m].name.split(' ')[0])}</h2><p>Cosa cerchi oggi sulle Madonie?</p></div>
-  <nav class="areas" aria-label="Sezioni">${A.map(([v,l,i,bg,fg,sub])=>`<button type="button" class="area" data-a="open" data-id="${v}" style="background:${bg};color:${fg}"><svg class="bg" viewBox="0 0 400 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.18)}</svg><span class="big" style="${fg==='#111'?'background:rgba(255,255,255,.4)':''}">${ic(i)}</span><span class="tx"><b>${l}</b><small>${sub}</small></span><span class="chev">${ic(P.right)}</span></button>`).join('')}</nav>
-  <button type="button" class="prow" data-a="open" data-id="profile">${avatar(m)}<span class="tx"><b>Il tuo profilo</b><small>Post, prenotazioni e candidature</small></span>${ic(P.right)}</button>`;
+  <nav class="areas" aria-label="Sezioni">${SECS.map(([v,l,i,bg,fg])=>`<button type="button" class="area" data-a="open" data-id="${v}" style="background:${bg};color:${fg}"><svg class="bg" viewBox="0 0 400 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.18)}</svg><span class="big" style="${fg==='#111'?'background:rgba(255,255,255,.4)':''}">${ic(P[i])}</span><span class="tx"><b>${l}</b><small>${secSub(v)}</small></span><span class="chev">${ic(P.right)}</span></button>`).join('')}</nav>
+  <button type="button" class="prow" data-a="open" data-id="profile" style="margin-top:6px">${avatar(m)}<span class="tx"><b>Il tuo profilo</b><small>Post, prenotazioni, biglietti e candidature</small></span>${ic(P.right)}</button>`;
 }
 function vIdee(){
   const pr=S.posts.filter(p=>p.type==='proposta').sort((a,b)=>(a.promoted-b.promoted)||b.votes.length-a.votes.length||b.likes.length-a.likes.length);
@@ -858,7 +1109,7 @@ function vIdee(){
 }
 function vCal(){
   const y=calM.getFullYear(),mo=calM.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,start=new Date(y,mo,1-first),t=today(),m=me(),now=new Date();
-  const ev=S.posts.filter(inCal),byDay={};ev.forEach(p=>(byDay[p.date]=byDay[p.date]||[]).push(p));
+  const ev=S.posts.filter(p=>inCal(p)&&evMatch(p,false)),byDay={};ev.forEach(p=>(byDay[p.date]=byDay[p.date]||[]).push(p));
   const weeks=Math.ceil((first+new Date(y,mo+1,0).getDate())/7);
   let cells='';
   for(let i=0;i<weeks*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d),es=byDay[k]||[];
@@ -867,7 +1118,7 @@ function vCal(){
   const next=ev.filter(p=>p.date>=t).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,8);
   const monthCount=ev.filter(p=>p.date.startsWith(`${y}-${pad(mo+1)}`)).length;
   const row=p=>`<button type="button" class="evrow" data-a="goto" data-id="${p.id}"><span class="tm">${esc(p.time||'--:--')}<small>${esc(fmtD(p.date))}</small></span><span class="st" style="background:${TYPES[p.type].bg}"></span><span class="tx"><b>${esc(p.title)}</b><small>${p.place?esc(p.place)+' · ':''}${plur(p.going.length,'partecipante','partecipanti')}</small></span>${p.going.includes(m)?'<span class="me">Ci sei</span>':''}</button>`;
-  return `<div class="sec"><h2>Calendario</h2><small>${plur(monthCount,'evento','eventi')} questo mese</small></div>
+  return `<div class="sec"><h2>Calendario</h2><small>${plur(monthCount,'evento','eventi')} questo mese</small></div>${evFilters(false)}
   <div class="calbox"><div class="calh"><button type="button" class="ib" data-a="mon" data-id="-1" aria-label="Mese precedente">${ic(P.left)}</button><h3 aria-live="polite">${calM.toLocaleDateString('it-IT',{month:'long',year:'numeric'})}</h3>${(y!==now.getFullYear()||mo!==now.getMonth())?'<button type="button" class="chip" data-a="todayBtn">Oggi</button>':''}<button type="button" class="ib" data-a="mon" data-id="1" aria-label="Mese successivo">${ic(P.right)}</button></div>
   <div class="grid7">${['L','M','M','G','V','S','D'].map(d=>`<span class="dw" aria-hidden="true">${d}</span>`).join('')}${cells}</div>
   <div class="legend" aria-hidden="true"><span><i style="background:${TYPES.evento.bg}"></i>Evento</span><span><i style="background:${TYPES.uscita.bg}"></i>Uscita</span><span><i style="background:${TYPES.proposta.bg}"></i>Proposta approvata</span></div></div>
@@ -890,15 +1141,15 @@ function leaders(){
 function vProfile(){
   const m=me(),u=S.users[m],mine=S.posts.filter(p=>p.author===m).sort((a,b)=>b.ts-a.ts),joined=S.posts.filter(p=>p.author!==m&&(p.going.includes(m)||p.votes.includes(m))).sort((a,b)=>(a.date||'z').localeCompare(b.date||'z'));
   const likes=mine.reduce((a,p)=>a+p.likes.length,0),list=ptab==='mine'?mine:joined;
-  const grid=ptab==='tavoli'?myBookings():ptab==='lavoro'?myWork():list.length?`<div class="pgrid">${list.map(p=>{const im=bgImg(p.img),T=TYPES[p.type];return`<button type="button" class="${im?'phb':''}" data-a="goto" data-id="${p.id}" style="background-color:${T.bg};color:${im?'#fff':T.fg};${im}">${ic(P[T.ic])}<span>${esc(p.title)}</span></button>`}).join('')}</div>`:
+  const grid=ptab==='pren'?myOrders():ptab==='lavoro'?myWork():list.length?`<div class="pgrid">${list.map(p=>{const im=bgImg(p.img),T=TYPES[p.type];return`<button type="button" class="${im?'phb':''}" data-a="goto" data-id="${p.id}" style="background-color:${T.bg};color:${im?'#fff':T.fg};${im}">${ic(P[T.ic])}<span>${esc(p.title)}</span></button>`}).join('')}</div>`:
     `<div class="empty">${ic(P.star)}<br>${ptab==='mine'?'Non hai ancora pubblicato nulla.':'Non partecipi ancora a nessun evento.'}<br>${ptab==='mine'?'<button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="new" data-id="proposta">Pubblica la tua prima idea</button>':''}</div>`;
   return `<h2 class="sr">Il tuo profilo</h2><div class="pf"><div class="big">${avatar(m)}<button type="button" class="cam" data-a="edit" aria-label="Cambia foto profilo">${ic(P.cam)}</button></div><div class="stats"><div><b>${mine.length}</b><small>Post</small></div><div><b>${joined.length}</b><small>Adesioni</small></div><div><b>${likes}</b><small>Mi piace</small></div></div></div>
-  <div class="bio"><b>${esc(u.name)}${medalTag(m)}</b><p>@${esc(m)}</p>${u.head?`<p style="color:var(--ink);font-weight:800">${esc(u.head)}</p>`:''}${u.bio?`<p style="color:var(--ink)">${esc(u.bio)}</p>`:''}${u.otw?'<span class="otw">Cerca lavoro</span>':''}</div>${(u.skills||[]).length?`<div class="skills" aria-label="Competenze">${u.skills.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}${medalCard(m)}
+  <div class="bio"><b>${esc(u.name)}${bizTag(m)}${medalTag(m)}</b><p>@${esc(m)}${u.biz?' · account business':''}</p>${u.head?`<p style="color:var(--ink);font-weight:800">${esc(u.head)}</p>`:''}${u.bio?`<p style="color:var(--ink)">${esc(u.bio)}</p>`:''}${u.otw?'<span class="otw">Cerca lavoro</span>':''}</div>${(u.skills||[]).length?`<div class="skills" aria-label="Competenze">${u.skills.map(k=>`<span>${esc(k)}</span>`).join('')}</div>`:''}${medalCard(m)}
   <div class="pbtns"><button type="button" class="btn ghost" data-a="edit">${ic(P.edit)}Modifica</button><button type="button" class="btn ghost" data-a="logout">${ic(P.logout)}Esci</button></div>
   ${PWA&&!standalone()?`<div style="padding:0 16px 16px"><button type="button" class="btn ghost" data-a="install">${ic(P.dl)}Installa l'app sul telefono</button></div>`:''}
-  <div class="ptabs" role="tablist"><button type="button" role="tab" data-a="ptab" data-id="mine" aria-selected="${ptab==='mine'}">Post</button><button type="button" role="tab" data-a="ptab" data-id="joined" aria-selected="${ptab==='joined'}">Eventi</button><button type="button" role="tab" data-a="ptab" data-id="tavoli" aria-selected="${ptab==='tavoli'}">Tavoli</button><button type="button" role="tab" data-a="ptab" data-id="lavoro" aria-selected="${ptab==='lavoro'}">Lavoro</button></div>${grid}`;
+  <div class="ptabs" role="tablist"><button type="button" role="tab" data-a="ptab" data-id="mine" aria-selected="${ptab==='mine'}">Post</button><button type="button" role="tab" data-a="ptab" data-id="joined" aria-selected="${ptab==='joined'}">Eventi</button><button type="button" role="tab" data-a="ptab" data-id="pren" aria-selected="${ptab==='pren'}">Prenotazioni</button><button type="button" role="tab" data-a="ptab" data-id="lavoro" aria-selected="${ptab==='lavoro'}">Lavoro</button></div>${grid}`;
 }
-const VIEWS={menu:[vMenu,'MadonieLink'],feed:[vFeed,'Eventi'],idee:[vIdee,'Eventi'],cal:[vCal,'Eventi'],profile:[vProfile,'Profilo'],lavoro:[vJobs,'Lavoro'],ristoranti:[vRests,'Ristoranti'],cerca:[vCerca,'Cerca']};
+const VIEWS={menu:[vMenu,'MadonieLink'],feed:[vFeed,'Eventi'],idee:[vIdee,'Eventi'],cal:[vCal,'Eventi'],profile:[vProfile,'Profilo'],sport:[vSport,'Sport e tempo libero'],food:[vFood,'Food & Drink'],lavoro:[vJobs,'Job'],stay:[vStay,'Strutture ricettive'],mob:[vMob,'Mobilità'],edu:[vEdu,'Formazione'],avvisi:[vAvvisi,'Avvisi e info'],cerca:[vCerca,'Cerca']};
 const EVENTI=['feed','idee','cal','profile'];
 function render(keep){
   if(!me())return;
@@ -919,13 +1170,368 @@ let sTimer;
 function onSearch(e){query=e.target.value;clearTimeout(sTimer);sTimer=setTimeout(()=>{const q=query.trim().toLowerCase(),box=$('#exRes'),main=$('#exMain');if(!box)return;
   if(!q){box.innerHTML='';main.hidden=false;return}box.innerHTML=resAll(q);main.hidden=true},150)}
 function go(v,opts={}){
-  if(v==='explore')v='idee';
+  if(v==='explore')v='idee';if(v==='ristoranti')v='food';
   if(!VIEWS[v])v='menu';view=v;
   const ev=EVENTI.includes(v);$('#tabs').hidden=!ev;$('#main').classList.toggle('notabs',!ev);
   $('#bBack').hidden=v==='menu';$('#hMark').hidden=v!=='menu';
   $$('#tabs [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   $('#hTitle').textContent=VIEWS[v][1];render();$('#main').scrollTop=0;
   if(!opts.noHash){try{if(location.hash!=='#'+v)history.replaceState(history.state,'','#'+v)}catch(e){}}
+}
+
+/* ================= HELPER SEZIONI ================= */
+const F={ecat:'tutte',edate:'tutte',etown:'tutti',stab:'strutture',stipo:'tutti',ssport:'tutti',stown:'tutti',fcat:'tutti',ftown:'tutti',fserv:'tutti',hcat:'tutti',htown:'tutti',ucat:'tutti',utown:'tutti',mtab:'bus',mtown:'tutti',atab:'avvisi',acat:'tutti',atown:'tutti',jtab:'offerte',jtown:'tutti'};
+const eur=n=>{n=Number(n)||0;return n.toLocaleString('it-IT',{style:'currency',currency:'EUR',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
+const r2=n=>Math.round(n*100)/100;
+const townOpts=l=>[['tutti','Tutti i paesi'],...l.map(t=>[t,t])];
+const placeTowns=sec=>[...new Set(S.places.filter(x=>x.sec===sec).map(x=>x.town))].sort();
+const bizTag=u=>S.users[u]&&S.users[u].biz?`<svg class="bz" viewBox="0 0 24 24" role="img" aria-label="Account business"><circle cx="12" cy="12" r="11" fill="#006bdd"/><path d="m7 12.5 3.2 3L17 8.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'';
+const uname=u=>(S.users[u]&&S.users[u].name)||u;
+function fbar(defs){return `<div class="fbar" style="--n:${defs.length}">${defs.map(([k,l,opts])=>`<div><label for="f-${k}">${l}</label><select id="f-${k}" data-f="${k}">${opts.map(([v,t])=>`<option value="${esc(v)}" ${F[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`).join('')}</div>`}
+function segTabs(k,opts){return `<div class="segx" role="tablist" style="grid-template-columns:repeat(${opts.length},minmax(0,1fr))">${opts.map(([v,l,i])=>`<button type="button" role="tab" data-a="seg" data-k="${k}" data-id="${v}" aria-selected="${F[k]===v}">${i?ic(i):''}${l}</button>`).join('')}</div>`}
+function chipsF(k,opts,label){return `<div class="chips" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" class="chip" data-a="fset" data-k="${k}" data-id="${esc(v)}" aria-pressed="${F[k]===v}">${esc(l)}</button>`).join('')}</div>`}
+function heroB(bg,fg,title,text,btn,act,id){return `<div class="hero" style="background:${bg};color:${fg}"><svg class="pp" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.14)}</svg><h3>${title}</h3><p>${text}</p>${btn?`<button type="button" class="btn" style="color:${bg==='#ffbe00'?'#111':bg}" data-a="${act}"${id?` data-id="${id}"`:''}>${btn}</button>`:''}</div>`}
+const emptyB=(i,t,btn)=>`<div class="empty">${ic(i)}<br>${t}${btn||''}</div>`;
+const sample=t=>`<p class="sample">${t}</p>`;
+function stepper(k,min,max,lbl){return `<div class="stepper"><button type="button" data-g="step" data-k="${k}" data-n="-1" data-min="${min}" data-max="${max}" aria-label="${lbl||'Uno'} in meno">−</button><b id="st-${k}" aria-live="polite">${BK[k]}</b><button type="button" data-g="step" data-k="${k}" data-n="1" data-min="${min}" data-max="${max}" aria-label="${lbl||'Uno'} in più">+</button></div>`}
+function pickChips(k,opts,label){return `<div class="slots" role="group" aria-label="${label}">${opts.map(([v,l,dis])=>`<button type="button" class="chip" data-g="pick" data-k="${k}" data-id="${esc(v)}" aria-pressed="${BK[k]===v}" ${dis?'disabled':''}>${esc(l)}</button>`).join('')}</div>`}
+const totBox=v=>`<div class="sum"><div class="r t"><span>Totale</span><span id="bkTot">${v==null?'—':v?eur(v):'Gratis'}</span></div></div>`;
+function qr(code){
+  let h=2166136261,mod='';const fz=(x,y)=>(x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12);
+  for(let y=0;y<21;y++)for(let x=0;x<21;x++){h^=code.charCodeAt((x+y*21)%code.length)+x*7+y;h=Math.imul(h,16777619)>>>0;if(!fz(x,y)&&(h>>>28)&1)mod+=`M${x} ${y}h1v1h-1z`}
+  const fd=(x,y)=>`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`;
+  return `<svg class="qr" viewBox="-1 -1 23 23" role="img" aria-label="Codice ${esc(code)}"><path fill="#111" d="${mod}"/><path fill="#111" fill-rule="evenodd" d="${fd(0,0)}${fd(14,0)}${fd(0,14)}"/></svg>`;
+}
+
+/* ================= EVENTI: filtri e biglietti ================= */
+function evMatch(p,useDate=true){
+  if(F.ecat!=='tutte'&&p.cat!==F.ecat)return false;
+  if(F.etown!=='tutti'&&p.town!==F.etown)return false;
+  if(useDate&&F.edate!=='tutte'){
+    if(!p.date)return false;const t=today();let a=t,b=t;
+    if(F.edate==='7')b=addD(7);else if(F.edate==='30')b=addD(30);
+    else if(F.edate==='weekend'){const wd=new Date().getDay();if(wd!==0){const s=(6-wd+7)%7;a=addD(s);b=addD(s+1)}}
+    if(p.date<a||p.date>b)return false;
+  }
+  return true;
+}
+const evFilters=withDate=>fbar([['ecat','Categoria',[['tutte','Tutte'],...Object.entries(CATS).map(([k,c])=>[k,c[0]])]],...(withDate?[['edate','Quando',[['tutte','Sempre'],['oggi','Oggi'],['weekend','Weekend'],['7','7 giorni'],['30','30 giorni']]]]:[]),['etown','Paese',townOpts(TOWNS)]]);
+const tixUsed=p=>S.orders.filter(o=>o.ref===p.id&&o.st!=='Annullato').reduce((a,o)=>a+(o.qty||1),0);
+const tixLeft=p=>p.tix?Math.max(0,p.tix.seats-(p.tix.sold||0)-tixUsed(p)):0;
+const myTix=p=>S.orders.find(o=>o.ref===p.id&&o.u===me()&&o.st!=='Annullato');
+function tixForm(p){
+  BK.tot=()=>r2(p.tix.price*BK.qty);
+  return `<p style="margin-top:0"><b style="font-weight:900;font-size:17px">${esc(p.title)}</b><br><span style="color:var(--mut);font-weight:700">${esc(fmtLong(p.date))} alle ${esc(p.time)} · ${esc([p.place,p.town].filter(Boolean).join(', '))}</span></p>
+  <p class="hint">Organizza ${esc(uname(p.author))}${bizTag(p.author)} · ${plur(tixLeft(p),'posto disponibile','posti disponibili')}</p>
+  <span class="lab">${p.tix.price?'Quanti biglietti?':'Quanti posti?'}</span>${stepper('qty',1,BK.max,'Un biglietto')}
+  <div style="height:12px"></div><div class="sum"><div class="r"><span>Prezzo</span><span>${p.tix.price?eur(p.tix.price)+' a persona':'Ingresso gratuito'}</span></div></div>${totBox(BK.tot())}
+  <div style="height:12px"></div><button type="button" class="btn" data-g="tx-go" data-id="${p.id}">Continua</button>`;
+}
+function openTix(p,from){
+  const mt=myTix(p);if(mt){openGen('Il tuo biglietto',okHTML(mt,true),from);return}
+  const left=tixLeft(p);if(!left){toast('Posti esauriti');return}
+  BK={qty:1,max:Math.min(6,left)};openGen(p.tix.price?'Biglietti':'Prenota il posto',tixForm(p),from);
+}
+function tixGo(p){if(!p)return;
+  checkout({kind:'biglietto',title:p.title,place:[p.place,p.town].filter(Boolean).join(', '),ref:p.id,date:p.date,time:p.time,qty:BK.qty,total:BK.tot(),
+    lines:[[p.title,''],[p.tix.price?'Biglietti':'Posti',`${BK.qty} × ${p.tix.price?eur(p.tix.price):'gratis'}`]],
+    after:()=>{const m=me();if(!p.going.includes(m)){p.going.push(m);act(p.author,'going',p.id)}},
+    back:()=>setGen(p.tix.price?'Biglietti':'Prenota il posto',tixForm(p))});
+}
+
+/* ================= STRUTTURE (food, sport, alloggi, formazione, noleggi) ================= */
+const PCATS={
+  food:{ristoranti:'Ristoranti',pizzerie:'Pizzerie',bar:'Bar',pub:'Pub',rosticcerie:'Rosticcerie',fastfood:'Fast food'},
+  sport:{classici:'Sport classici',avventura:'Avventura'},
+  stay:{hotel:'Hotel',bb:'B&B',agri:'Agriturismi',rifugi:'Rifugi',case:'Case vacanza',ostelli:'Ostelli'},
+  edu:{scuole:'Scuole',lingue:'Lingue',informatica:'Informatica',patente:'Patente',arte:'Musica e arte',ripetizioni:'Ripetizioni'},
+  mob:{taxi:'Taxi e NCC',noleggio:'Noleggio'}};
+const SPORTS={classici:['Calcio','Calcetto','Tennis','Padel','Pallavolo','Basket','Palestra','Nuoto'],avventura:['Escursionismo','Arrampicata','Trekking urbano','Parco avventura','Zip line','Altalena gigante','Parapendio']};
+const KLAB={slot:['Prenota','/ora'],lez:['Prenota','/lezione'],tix:['Acquista','/persona'],abb:['Abbonati','/mese'],room:['Prenota','/notte'],corso:['Iscriviti','']};
+const KIND={tavolo:['Tavolo','fork','Prenotazione inviata'],ordine:['Ordine','bag','Ordine inviato'],biglietto:['Biglietto','ticket','Biglietto pronto'],campo:['Campo','ball','Campo prenotato'],lezione:['Lezione','clock','Lezione prenotata'],abbonamento:['Abbonamento','dumb','Abbonamento attivo'],soggiorno:['Soggiorno','bed','Soggiorno prenotato'],corso:['Iscrizione','cap','Iscrizione completata'],acquisto:['Acquisto','ticket','Acquisto completato'],bus:['Autobus','bus','Biglietto pronto']};
+const placeById=id=>S.places.find(x=>x.id===id);
+const itemOf=(x,iid)=>x&&(x.items||[]).find(i=>i.id===iid);
+const pcat=x=>(PCATS[x.sec]||{})[x.cat]||'';
+const sm=s=>ic(s).replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px"');
+function placeCover(x){const c=RCOL[(x.c||0)%3];return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="${c.bg}"/>${PIPES('#ffffff',.2)}<g transform="translate(150 30) scale(6)" fill="none" stroke="${c.fg}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".3">${P[x.ic]||P.fork}</g></svg>`}
+function placeHTML(x){
+  const a=avgOf(x),pr=(x.items||[]).filter(i=>i.k!=='menu'&&i.p>0).map(i=>i.p),minP=pr.length?Math.min(...pr):0;
+  const extra=x.sec==='sport'?(x.sports||[]).join(' · '):x.sec==='food'?[x.delivery?'Consegna a domicilio':'',x.takeaway?'Asporto':'','Prenota tavolo'].filter(Boolean).join(' · '):'';
+  return `<button type="button" class="rest" data-a="place" data-id="${x.id}"><span class="rc">${placeCover(x)}${x.offer?`<span class="offer">${esc(x.offer)}</span>`:''}${a?`<span class="rate">${ic(P.starf)}${fmtAvg(a)}</span>`:''}</span><span class="rb"><b>${esc(x.name)}</b><small>${esc(pcat(x))}${x.cuisine?' · '+esc(x.cuisine):''} · ${esc(x.town)}${x.price?' · '+euro(x.price):''}</small>${extra?`<small>${esc(extra)}</small>`:''}<small>${minP?`Da ${eur(minP)}${x.sec==='stay'?' a notte':''} · `:''}${x.reviews.length?plur(x.reviews.length,'recensione','recensioni'):'Ancora nessuna recensione'}</small></span></button>`;
+}
+function cartInfo(x){const L=Object.entries(CART.q).map(([id,q])=>({i:itemOf(x,id),q})).filter(o=>o.i&&o.q>0);return{L,n:L.reduce((a,o)=>a+o.q,0),tot:r2(L.reduce((a,o)=>a+o.i.p*o.q,0))}}
+function placeBody(x){
+  const a=avgOf(x),m=me(),mine=x.reviews.find(r=>r.u===m);let svc='';
+  if(x.sec==='food'){
+    const groups=[...new Set(x.items.map(i=>i.g))],can=x.takeaway||x.delivery,ci=cartInfo(x);
+    svc=`<div class="${can?'two':''}" style="margin-top:14px"><button type="button" class="btn" data-g="table">${ic(P.fork)}Prenota tavolo</button>${can?`<button type="button" class="btn ghost" data-g="jump-menu">${ic(P.bag)}Ordina</button>`:''}</div>
+    <h4 id="menuH" tabindex="-1">Menù${can?` <span style="color:var(--mut);font-size:13px;font-weight:700">${[x.takeaway?'asporto':'',x.delivery?'consegna a domicilio':''].filter(Boolean).join(' e ')}</span>`:''}</h4>
+    ${groups.map(g=>`<p class="lab" style="margin:12px 0 0">${esc(g)}</p>${x.items.filter(i=>i.g===g).map(i=>{const q=CART.q[i.id]||0;return`<div class="itm"><span class="tx"><b>${esc(i.n)}</b>${i.d?`<small>${esc(i.d)}</small>`:''}</span><span class="pr">${eur(i.p)}</span>${can?`<span class="qty">${q?`<button type="button" data-g="cq" data-id="${i.id}" data-n="-1" aria-label="Togli ${esc(i.n)}">−</button><b>${q}</b>`:''}<button type="button" data-g="cq" data-id="${i.id}" data-n="1" aria-label="Aggiungi ${esc(i.n)}">+</button></span>`:''}</div>`}).join('')}`).join('')}
+    ${ci.n?`<div class="cartbar"><span class="tx">${ic(P.cart)} ${plur(ci.n,'articolo','articoli')} · ${eur(ci.tot)}</span><button type="button" class="btn" data-g="order">Vai all'ordine</button></div>`:''}`;
+  }else if((x.items||[]).length){
+    svc=`<h4>${x.sec==='edu'?'Corsi e iscrizioni':x.sec==='stay'?'Camere e prezzi':'Servizi e prezzi'}</h4>${x.items.map(i=>`<div class="itm"><span class="tx"><b>${esc(i.n)}</b>${[i.d,i.start?'Inizio '+fmtD(i.start):'',i.cap?'Fino a '+plur(i.cap,'persona','persone'):''].filter(Boolean).length?`<small>${[i.d,i.start?'Inizio '+fmtD(i.start):'',i.cap?'Fino a '+plur(i.cap,'persona','persone'):''].filter(Boolean).map(esc).join(' · ')}</small>`:''}<small style="color:var(--ink);font-weight:900;margin-top:2px">${i.p?eur(i.p)+(i.u||KLAB[i.k][1]):'Gratis'}</small></span><button type="button" class="btn" data-g="book" data-id="${i.id}">${KLAB[i.k][0]}</button></div>`).join('')}`;
+  }
+  return `<div class="rc" style="border-radius:20px;overflow:hidden">${placeCover(x)}${x.offer?`<span class="offer">${esc(x.offer)}</span>`:''}${a?`<span class="rate">${ic(P.starf)}${fmtAvg(a)}</span>`:''}</div>
+  <p style="margin-top:12px"><b style="font-weight:900">${esc(pcat(x))}${x.cuisine?' · '+esc(x.cuisine):''} · ${esc(x.town)}${x.price?' · '+euro(x.price):''}</b>${x.sports?`<br><span style="color:var(--mut);font-weight:700">${esc(x.sports.join(' · '))}</span>`:''}</p><p>${esc(x.desc)}</p>
+  <p style="color:var(--mut);font-weight:700">${x.hours?sm(P.clock)+' '+esc(x.hours)+'<br>':''}${x.phone?`${sm(P.phone)} <a href="tel:${esc(x.phone.replace(/\s/g,''))}" style="color:var(--blink)">${esc(x.phone)}</a>`:''}</p>
+  ${svc}
+  <h4>Recensioni ${a?`<span style="color:var(--mut);font-size:14px">${fmtAvg(a)} su 5 · ${x.reviews.length}</span>`:''}</h4>
+  ${x.reviews.slice().sort((p,q)=>q.ts-p.ts).map(r=>`<div class="rv"><div class="h">${avatar(r.u,28)}@${esc(r.u)} ${miniStars(r.stars)}<small>${ago(r.ts)}</small></div>${r.t?`<p>${esc(r.t)}</p>`:''}</div>`).join('')||'<p class="hint">Ancora nessuna recensione. Scrivi la prima!</p>'}
+  ${mine?'<p class="hint">Hai già lasciato una recensione.</p>':`<form id="rvForm" data-id="${x.id}" novalidate><span class="lab">Il tuo voto</span><div class="stars" role="group" aria-label="Voto">${[1,2,3,4,5].map(i=>`<button type="button" data-g="star" data-id="${i}" aria-pressed="${i<=rvStars}" aria-label="${i} stelle">${ic(P.starf)}</button>`).join('')}</div><label for="rvT">Commento</label><textarea id="rvT" maxlength="300" placeholder="Com'è andata?"></textarea><div class="err" id="rvErr" role="alert"></div><button class="btn ghost" type="submit">Pubblica recensione</button></form>`}
+  <p class="sample" style="padding-top:14px">Esempio di fantasia: prenotazioni e pagamenti sono simulati e restano sul tuo telefono.</p>`;
+}
+function openPlace(id,from){const x=placeById(id);if(!x)return;if(CART.pid!==id)CART={pid:id,q:{}};rvStars=5;openGen(x.name,placeBody(x),from)}
+const SLOTS=['12:30','13:00','13:30','19:30','20:00','20:30','21:00','21:30'];
+const SPORT_SLOTS=['09:00','10:00','11:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00'];
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+function slotBusy(iid,d,s){
+  if(d===today()&&s<=nowHM())return true;
+  if(S.orders.some(o=>o.iid===iid&&o.date===d&&o.time===s&&o.st!=='Annullato'))return true;
+  let h=7;for(const c of iid+d+s)h=(h*31+c.charCodeAt(0))>>>0;return h%10<3;
+}
+function tableForm(x){
+  const t=today();BK.tot=()=>0;
+  return `<p class="lab" style="margin-top:0">${esc(x.name)} · ${esc(x.town)}</p><div class="two"><div><label for="tbD">Giorno</label><input id="tbD" type="date" min="${t}" value="${esc(BK.date||t)}" data-bk="date"></div><div><span class="lab">Persone</span>${stepper('people',1,12,'Una persona')}</div></div>
+  <span class="lab">Orario</span>${pickChips('time',SLOTS.map(s=>[s,s]),'Orario')}
+  <label for="tbN">Note (facoltative)</label><input id="tbN" maxlength="120" placeholder="Es. compleanno, seggiolone, intolleranze">
+  <div class="err" id="bkErr" role="alert"></div><button type="button" class="btn" data-g="tb-go">Continua</button><div style="height:8px"></div><button type="button" class="btn ghost" data-g="back-place">Indietro</button>`;
+}
+function tableGo(x){
+  const d=$('#tbD').value;if(!validISO(d))return setErr('#bkErr','Scegli il giorno','#tbD');if(d<today())return setErr('#bkErr','Il giorno non può essere nel passato','#tbD');
+  if(!BK.time)return setErr('#bkErr','Scegli un orario');
+  if(d===today()){const[h,mi]=BK.time.split(':').map(Number),n=new Date();if(h*60+mi<n.getHours()*60+n.getMinutes()+30)return setErr('#bkErr','Per oggi scegli un orario almeno tra mezz\'ora')}
+  const note=$('#tbN').value.trim(),f=tableForm(x);
+  checkout({kind:'tavolo',title:'Tavolo per '+plur(BK.people,'persona','persone'),place:x.name,pid:x.id,date:d,time:BK.time,qty:BK.people,total:0,note,
+    lines:[[x.name,x.town],['Quando',fmtD(d)+' alle '+BK.time],['Persone',String(BK.people)],...(note?[['Note',note]]:[])],back:()=>setGen(x.name,f)});
+}
+function nextSlots(){const d=new Date();d.setMinutes(d.getMinutes()+30);d.setMinutes(Math.ceil(d.getMinutes()/15)*15,0,0);const o=[];for(let i=0;i<6;i++){o.push(pad(d.getHours())+':'+pad(d.getMinutes()));d.setMinutes(d.getMinutes()+15)}return o}
+function orderForm(x){
+  const ci=cartInfo(x),sl=nextSlots();BK.mode=BK.mode||(x.takeaway?'asporto':'consegna');if(!sl.includes(BK.when))BK.when=sl[0];
+  BK.tot=()=>r2(cartInfo(x).tot+(BK.mode==='consegna'?2:0));
+  return `<p class="lab" style="margin-top:0">${esc(x.name)} · ${esc(x.town)}</p><div class="sum">${ci.L.map(o=>`<div class="r"><span>${o.q}× ${esc(o.i.n)}</span><span>${eur(o.i.p*o.q)}</span></div>`).join('')}</div>
+  <span class="lab">Come lo vuoi?</span>${pickChips('mode',[...(x.takeaway?[['asporto','Asporto (ritiro)']]:[]),...(x.delivery?[['consegna','Consegna +2 €']]:[])],'Modalità')}
+  <div id="addrBox" ${BK.mode==='consegna'?'':'hidden'}><label for="oAddr">Indirizzo di consegna</label><input id="oAddr" maxlength="80" placeholder="Via, numero civico, paese" autocomplete="street-address" value="${esc(BK.addr||'')}"></div>
+  <span class="lab">Orario</span>${pickChips('when',sl.map(s=>[s,s]),'Orario')}
+  <label for="oNote">Note (facoltative)</label><input id="oNote" maxlength="120" placeholder="Es. senza cipolla, citofono Rossi">
+  <div style="height:12px"></div>${totBox(BK.tot())}
+  <div class="err" id="bkErr" role="alert"></div><button type="button" class="btn" data-g="or-go">Continua</button><div style="height:8px"></div><button type="button" class="btn ghost" data-g="back-place">Modifica ordine</button>`;
+}
+function orderGo(x){
+  const ci=cartInfo(x);if(!ci.n)return setErr('#bkErr','Il carrello è vuoto');
+  const addr=BK.mode==='consegna'?$('#oAddr').value.trim():'';BK.addr=addr;
+  if(BK.mode==='consegna'&&addr.length<5)return setErr('#bkErr','Scrivi l\'indirizzo di consegna','#oAddr');
+  const f=orderForm(x);
+  checkout({kind:'ordine',title:'Ordine da '+x.name,place:x.name,pid:x.id,date:today(),time:BK.when,qty:1,total:BK.tot(),mode:BK.mode==='consegna'?'Consegna a domicilio':'Asporto',onsite:true,
+    lines:[...ci.L.map(o=>[`${o.q}× ${o.i.n}`,eur(o.i.p*o.q)]),...(BK.mode==='consegna'?[['Consegna',eur(2)],['Indirizzo',addr]]:[['Ritiro',x.name]]),['Orario','oggi alle '+BK.when]],
+    after:()=>{CART.q={}},back:()=>setGen('Il tuo ordine',f)});
+}
+function bookTotal(it){
+  switch(it.k){
+    case'tix':return r2(it.p*BK.qty);
+    case'abb':return r2(it.p*({1:1,3:2.7,12:9}[BK.months]||1));
+    case'room':{if(!validISO(BK.inD||'')||!validISO(BK.outD||''))return null;const n=Math.round((parse(BK.outD)-parse(BK.inD))/864e5);return n>0?r2(n*it.p):null}
+    default:return it.p;
+  }
+}
+function bookForm(x,it){
+  const t=today(),k=it.k;let f='';BK.tot=()=>bookTotal(it);
+  if(k==='slot'||k==='lez'){
+    f=`<label for="bkD">Giorno</label><input id="bkD" type="date" min="${t}" value="${esc(BK.date)}" data-bk="date"><span class="lab">Orario</span>${pickChips('time',SPORT_SLOTS.map(s=>[s,s,slotBusy(it.id,BK.date,s)]),'Orario')}<p class="hint">Gli orari in grigio sono già occupati.</p>`;
+  }else if(k==='tix'){
+    f=`<div class="two"><div><label for="bkD">Giorno</label><input id="bkD" type="date" min="${t}" value="${esc(BK.date)}" data-bk="date"></div><div><span class="lab">Quantità</span>${stepper('qty',1,10)}</div></div>`;
+  }else if(k==='abb'){
+    f=`<span class="lab">Durata</span>${pickChips('months',[['1','1 mese'],['3','3 mesi -10%'],['12','12 mesi -25%']],'Durata')}<label for="bkD">Inizio</label><input id="bkD" type="date" min="${t}" value="${esc(BK.date)}" data-bk="date">`;
+  }else if(k==='room'){
+    f=`<div class="two"><div><label for="bkIn">Arrivo</label><input id="bkIn" type="date" min="${t}" value="${esc(BK.inD)}" data-bk="inD"></div><div><label for="bkOut">Partenza</label><input id="bkOut" type="date" min="${t}" value="${esc(BK.outD)}" data-bk="outD"></div></div><span class="lab">Ospiti</span>${stepper('guests',1,it.cap||1,'Un ospite')}`;
+  }else if(k==='corso'){
+    f=`<div class="sum"><div class="r"><span>Inizio</span><span>${it.start?esc(fmtLong(it.start)):'Da concordare'}</span></div>${it.d?`<div class="r"><span>Durata</span><span>${esc(it.d)}</span></div>`:''}</div>`;
+  }
+  const v=BK.tot();
+  return `<p style="margin-top:0"><b style="font-weight:900;font-size:17px">${esc(it.n)}</b><br><span style="color:var(--mut);font-weight:700">${esc(x.name)} · ${esc(x.town)} · ${it.p?eur(it.p)+(it.u||KLAB[k][1]):'Gratis'}</span></p>${f}
+  <div style="height:12px"></div>${totBox(v)}<div class="err" id="bkErr" role="alert"></div><button type="button" class="btn" data-g="bk-go">Continua</button><div style="height:8px"></div><button type="button" class="btn ghost" data-g="back-place">Indietro</button>`;
+}
+function bookGo(x){
+  const it=itemOf(x,BK.iid);if(!it)return;const k=it.k,t=today();
+  const kind={slot:'campo',lez:'lezione',tix:'acquisto',abb:'abbonamento',room:'soggiorno',corso:'corso'}[k];
+  let date='',time='',end='',lines=[[it.n,it.p?eur(it.p)+(it.u||KLAB[k][1]):'Gratis'],[x.name,x.town]],qty=1;
+  if(k!=='corso'&&k!=='room'){date=BK.date;if(!validISO(date)||date<t)return setErr('#bkErr','Scegli un giorno da oggi in poi','#bkD')}
+  if(k==='slot'||k==='lez'){if(!BK.time)return setErr('#bkErr','Scegli un orario libero');time=BK.time;lines.push(['Quando',fmtD(date)+' alle '+time])}
+  if(k==='tix'){qty=BK.qty;lines.push(['Giorno',fmtD(date)],['Quantità',String(qty)])}
+  if(k==='abb'){lines.push(['Durata',BK.months==='1'?'1 mese':BK.months+' mesi'],['Inizio',fmtD(date)])}
+  if(k==='room'){
+    if(!validISO(BK.inD||'')||BK.inD<t)return setErr('#bkErr','Scegli la data di arrivo','#bkIn');
+    if(!validISO(BK.outD||'')||BK.outD<=BK.inD)return setErr('#bkErr','La partenza deve essere dopo l\'arrivo','#bkOut');
+    const n=Math.round((parse(BK.outD)-parse(BK.inD))/864e5);if(n>30)return setErr('#bkErr','Puoi prenotare al massimo 30 notti','#bkOut');
+    date=BK.inD;end=BK.outD;qty=BK.guests;lines.push(['Date',fmtD(date)+' → '+fmtD(end)],['Notti',String(n)],['Ospiti',String(qty)]);
+  }
+  if(k==='corso'){date=it.start||'';if(it.start)lines.push(['Inizio',fmtD(it.start)])}
+  const f=bookForm(x,it);
+  checkout({kind,title:it.n,place:x.name,pid:x.id,iid:it.id,date,time,end,qty,total:BK.tot(),onsite:['slot','lez','room','abb'].includes(k),lines,back:()=>setGen(it.n,f)});
+}
+
+/* ================= CHECKOUT (simulato) ================= */
+let DR=null,PAY='card';
+function setGen(title,html){$('#gHd').textContent=title;$('#gBd').innerHTML=html;$('#gBd').scrollTop=0;const c=$('#sGen [data-close]');c&&c.focus({preventScroll:true})}
+function regen(html){const b=$('#gBd'),st=b.scrollTop;b.innerHTML=html;b.scrollTop=st}
+function updTot(){const t=$('#bkTot');if(t&&BK.tot){const v=BK.tot();t.textContent=v==null?'—':v?eur(v):'Gratis'}}
+function coHTML(){
+  const d=DR,free=!d.total;
+  return `<div class="sum">${d.lines.map(([l,v])=>`<div class="r"><span>${esc(l)}</span><span style="text-align:right">${esc(v)}</span></div>`).join('')}<div class="r t"><span>Totale</span><span>${free?'Gratis':eur(d.total)}</span></div></div>
+  ${free?'':`<span class="lab">Pagamento</span><div class="paym" role="radiogroup" aria-label="Metodo di pagamento"><button type="button" role="radio" data-g="pay" data-id="card" aria-checked="${PAY==='card'}">${ic(P.card)}<span>Carta di prova •••• 4242<small>Pagamento simulato: nessun addebito</small></span></button>${d.onsite?`<button type="button" role="radio" data-g="pay" data-id="site" aria-checked="${PAY==='site'}">${ic(P.cash)}<span>${d.kind==='ordine'?'Paga al ritiro o alla consegna':'Paga sul posto'}<small>Contanti o carta</small></span></button>`:''}</div>`}
+  <div style="height:14px"></div><button type="button" class="btn" data-g="pay-go" id="payBtn">${free||PAY==='site'?'Conferma':'Paga '+eur(d.total)}</button>
+  ${d.back?'<div style="height:8px"></div><button type="button" class="btn ghost" data-g="co-back">Indietro</button>':''}
+  <p class="sample" style="padding-top:14px">Bozza dimostrativa: nessun pagamento reale e nessun dato di carta richiesto.</p>`;
+}
+function checkout(d){DR=d;PAY='card';setGen('Riepilogo',coHTML())}
+function payGo(btn){
+  const d=DR;if(!d)return;btn.disabled=true;btn.textContent='Elaborazione…';
+  setTimeout(()=>{
+    const o={id:uid(),u:me(),kind:d.kind,title:d.title,place:d.place||'',pid:d.pid||null,iid:d.iid||null,ref:d.ref||null,date:d.date||'',time:d.time||'',end:d.end||'',qty:d.qty||1,total:d.total||0,mode:d.mode||'',note:d.note||'',
+      st:d.total?(PAY==='site'?'Da pagare sul posto':'Pagato'):(d.kind==='tavolo'?'Richiesta inviata':'Confermato'),code:mkCode(),ts:Date.now()};
+    S.orders.push(o);if(d.after)d.after(o);
+    if(!save()){S.orders.pop();btn.disabled=false;btn.textContent='Riprova';return}
+    DR=null;vib([10,30,10]);setGen('Fatto!',okHTML(o));render(true);
+  },reduced()?150:900);
+}
+const whenTxt=o=>o.date?fmtD(o.date)+(o.time?' alle '+o.time:'')+(o.end?' → '+fmtD(o.end):''):'';
+function okHTML(o,view){
+  const K=KIND[o.kind]||KIND.acquisto,off=o.st==='Annullato';
+  return `<div class="okbox">${view?'':`<div class="ck">${ic(P.check)}</div>`}<h3 style="font-size:24px">${view?esc(K[0]):K[2]}</h3><p style="margin:6px 0 0;font-weight:800">${esc(o.title)}</p><p class="hint" style="margin:2px 0 0">${[o.place,whenTxt(o),o.qty>1&&o.kind!=='tavolo'?'×'+o.qty:'',o.mode].filter(Boolean).map(esc).join(' · ')}</p>
+  ${off?'':qr(o.code)}<div class="code">${esc(o.code)}</div><p class="hint">${off?'Prenotazione annullata.':o.kind==='ordine'?'Mostra il codice al ritiro o alla consegna.':'Mostra il codice all\'arrivo.'}</p>
+  <div class="sum" style="text-align:left"><div class="r"><span>Stato</span><span>${esc(o.st)}</span></div><div class="r"><span>Totale</span><span>${o.total?eur(o.total):'Gratis'}</span></div></div></div>
+  ${view?(!off&&(!o.date||(o.end||o.date)>=today())?`<button type="button" class="btn danger" data-g="ocancel" data-id="${o.id}">Annulla</button>`:''):`<button type="button" class="btn" data-g="toorders">Vedi le mie prenotazioni</button><div style="height:8px"></div><button type="button" class="btn ghost" data-g="close">Chiudi</button>`}
+  <p class="sample" style="padding-top:14px">Bozza dimostrativa: la struttura non riceve ancora la richiesta.</p>`;
+}
+function myOrders(){
+  const m=me(),O=S.orders.filter(o=>o.u===m).sort((a,b)=>b.ts-a.ts),t=today();
+  return `<div style="height:10px"></div>`+(O.map(o=>{const K=KIND[o.kind]||KIND.acquisto,off=o.st==='Annullato'||(o.date&&(o.end||o.date)<t);return`<button type="button" class="lrow" style="width:calc(100% - 24px);text-align:left;${off?'opacity:.55':''}" data-a="order" data-id="${o.id}"><span class="co" style="background:var(--bg);width:42px;height:42px">${ic(P[K[1]])}</span><span class="tx"><b>${esc(o.title)}</b><small>${[K[0],o.kind==='biglietto'||o.kind==='ordine'?'':o.place,whenTxt(o)].filter(Boolean).map(esc).join(' · ')}</small><small>${esc(o.st)} · ${o.total?eur(o.total):'Gratis'}</small></span>${ic(P.right)}</button>`}).join('')||emptyB(P.ticket,'Nessuna prenotazione o biglietto.',`<br><button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="open" data-id="menu">Esplora le sezioni</button>`));
+}
+
+/* ================= SPORT ================= */
+function matchHTML(x){
+  const m=me(),j=x.players.includes(m),own=x.author===m,n=x.players.length+(x.ext||0),full=n>=x.need,adv=SPORTS.avventura.includes(x.sport);
+  const lbl=x.kind==='torneo'?'Torneo':adv?'Uscita':'Partita';
+  return `<div class="job"><span class="co" style="background:${adv?'#00a000':'#006bdd'};color:#fff">${ic(x.kind==='torneo'?P.trophy:adv?P.mtn:P.ball)}</span><span class="tx"><b>${lbl} · ${esc(x.sport)}</b><small>${esc(fmtD(x.date))} alle ${esc(x.time)} · ${esc(x.place)}, ${esc(x.town)}</small>
+  <span class="pills"><span class="pill ${full?'y':''}">${full?'Al completo':'Mancano '+(x.need-n)} · ${n}/${x.need}</span><span class="pill">${esc(x.level)}</span><span class="pill">${x.fee?eur(x.fee)+' a testa':'Gratis'}</span></span>
+  ${x.note?`<small style="margin-top:6px;color:var(--ink)">${esc(x.note)}</small>`:''}<small style="margin-top:4px">Organizza @${esc(x.author)}</small>
+  <span style="display:flex;gap:8px;margin-top:10px">${own?`<button type="button" class="go" data-a="mdel" data-id="${x.id}">${ic(P.trash)}Annulla</button>`:`<button type="button" class="go" data-a="mjoin" data-id="${x.id}" aria-pressed="${j}" ${full&&!j?'disabled':''}>${ic(j?P.check:P.hand)}${j?'Ci sei':full?'Al completo':'Unisciti'}</button>`}</span></span></div>`;
+}
+function vSport(){
+  const sp=F.stipo==='tutti'?[...SPORTS.classici,...SPORTS.avventura]:SPORTS[F.stipo];if(F.ssport!=='tutti'&&!sp.includes(F.ssport))F.ssport='tutti';
+  const head=segTabs('stab',[['strutture','Strutture',P.pin],['partite','Partite e tornei',P.trophy]])+chipsF('stipo',[['tutti','Tutti'],['classici','Sport classici'],['avventura','Avventura']],'Tipo di attività');
+  if(F.stab==='strutture'){
+    const L=S.places.filter(x=>x.sec==='sport'&&(F.stipo==='tutti'||x.cat===F.stipo)&&(F.ssport==='tutti'||(x.sports||[]).includes(F.ssport))&&(F.stown==='tutti'||x.town===F.stown)).sort((a,b)=>avgOf(b)-avgOf(a));
+    return head+fbar([['ssport','Sport',[['tutti','Tutti gli sport'],...sp.map(s=>[s,s])]],['stown','Paese',townOpts(placeTowns('sport'))]])+(L.map(placeHTML).join('')||emptyB(P.ball,'Nessuna struttura con questi filtri.'))+sample('Strutture, prezzi e recensioni sono esempi di fantasia. Le prenotazioni sono simulate.');
+  }
+  const M=S.matches.filter(x=>x.date>=today()&&(F.stipo==='tutti'||SPORTS[F.stipo].includes(x.sport))&&(F.ssport==='tutti'||x.sport===F.ssport)&&(F.stown==='tutti'||x.town===F.stown)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  return head+heroB('#006bdd','#fff','Ti manca qualcuno per giocare?','Organizza una partita, un torneo o un\'uscita: può unirsi chiunque, anche chi non conosci.','Organizza','mnew')+fbar([['ssport','Sport',[['tutti','Tutti gli sport'],...sp.map(s=>[s,s])]],['stown','Paese',townOpts(TOWNS)]])+(M.map(matchHTML).join('')||emptyB(P.trophy,'Nessuna partita aperta con questi filtri.'));
+}
+function matchForm(){
+  return `<form id="mForm" novalidate><div class="two"><div><label for="mS">Sport</label><select id="mS">${[...SPORTS.classici,...SPORTS.avventura].map(s=>`<option>${s}</option>`).join('')}</select></div><div><label for="mK">Tipo</label><select id="mK"><option value="partita">Partita o uscita</option><option value="torneo">Torneo</option></select></div></div>
+  <div class="two"><div><label for="mT">Paese</label><select id="mT">${TOWNS.map(t=>`<option>${t}</option>`).join('')}</select></div><div><label for="mP">Luogo</label><input id="mP" maxlength="50" placeholder="Es. campo comunale"></div></div>
+  <div class="two"><div><label for="mD">Data</label><input id="mD" type="date" min="${today()}" value="${addD(1)}"></div><div><label for="mH">Ora</label><input id="mH" type="time" value="18:00"></div></div>
+  <div class="two"><div><label for="mN">Partecipanti totali</label><input id="mN" type="number" min="2" max="64" value="10" inputmode="numeric"></div><div><label for="mF">Quota a testa (€)</label><input id="mF" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"></div></div>
+  <label for="mL">Livello</label><select id="mL"><option>Tutti i livelli</option><option>Principiante</option><option>Intermedio</option><option>Avanzato</option></select>
+  <label for="mO">Note</label><textarea id="mO" maxlength="200" placeholder="Es. campo già prenotato, porto io il pallone"></textarea>
+  <div class="err" id="mErr" role="alert"></div><button class="btn" type="submit">Pubblica</button></form>`;
+}
+
+/* ================= FOOD, ALLOGGI, FORMAZIONE ================= */
+function vFood(){
+  const L=S.places.filter(x=>x.sec==='food'&&(F.fcat==='tutti'||x.cat===F.fcat)&&(F.ftown==='tutti'||x.town===F.ftown)&&(F.fserv==='tutti'||(F.fserv==='consegna'?x.delivery:F.fserv==='asporto'?x.takeaway:!!x.offer))).sort((a,b)=>avgOf(b)-avgOf(a));
+  return `<div style="height:12px"></div>`+chipsF('fcat',[['tutti','Tutti'],...Object.entries(PCATS.food)],'Categoria')+fbar([['ftown','Paese',townOpts(placeTowns('food'))],['fserv','Servizio',[['tutti','Tutti'],['consegna','Consegna a domicilio'],['asporto','Asporto'],['offerte','Con offerte']]]])+(L.map(placeHTML).join('')||emptyB(P.fork,'Nessun locale con questi filtri.'))+sample('Locali, menù, recensioni e offerte iniziali sono esempi di fantasia. Ordini e pagamenti sono simulati.');
+}
+function vStay(){
+  const L=S.places.filter(x=>x.sec==='stay'&&(F.hcat==='tutti'||x.cat===F.hcat)&&(F.htown==='tutti'||x.town===F.htown)).sort((a,b)=>avgOf(b)-avgOf(a));
+  return heroB('#00a000','#fff','Dormire sulle Madonie','Hotel, B&B, agriturismi e rifugi: scegli le date e prenota in un tocco.')+chipsF('hcat',[['tutti','Tutte'],...Object.entries(PCATS.stay)],'Tipo di struttura')+fbar([['htown','Paese',townOpts(placeTowns('stay'))]])+(L.map(placeHTML).join('')||emptyB(P.bed,'Nessuna struttura con questi filtri.'))+sample('Strutture e prezzi sono esempi di fantasia. Le prenotazioni sono simulate.');
+}
+function vEdu(){
+  const L=S.places.filter(x=>x.sec==='edu'&&(F.ucat==='tutti'||x.cat===F.ucat)&&(F.utown==='tutti'||x.town===F.utown)).sort((a,b)=>avgOf(b)-avgOf(a));
+  const B=S.notices.filter(n=>n.cat==='bandi').sort((a,b)=>b.ts-a.ts);
+  return heroB('#ffbe00','#111','Impara qualcosa di nuovo','Scuole, corsi di lingue e informatica, patente, musica e ripetizioni vicino a casa.')+chipsF('ucat',[['tutti','Tutti'],...Object.entries(PCATS.edu)],'Tipo')+fbar([['utown','Paese',townOpts(placeTowns('edu'))]])+(L.map(placeHTML).join('')||emptyB(P.cap,'Nessun corso con questi filtri.'))+
+  (B.length?`<div class="sec"><h3>Bandi e opportunità</h3></div>${B.map(noticeHTML).join('')}`:'')+sample('Scuole e corsi sono esempi di fantasia. Le iscrizioni sono simulate.');
+}
+
+/* ================= MOBILITÀ ================= */
+const LINES=[
+  {id:'M1',name:'Gangi – Petralia Sottana – Palermo',stops:['Gangi','Petralia Sottana','Polizzi Generosa','Palermo'],dep:['06:10','07:30','13:45','17:20'],p:9.8,dur:'1 h 50 min',days:'Feriali',c:'#006bdd'},
+  {id:'M2',name:'Castelbuono – Cefalù',stops:['Castelbuono','Cefalù'],dep:['06:50','08:15','12:30','15:00','18:40'],p:3.2,dur:'35 min',days:'Tutti i giorni',c:'#00a000'},
+  {id:'M3',name:'Polizzi Generosa – Petralia Sottana – Gangi',stops:['Polizzi Generosa','Petralia Sottana','Petralia Soprana','Gangi'],dep:['07:00','11:30','14:10','18:00'],p:3.8,dur:'55 min',days:'Feriali',c:'#ffbe00'},
+  {id:'M4',name:'Geraci Siculo – Castelbuono – Cefalù',stops:['Geraci Siculo','Castelbuono','Cefalù'],dep:['06:40','13:20','17:00'],p:4.5,dur:'1 h 10 min',days:'Feriali',c:'#111111'},
+  {id:'N1',name:'Navetta neve Petralia Sottana – Piano Battaglia',stops:['Petralia Sottana','Piano Battaglia'],dep:['08:30','10:00','16:30'],p:4,dur:'40 min',days:'Sabato e domenica',c:'#006bdd'}];
+function busHTML(l){
+  const hm=nowHM(),nx=l.dep.find(d=>d>hm);
+  return `<div class="job"><span class="co" style="background:${l.c};color:${l.c==='#ffbe00'?'#111':'#fff'}">${l.id}</span><span class="tx"><b>${esc(l.name)}</b><small>${esc(l.stops.join(' · '))}</small><small>${l.days} · ${l.dur} · ${eur(l.p)}</small>
+  <span class="pills" aria-label="Partenze di oggi">${l.dep.map(d=>`<span class="pill ${d===nx?'ok':''}" ${d<=hm?'style="opacity:.45"':''}>${d}</span>`).join('')}</span>
+  <span style="display:flex;gap:8px;margin-top:10px"><button type="button" class="go" data-a="bus" data-id="${l.id}">${ic(P.ticket)}Biglietto</button></span></span></div>`;
+}
+function busForm(){
+  const l=LINES.find(z=>z.id===BK.line),t=today();BK.tot=()=>r2(l.p*BK.qty);
+  return `<p style="margin-top:0"><b style="font-weight:900;font-size:17px">Linea ${l.id}</b><br><span style="color:var(--mut);font-weight:700">${esc(l.name)} · ${eur(l.p)} a corsa</span></p>
+  <label for="busD">Giorno</label><input id="busD" type="date" min="${t}" value="${esc(BK.date)}" data-bk="date">
+  <span class="lab">Partenza da ${esc(l.stops[0])}</span>${pickChips('time',l.dep.map(d=>[d,d,BK.date===t&&d<=nowHM()]),'Partenza')}
+  <span class="lab">Biglietti</span>${stepper('qty',1,6,'Un biglietto')}<div style="height:12px"></div>${totBox(BK.tot())}
+  <div class="err" id="bkErr" role="alert"></div><button type="button" class="btn" data-g="bus-go">Continua</button>
+  <p class="sample" style="padding-top:14px">Linee e orari sono di esempio: verifica sempre con l'azienda di trasporto.</p>`;
+}
+function busGo(){
+  const l=LINES.find(z=>z.id===BK.line);if(!validISO(BK.date||'')||BK.date<today())return setErr('#bkErr','Scegli il giorno','#busD');if(!BK.time)return setErr('#bkErr','Scegli l\'orario di partenza');
+  const f=busForm();
+  checkout({kind:'bus',title:'Linea '+l.id+' · '+l.name,place:l.stops[0]+' → '+l.stops[l.stops.length-1],date:BK.date,time:BK.time,qty:BK.qty,total:BK.tot(),lines:[['Linea '+l.id,l.name],['Partenza',fmtD(BK.date)+' alle '+BK.time],['Biglietti',`${BK.qty} × ${eur(l.p)}`]],back:()=>setGen('Biglietto autobus',f)});
+}
+function rideHTML(r){
+  const m=me(),own=r.u===m,j=r.riders.includes(m),left=r.seats-r.riders.length,offer=r.kind==='offro';
+  return `<div class="job"><span>${avatar(r.u,50)}</span><span class="tx"><b>${esc(r.from)} → ${esc(r.to)}</b><small>${esc(fmtD(r.date))} alle ${esc(r.time)} · @${esc(r.u)}</small>
+  <span class="pills"><span class="pill ${offer?'ok':'y'}">${offer?'Offre un passaggio':'Cerca un passaggio'}</span>${offer?`<span class="pill">${left>0?plur(left,'posto libero','posti liberi'):'Pieno'}</span><span class="pill">${r.price?'Contributo '+eur(r.price):'Gratis'}</span>`:`<span class="pill">${plur(r.seats,'persona','persone')}</span>`}</span>
+  ${r.note?`<small style="margin-top:6px;color:var(--ink)">${esc(r.note)}</small>`:''}
+  <span style="display:flex;gap:8px;margin-top:10px">${own?`<button type="button" class="go" data-a="ridedel" data-id="${r.id}">${ic(P.trash)}Elimina</button>`:offer?`<button type="button" class="go" data-a="ride" data-id="${r.id}" aria-pressed="${j}" ${left<=0&&!j?'disabled':''}>${ic(j?P.check:P.car)}${j?'Posto prenotato':left<=0?'Pieno':'Prenota posto'}</button>`:`<button type="button" class="go" data-a="ride" data-id="${r.id}" aria-pressed="${j}">${ic(j?P.check:P.car)}${j?'Ti sei offerto':'Offri passaggio'}</button>`}</span></span></div>`;
+}
+function rideForm(){
+  return `<form id="rForm" novalidate><span class="lab" style="margin-top:0">Cosa vuoi fare?</span><div class="seg" style="background:var(--card)" role="radiogroup"><button type="button" role="radio" data-g="rk" data-id="offro" aria-checked="${BK.rk==='offro'}" aria-selected="${BK.rk==='offro'}">Offro un passaggio</button><button type="button" role="radio" data-g="rk" data-id="cerco" aria-checked="${BK.rk==='cerco'}" aria-selected="${BK.rk==='cerco'}">Cerco un passaggio</button></div>
+  <div class="two"><div><label for="rF">Da</label><input id="rF" maxlength="40" list="townsL" value="Gangi"></div><div><label for="rT">A</label><input id="rT" maxlength="40" list="townsL" placeholder="Es. Palermo"></div></div><datalist id="townsL">${[...TOWNS,'Palermo','Termini Imerese','Caltanissetta','Enna'].map(t=>`<option value="${t}">`).join('')}</datalist>
+  <div class="two"><div><label for="rD">Data</label><input id="rD" type="date" min="${today()}" value="${addD(1)}"></div><div><label for="rH">Ora</label><input id="rH" type="time" value="08:00"></div></div>
+  <div class="two"><div><label for="rS">${BK.rk==='offro'?'Posti liberi':'Persone'}</label><input id="rS" type="number" min="1" max="8" value="${BK.rk==='offro'?3:1}" inputmode="numeric"></div>${BK.rk==='offro'?'<div><label for="rP">Contributo (€)</label><input id="rP" type="number" min="0" max="50" step="0.5" value="0" inputmode="decimal"></div>':'<div></div>'}</div>
+  <label for="rN">Note</label><input id="rN" maxlength="120" placeholder="Es. arrivo entro le 9">
+  <div class="err" id="rErr" role="alert"></div><button class="btn" type="submit">Pubblica</button></form>`;
+}
+function vMob(){
+  const t=F.mtown,head=segTabs('mtab',[['bus','Autobus',P.bus],['pass','Passaggi',P.car],['noleggio','Taxi e noleggio',P.bike]]);
+  if(F.mtab==='bus'){const L=LINES.filter(l=>t==='tutti'||l.stops.includes(t));return head+fbar([['mtown','Passa da',townOpts(TOWNS)]])+(L.map(busHTML).join('')||emptyB(P.bus,'Nessuna linea passa da questo paese.'))+sample('Linee e orari di esempio: verifica sempre con l\'azienda di trasporto. Il biglietto in app è simulato.')}
+  if(F.mtab==='pass'){const R=S.rides.filter(r=>r.date>=today()&&(t==='tutti'||r.from===t||r.to===t)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    return head+heroB('#00a000','#fff','Passaggi tra paesi','Offri i posti liberi in auto o chiedi un passaggio per scuola, università o lavoro.','Pubblica','ridenew')+fbar([['mtown','Paese',townOpts(TOWNS)]])+(R.map(rideHTML).join('')||emptyB(P.car,'Nessun passaggio con questo filtro.'))}
+  const L=S.places.filter(x=>x.sec==='mob'&&(t==='tutti'||x.town===t));
+  return head+fbar([['mtown','Paese',townOpts(placeTowns('mob'))]])+(L.map(placeHTML).join('')||emptyB(P.car,'Nessun servizio in questo paese.'))+sample('Servizi di esempio di fantasia.');
+}
+
+/* ================= AVVISI ================= */
+const NCATS={comune:'Comune',viabilita:'Viabilità',servizi:'Servizi',ambiente:'Ambiente',salute:'Salute',meteo:'Meteo',bandi:'Bandi e opportunità'};
+function noticeHTML(n){
+  const own=n.u===me(),biz=S.users[n.u]&&S.users[n.u].biz;
+  return `<article class="ntc ${n.urgent?'urg':''}"><small>${n.urgent?'<span style="color:var(--red)">Urgente · </span>':''}${esc(NCATS[n.cat]||'')} · ${esc(n.town==='Madonie'?'Tutte le Madonie':n.town)} · ${ago(n.ts)}</small><b style="margin-top:4px">${esc(n.title)}</b><p>${esc(n.text)}</p><small>${esc(uname(n.u))}${bizTag(n.u)}${biz?'':' · segnalazione di un utente'}</small>${own?`<div style="margin-top:8px"><button type="button" class="go" data-a="ntdel" data-id="${n.id}">${ic(P.trash)}Elimina</button></div>`:''}</article>`;
+}
+const NUMS=[['112','Numero unico di emergenza','Carabinieri, polizia, vigili del fuoco, ambulanza'],['118','Emergenza sanitaria',''],['115','Vigili del fuoco',''],['1515','Emergenza ambientale','Incendi boschivi']];
+const GUARDIE=[['Gangi','0921 555 0701'],['Petralia Sottana','0921 555 0702'],['Castelbuono','0921 555 0703'],['Polizzi Generosa','0921 555 0704'],['Geraci Siculo','0921 555 0705']];
+const FARM=[['Farmacia Centrale','Gangi'],['Farmacia del Corso','Petralia Sottana'],['Farmacia Madonie','Castelbuono'],['Farmacia Santa Rosalia','Polizzi Generosa'],['Farmacia del Borgo','Petralia Soprana'],['Farmacia Ventimiglia','Geraci Siculo']];
+function vAvvisi(){
+  const head=segTabs('atab',[['avvisi','Avvisi',P.mega],['numeri','Numeri utili',P.phone]]);
+  if(F.atab==='numeri'){
+    const day=Math.floor(Date.now()/864e5),turn=[FARM[day%FARM.length],FARM[(day+3)%FARM.length]];
+    const tel=(n,l,s)=>`<div class="lrow"><span class="co" style="background:var(--red);color:#fff;width:46px;height:46px;font-size:${n.length>3?13:16}px">${esc(n.length>4?'':n)}${n.length>4?ic(P.phone):''}</span><span class="tx"><b>${esc(l)}</b>${s?`<small>${esc(s)}</small>`:''}</span><a class="go" href="tel:${esc(n.replace(/\s/g,''))}" style="text-decoration:none;color:var(--ink)">${ic(P.phone)}Chiama</a></div>`;
+    return head+`<div class="sec" style="padding-top:0"><h3>Emergenze</h3></div>${NUMS.map(([n,l,s])=>tel(n,n+' · '+l,s)).join('')}
+    <div class="sec"><h3>Farmacie di turno oggi</h3></div>${turn.map(([f,t])=>`<div class="lrow"><span class="co" style="background:var(--gr);color:#fff;width:46px;height:46px">${ic(P.cross)}</span><span class="tx"><b>${esc(f)}</b><small>${esc(t)} · aperta fino alle 22, poi reperibile</small></span></div>`).join('')}
+    <div class="sec"><h3>Guardia medica</h3></div>${GUARDIE.map(([t,n])=>tel(n,t,'Notti, weekend e festivi')).join('')}`+sample('Farmacie e guardie mediche sono esempi di fantasia. I numeri di emergenza sono quelli reali.');
+  }
+  const L=S.notices.filter(n=>(F.acat==='tutti'||n.cat===F.acat)&&(F.atown==='tutti'||n.town===F.atown||n.town==='Madonie')).sort((a,b)=>(b.urgent-a.urgent)||b.ts-a.ts);
+  return head+heroB('#111111','#fff','Avvisi dal territorio','Comunicazioni di comuni, enti e cittadini: viabilità, servizi, meteo e bandi.','Pubblica un avviso','ntnew')+fbar([['acat','Categoria',[['tutti','Tutte'],...Object.entries(NCATS)]],['atown','Paese',townOpts(TOWNS)]])+(L.map(noticeHTML).join('')||emptyB(P.mega,'Nessun avviso con questi filtri.'))+sample('Avvisi di esempio.');
+}
+function noticeForm(){
+  const biz=S.users[me()].biz;
+  return `<form id="nForm" novalidate><p class="hint" style="margin-top:0">${biz?'Pubblichi come account business: l\'avviso avrà il segno di verifica.':'Pubblichi come cittadino: l\'avviso comparirà come segnalazione di un utente.'}</p>
+  <label for="nT">Titolo</label><input id="nT" maxlength="80" placeholder="Es. Strada chiusa per lavori">
+  <label for="nX">Testo</label><textarea id="nX" maxlength="400"></textarea>
+  <div class="two"><div><label for="nC">Categoria</label><select id="nC">${Object.entries(NCATS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><div><label for="nP">Paese</label><select id="nP"><option value="Madonie">Tutte le Madonie</option>${TOWNS.map(t=>`<option>${t}</option>`).join('')}</select></div></div>
+  <label class="check" for="nU"><input type="checkbox" id="nU">Urgente</label>
+  <div class="err" id="nErr" role="alert"></div><button class="btn" type="submit">Pubblica</button></form>`;
 }
 
 /* ================= LAVORO ================= */
@@ -938,12 +1544,21 @@ function jobHTML(j){
   const m=me(),sv=(S.saved[m]||[]).includes(j.id),ap=applied(j.id);
   return `<div class="job"><button type="button" class="main" data-a="job" data-id="${j.id}"><span class="co" style="background:${coColor(j.company)};color:${coFg(j.company)}">${esc(ini(j.company))}</span><span class="tx"><b>${esc(j.title)}</b><small>${esc(j.company)} · ${esc(j.town)}</small><span class="pills"><span class="pill">${esc(j.type)}</span>${j.pay?`<span class="pill">${esc(j.pay)}</span>`:''}${ap?'<span class="pill ok">Candidatura inviata</span>':''}<span class="pill" style="background:none;color:var(--mut);padding-left:0">${ago(j.ts)}</span></span></span></button><button type="button" class="ib" data-a="save" data-id="${j.id}" aria-pressed="${sv}" aria-label="${sv?'Rimuovi dai salvati':'Salva offerta'}">${ic(P.bookmark)}</button></div>`;
 }
+function seekHTML(s){
+  const own=s.u===me();
+  return `<div class="job"><span>${avatar(s.u,50)}</span><span class="tx"><b>${esc(s.title)}</b><small>${esc(uname(s.u))} · ${esc(s.town)} · ${ago(s.ts)}</small><span class="pills"><span class="pill">${esc(s.type)}</span>${(s.skills||[]).map(k=>`<span class="pill">${esc(k)}</span>`).join('')}</span>${s.desc?`<small style="margin-top:6px;color:var(--ink)">${esc(s.desc)}</small>`:''}
+  <span style="display:flex;gap:8px;margin-top:10px">${own?`<button type="button" class="go" data-a="skdel" data-id="${s.id}">${ic(P.trash)}Elimina</button>`:`<button type="button" class="go" data-a="skcontact" data-id="${s.id}">${ic(P.chat)}Contatta</button>`}</span></span></div>`;
+}
 function vJobs(){
-  const L=S.jobs.filter(j=>jfilter==='tutte'||(jfilter==='salvate'?(S.saved[me()]||[]).includes(j.id):j.type===jfilter)).sort((a,b)=>b.ts-a.ts);
-  return `<div class="hero" style="background:#111"><svg class="pp" viewBox="0 0 400 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">${PIPES('#ffffff',.12)}</svg><h3>Lavoro sulle Madonie</h3><p>Offerte di attività del territorio. Candidati in un tocco con il tuo profilo.</p><button type="button" class="btn" style="color:#111" data-a="jobnew">Pubblica un'offerta</button></div>
-  <div class="chips" role="group" aria-label="Filtra offerte">${['tutte',...JTYPES,'salvate'].map(k=>`<button type="button" class="chip" data-a="jf" data-id="${k}" aria-pressed="${jfilter===k}">${k==='tutte'?'Tutte':k==='salvate'?'Salvate':k}</button>`).join('')}</div>
-  ${L.map(jobHTML).join('')||`<div class="empty">${ic(P.brief)}<br>Nessuna offerta in questa categoria.</div>`}
-  <p class="sample">Aziende e offerte iniziali sono esempi di fantasia.</p>`;
+  const head=segTabs('jtab',[['offerte','Offerte',P.brief],['domande','Domande',P.user]]),tw=F.jtown;
+  if(F.jtab==='domande'){
+    const L=S.seeks.filter(s=>tw==='tutti'||s.town===tw).sort((a,b)=>b.ts-a.ts);
+    return head+heroB('#111111','#fff','Cerchi lavoro?','Pubblica la tua domanda: le attività del territorio potranno contattarti.','Pubblica la tua domanda','sknew')+fbar([['jtown','Paese',townOpts(TOWNS)]])+(L.map(seekHTML).join('')||emptyB(P.user,'Nessuna domanda in questo paese.'))+sample('Le domande iniziali sono esempi.');
+  }
+  const L=S.jobs.filter(j=>(jfilter==='tutte'||(jfilter==='salvate'?(S.saved[me()]||[]).includes(j.id):j.type===jfilter))&&(tw==='tutti'||j.town===tw)).sort((a,b)=>b.ts-a.ts);
+  return head+heroB('#111111','#fff','Lavoro sulle Madonie','Offerte di attività del territorio. Candidati in un tocco con il tuo profilo.','Pubblica un\'offerta','jobnew')+
+  `<div class="chips" role="group" aria-label="Filtra offerte">${['tutte',...JTYPES,'salvate'].map(k=>`<button type="button" class="chip" data-a="jf" data-id="${k}" aria-pressed="${jfilter===k}">${k==='tutte'?'Tutte':k==='salvate'?'Salvate':k}</button>`).join('')}</div>`+fbar([['jtown','Paese',townOpts(TOWNS)]])+
+  (L.map(jobHTML).join('')||emptyB(P.brief,'Nessuna offerta con questi filtri.'))+sample('Aziende e offerte iniziali sono esempi di fantasia.');
 }
 function openGen(title,html,from){$('#gHd').textContent=title;$('#gBd').innerHTML=html;$('#gBd').scrollTop=0;openSheet('#sGen',from)}
 function openJob(id,from){
@@ -956,84 +1571,100 @@ function openJob(id,from){
   <p class="sample" style="padding-top:14px">Esempio: in questa bozza la candidatura resta salvata sul tuo telefono.</p>`,from);
 }
 function openJobNew(from){
-  openGen('Pubblica offerta',`<form id="jnForm" novalidate><label for="jnT">Ruolo</label><input id="jnT" maxlength="70" placeholder="Es. Aiuto cuoco"><label for="jnC">Azienda</label><input id="jnC" maxlength="50"><div class="two"><div><label for="jnTown">Comune</label><input id="jnTown" maxlength="40" list="towns"><datalist id="towns">${['Gangi','Petralia Soprana','Petralia Sottana','Castelbuono','Polizzi Generosa','Geraci Siculo','Collesano','Isnello','Castellana Sicula','Piano Battaglia'].map(t=>`<option value="${t}">`).join('')}</datalist></div><div><label for="jnTy">Tipo</label><select id="jnTy" style="font:600 16px Nunito,sans-serif;width:100%;min-height:50px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px">${JTYPES.map(t=>`<option>${t}</option>`).join('')}</select></div></div><label for="jnPay">Retribuzione</label><input id="jnPay" maxlength="40" placeholder="Es. 1.200 € al mese"><label for="jnD">Descrizione</label><textarea id="jnD" maxlength="600"></textarea><label for="jnR">Requisiti <span class="cnt">uno per riga</span></label><textarea id="jnR" maxlength="400"></textarea><label for="jnCt">Contatto</label><input id="jnCt" maxlength="80" placeholder="Email o telefono"><div class="err" id="jnErr" role="alert"></div><button class="btn" type="submit">Pubblica offerta</button></form>`,from);
+  openGen('Pubblica offerta',`<form id="jnForm" novalidate><label for="jnT">Ruolo</label><input id="jnT" maxlength="70" placeholder="Es. Aiuto cuoco"><label for="jnC">Azienda</label><input id="jnC" maxlength="50"><div class="two"><div><label for="jnTown">Comune</label><select id="jnTown">${TOWNS.map(t=>`<option>${t}</option>`).join('')}</select></div><div><label for="jnTy">Tipo</label><select id="jnTy">${JTYPES.map(t=>`<option>${t}</option>`).join('')}</select></div></div><label for="jnPay">Retribuzione</label><input id="jnPay" maxlength="40" placeholder="Es. 1.200 € al mese"><label for="jnD">Descrizione</label><textarea id="jnD" maxlength="600"></textarea><label for="jnR">Requisiti <span class="cnt">uno per riga</span></label><textarea id="jnR" maxlength="400"></textarea><label for="jnCt">Contatto</label><input id="jnCt" maxlength="80" placeholder="Email o telefono"><div class="err" id="jnErr" role="alert"></div><button class="btn" type="submit">Pubblica offerta</button></form>`,from);
 }
+function seekForm(){const u=S.users[me()];
+  return `<form id="kForm" novalidate><label for="kT">Che lavoro cerchi?</label><input id="kT" maxlength="70" placeholder="Es. Cameriere, grafica, babysitter" value="${esc(u.head||'')}">
+  <div class="two"><div><label for="kP">Paese</label><select id="kP">${TOWNS.map(t=>`<option>${t}</option>`).join('')}</select></div><div><label for="kY">Tipo</label><select id="kY">${JTYPES.map(t=>`<option>${t}</option>`).join('')}</select></div></div>
+  <label for="kS">Competenze <span class="cnt">separate da virgola</span></label><input id="kS" maxlength="160" value="${esc((u.skills||[]).join(', '))}">
+  <label for="kD">Presentati</label><textarea id="kD" maxlength="300" placeholder="Esperienze, disponibilità, cosa sai fare"></textarea>
+  <div class="err" id="kErr" role="alert"></div><button class="btn" type="submit">Pubblica domanda</button></form>`}
 function myWork(){
-  const m=me(),A=S.apps.filter(a=>a.u===m&&jobById(a.jid)).sort((a,b)=>b.ts-a.ts),J=S.jobs.filter(j=>j.author===m);
+  const m=me(),A=S.apps.filter(a=>a.u===m&&jobById(a.jid)).sort((a,b)=>b.ts-a.ts),J=S.jobs.filter(j=>j.author===m),K=S.seeks.filter(s=>s.u===m);
   const row=(j,sm)=>`<button type="button" class="lrow" style="width:calc(100% - 24px);text-align:left" data-a="job" data-id="${j.id}"><span class="co" style="background:${coColor(j.company)};color:${coFg(j.company)};width:42px;height:42px;font-size:14px">${esc(ini(j.company))}</span><span class="tx"><b>${esc(j.title)}</b><small>${sm}</small></span></button>`;
-  return `<div style="height:10px"></div>${A.length?A.map(a=>row(jobById(a.jid),`Candidatura inviata ${ago(a.ts)} · ${esc(jobById(a.jid).company)}`)).join(''):`<div class="empty">${ic(P.brief)}<br>Nessuna candidatura ancora.<br><button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="sub" data-id="lavoro">Vedi le offerte</button></div>`}${J.length?`<div class="sec" style="padding-top:6px"><h3>Offerte che hai pubblicato</h3></div>${J.map(j=>row(j,`${plur(S.apps.filter(a=>a.jid===j.id).length,'candidatura','candidature')} · ${esc(j.town)}`)).join('')}`:''}`;
+  return `<div style="height:10px"></div>${A.length?A.map(a=>row(jobById(a.jid),`Candidatura inviata ${ago(a.ts)} · ${esc(jobById(a.jid).company)}`)).join(''):emptyB(P.brief,'Nessuna candidatura ancora.',`<br><button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="open" data-id="lavoro">Vedi le offerte</button>`)}${K.length?`<div class="sec" style="padding-top:6px"><h3>Le tue domande</h3></div>${K.map(seekHTML).join('')}`:''}${J.length?`<div class="sec" style="padding-top:6px"><h3>Offerte che hai pubblicato</h3></div>${J.map(j=>row(j,`${plur(S.apps.filter(a=>a.jid===j.id).length,'candidatura','candidature')} · ${esc(j.town)}`)).join('')}`:''}`;
 }
 
-/* ================= RISTORANTI ================= */
+/* ================= RISTORANTI (helper condivisi) ================= */
 const RCOL=[{bg:'#ffbe00',fg:'#111'},{bg:'#00a000',fg:'#fff'},{bg:'#006bdd',fg:'#fff'}];
-const restById=id=>S.rests.find(x=>x.id===id);
 const avgOf=x=>x.reviews.length?x.reviews.reduce((a,r)=>a+r.stars,0)/x.reviews.length:0;
 const fmtAvg=v=>v.toFixed(1).replace('.',',');
 const euro=n=>'€'.repeat(n);
 const miniStars=n=>`<span class="mini" aria-label="${n} stelle su 5">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" style="fill:${i<=n?'#e8a800':'var(--line)'}">${P.starf}</svg>`).join('')}</span>`;
-function restCover(x){const c=RCOL[x.c%3];return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="200" fill="${c.bg}"/>${PIPES(c.fg==='#111'?'#ffffff':'#ffffff',.2)}<g transform="translate(150 30) scale(6)" fill="none" stroke="${c.fg}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".3">${P[x.ic]||P.fork}</g></svg>`}
-function restHTML(x){const a=avgOf(x);
-  return `<button type="button" class="rest" data-a="rest" data-id="${x.id}"><span class="rc">${restCover(x)}${x.offer?`<span class="offer">${esc(x.offer)}</span>`:''}${a?`<span class="rate">${ic(P.starf)}${fmtAvg(a)}</span>`:''}</span><span class="rb"><b>${esc(x.name)}</b><small>${esc(x.cuisine)} · ${esc(x.town)} · ${euro(x.price)}</small><small>${x.reviews.length?plur(x.reviews.length,'recensione','recensioni'):'Ancora nessuna recensione'}</small></span></button>`}
-function vRests(){
-  const towns=[...new Set(S.rests.map(x=>x.town))].sort();
-  const L=S.rests.filter(x=>rfilter==='tutti'||(rfilter==='offerte'?!!x.offer:x.town===rfilter)).sort((a,b)=>avgOf(b)-avgOf(a));
-  return `<div class="chips" role="group" aria-label="Filtra ristoranti">${['tutti','offerte',...towns].map(k=>`<button type="button" class="chip" data-a="rf" data-id="${esc(k)}" aria-pressed="${rfilter===k}">${k==='tutti'?'Tutti':k==='offerte'?'Con offerte':esc(k)}</button>`).join('')}</div>
-  ${L.map(restHTML).join('')||'<div class="empty">Nessun locale con questo filtro.</div>'}
-  <p class="sample">Locali, recensioni e offerte iniziali sono esempi di fantasia.</p>`;
-}
-const SLOTS=['12:30','13:00','13:30','19:30','20:00','20:30','21:00','21:30'];
-function restBody(x){
-  const a=avgOf(x),m=me(),mine=x.reviews.find(r=>r.u===m);
-  return `<div class="rc" style="border-radius:20px;overflow:hidden">${restCover(x)}${x.offer?`<span class="offer">${esc(x.offer)}</span>`:''}${a?`<span class="rate">${ic(P.starf)}${fmtAvg(a)}</span>`:''}</div>
-  <p style="margin-top:12px"><b style="font-weight:900">${esc(x.cuisine)} · ${esc(x.town)} · ${euro(x.price)}</b></p><p>${esc(x.desc)}</p>
-  <p style="color:var(--mut);font-weight:700">${ic(P.clock).replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px"')} ${esc(x.hours)}<br>${ic(P.phone).replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px"')} ${esc(x.phone)}</p>
-  <h4>Prenota un tavolo</h4>
-  <form id="bkForm" data-id="${x.id}" novalidate><div class="two"><div><label for="bkDate">Giorno</label><input id="bkDate" type="date" min="${today()}" value="${today()}"></div><div><span class="lab">Persone</span><div class="stepper"><button type="button" data-g="pp" data-id="-1" aria-label="Una persona in meno">−</button><b id="bkP" aria-live="polite">${bkPeople}</b><button type="button" data-g="pp" data-id="1" aria-label="Una persona in più">+</button></div></div></div>
-  <span class="lab">Orario</span><div class="slots" role="group" aria-label="Orario">${SLOTS.map(t=>`<button type="button" class="chip" data-g="slot" data-id="${t}" aria-pressed="${bkTime===t}">${t}</button>`).join('')}</div>
-  <label for="bkNote">Note (facoltative)</label><input id="bkNote" maxlength="120" placeholder="Es. compleanno, seggiolone, intolleranze">
-  <div class="err" id="bkErr" role="alert"></div><button class="btn" type="submit">Richiedi prenotazione</button></form>
-  <h4>Recensioni ${a?`<span style="color:var(--mut);font-size:14px">${fmtAvg(a)} su 5 · ${x.reviews.length}</span>`:''}</h4>
-  ${x.reviews.slice().sort((p,q)=>q.ts-p.ts).map(r=>`<div class="rv"><div class="h">${avatar(r.u,28)}@${esc(r.u)} ${miniStars(r.stars)}<small>${ago(r.ts)}</small></div>${r.t?`<p>${esc(r.t)}</p>`:''}</div>`).join('')||'<p class="hint">Ancora nessuna recensione. Scrivi la prima!</p>'}
-  ${mine?'<p class="hint">Hai già recensito questo locale.</p>':`<form id="rvForm" data-id="${x.id}" novalidate><span class="lab">Il tuo voto</span><div class="stars" role="group" aria-label="Voto">${[1,2,3,4,5].map(i=>`<button type="button" data-g="star" data-id="${i}" aria-pressed="${i<=rvStars}" aria-label="${i} stelle">${ic(P.starf)}</button>`).join('')}</div><label for="rvT">Commento</label><textarea id="rvT" maxlength="300" placeholder="Com'è andata?"></textarea><div class="err" id="rvErr" role="alert"></div><button class="btn ghost" type="submit">Pubblica recensione</button></form>`}
-  <p class="sample" style="padding-top:14px">Esempio: in questa bozza la richiesta resta salvata sul tuo telefono; il locale non la riceve ancora.</p>`;
-}
-function openRest(id,from){const x=restById(id);if(!x)return;bkPeople=2;bkTime='20:00';rvStars=5;openGen(x.name,restBody(x),from)}
-function myBookings(){
-  const m=me(),B=S.bookings.filter(b=>b.u===m&&restById(b.rid)).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),t=today();
-  return `<div style="height:10px"></div>`+(B.map(b=>{const x=restById(b.rid),past=b.date<t;return`<div class="lrow"><span class="co" style="background:${RCOL[x.c%3].bg};color:${RCOL[x.c%3].fg};width:42px;height:42px">${ic(P.fork)}</span><span class="tx"><b>${esc(x.name)}</b><small>${esc(fmtD(b.date))} alle ${esc(b.time)} · ${plur(b.people,'persona','persone')}${past?' · conclusa':' · richiesta inviata'}</small></span>${past?'':`<button type="button" class="ib" data-a="cancelBk" data-id="${b.id}" aria-label="Annulla prenotazione">${ic(P.x)}</button>`}</div>`}).join('')||`<div class="empty">${ic(P.fork)}<br>Nessuna prenotazione.<br><button type="button" class="chip" aria-pressed="true" style="margin-top:10px" data-a="sub" data-id="tavoli">Scopri i ristoranti</button></div>`);
-}
+let CART={pid:null,q:{}},BK={};
 
 /* ================= SHEET GENERICO: azioni ================= */
 $('#gBd').addEventListener('click',e=>{
-  const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g,id=b.dataset.id;
-  if(g==='pp'){bkPeople=Math.max(1,Math.min(12,bkPeople+Number(id)));$('#bkP').textContent=bkPeople}
-  else if(g==='slot'){bkTime=id;$$('#gBd [data-g=slot]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.id===id))}
-  else if(g==='star'){rvStars=Number(id);$$('#gBd [data-g=star]').forEach(x=>x.setAttribute('aria-pressed',Number(x.dataset.id)<=rvStars))}
-  else if(g==='unapply'){const i=S.apps.findIndex(a=>a.jid===id&&a.u===me());if(i>=0){S.apps.splice(i,1);save();closeSheet(true);render(true);toast('Candidatura ritirata')}}
+  const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const g=b.dataset.g,id=b.dataset.id,x=placeById(CART.pid);
+  switch(g){
+    case'step':{const k=b.dataset.k,n=Math.max(+b.dataset.min,Math.min(+b.dataset.max,(BK[k]||0)+Number(b.dataset.n)));BK[k]=n;const s=$('#st-'+k);if(s)s.textContent=n;updTot();break}
+    case'pick':{const k=b.dataset.k;BK[k]=id;$$(`#gBd [data-g=pick][data-k="${k}"]`).forEach(z=>z.setAttribute('aria-pressed',z.dataset.id===id));if(k==='mode'){const a=$('#addrBox');if(a)a.hidden=id!=='consegna'}updTot();break}
+    case'star':rvStars=Number(id);$$('#gBd [data-g=star]').forEach(z=>z.setAttribute('aria-pressed',Number(z.dataset.id)<=rvStars));break;
+    case'cq':{if(!x)break;const q=Math.max(0,(CART.q[id]||0)+Number(b.dataset.n));if(q)CART.q[id]=q;else delete CART.q[id];regen(placeBody(x));const nb=$(`#gBd [data-g=cq][data-id="${id}"][data-n="${b.dataset.n}"]`)||$(`#gBd [data-g=cq][data-id="${id}"][data-n="1"]`);nb&&nb.focus({preventScroll:true});break}
+    case'jump-menu':{const h=$('#menuH');if(h){h.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});h.focus({preventScroll:true})}break}
+    case'table':if(x){BK={people:2,time:'20:00',date:today()};setGen(x.name,tableForm(x))}break;
+    case'order':if(x){BK={};setGen('Il tuo ordine',orderForm(x))}break;
+    case'book':{const it=itemOf(x,id);if(!it)break;BK={iid:id,qty:1,guests:Math.min(2,it.cap||1),months:'1',date:today(),inD:addD(1),outD:addD(2),time:null};setGen(it.n,bookForm(x,it));break}
+    case'back-place':if(x)setGen(x.name,placeBody(x));break;
+    case'tb-go':x&&tableGo(x);break;
+    case'or-go':x&&orderGo(x);break;
+    case'bk-go':x&&bookGo(x);break;
+    case'tx-go':tixGo(byId(id));break;
+    case'bus-go':busGo();break;
+    case'rk':BK.rk=id;regen(rideForm());break;
+    case'pay':PAY=id;$$('#gBd [data-g=pay]').forEach(z=>z.setAttribute('aria-checked',z.dataset.id===id));{const p=$('#payBtn');if(p&&DR)p.textContent=PAY==='site'?'Conferma':'Paga '+eur(DR.total)}break;
+    case'pay-go':payGo(b);break;
+    case'co-back':DR&&DR.back&&DR.back();break;
+    case'toorders':closeSheet(true);ptab='pren';go('profile');break;
+    case'close':closeSheet();break;
+    case'ocancel':{const o=S.orders.find(z=>z.id===id);if(!o)break;const prev=o.st;o.st='Annullato';if(!save()){o.st=prev;break}setGen(KIND[o.kind]?KIND[o.kind][0]:'Prenotazione',okHTML(o,true));render(true);toast('Prenotazione annullata');break}
+    case'unapply':{const i=S.apps.findIndex(a=>a.jid===id&&a.u===me());if(i>=0){S.apps.splice(i,1);save();closeSheet(true);render(true);toast('Candidatura ritirata')}break}
+  }
 });
+$('#gBd').addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.bk)return;BK[t.dataset.bk]=t.value;
+  if(t.id==='bkD'){const x=placeById(CART.pid),it=itemOf(x,BK.iid);if(it&&(it.k==='slot'||it.k==='lez')){BK.time=null;regen(bookForm(x,it));return}}
+  if(t.id==='busD'){BK.time=null;regen(busForm());return}
+  updTot()});
 $('#gBd').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,m=me();
   if(f.id==='apForm'){const jid=f.querySelector('[data-id]').dataset.id;if(applied(jid))return;S.apps.push({id:uid(),jid,u:m,msg:$('#apMsg').value.trim(),ts:Date.now()});if(!save()){S.apps.pop();return}closeSheet(true);render(true);vib(15);toast('Candidatura inviata!')}
   else if(f.id==='jnForm'){
-    const t=$('#jnT').value.trim(),c=$('#jnC').value.trim(),town=$('#jnTown').value.trim(),d=$('#jnD').value.trim();
-    if(t.length<3)return setErr('#jnErr','Indica il ruolo','#jnT');if(c.length<2)return setErr('#jnErr','Indica l\'azienda','#jnC');if(town.length<2)return setErr('#jnErr','Indica il comune','#jnTown');if(d.length<10)return setErr('#jnErr','Scrivi una breve descrizione','#jnD');
+    const t=$('#jnT').value.trim(),c=$('#jnC').value.trim(),town=$('#jnTown').value,d=$('#jnD').value.trim();
+    if(t.length<3)return setErr('#jnErr','Indica il ruolo','#jnT');if(c.length<2)return setErr('#jnErr','Indica l\'azienda','#jnC');if(d.length<10)return setErr('#jnErr','Scrivi una breve descrizione','#jnD');
     S.jobs.push({id:uid(),author:m,ts:Date.now(),title:t,company:c,town,type:$('#jnTy').value,pay:$('#jnPay').value.trim(),desc:d,req:$('#jnR').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8),contact:$('#jnCt').value.trim()});
-    if(!save()){S.jobs.pop();return}closeSheet(true);jfilter='tutte';go('lavoro');toast('Offerta pubblicata')}
-  else if(f.id==='bkForm'){
-    const d=$('#bkDate').value;if(!validISO(d))return setErr('#bkErr','Scegli il giorno','#bkDate');if(d<today())return setErr('#bkErr','Il giorno non può essere nel passato','#bkDate');
-    if(d===today()){const now=new Date(),[h,mi]=bkTime.split(':').map(Number);if(h*60+mi<now.getHours()*60+now.getMinutes()+30)return setErr('#bkErr','Per oggi scegli un orario almeno tra mezz\'ora')}
-    const x=restById(f.dataset.id);S.bookings.push({id:uid(),rid:x.id,u:m,date:d,time:bkTime,people:bkPeople,note:$('#bkNote').value.trim(),ts:Date.now()});
-    if(!save()){S.bookings.pop();return}closeSheet(true);vib([10,30,10]);toast(`Richiesta inviata: ${fmtD(d)} alle ${bkTime}, ${plur(bkPeople,'persona','persone')}`)}
+    if(!save()){S.jobs.pop();return}closeSheet(true);jfilter='tutte';F.jtab='offerte';go('lavoro');toast('Offerta pubblicata')}
   else if(f.id==='rvForm'){
-    const x=restById(f.dataset.id);if(x.reviews.some(r=>r.u===m))return;x.reviews.push({id:uid(),u:m,stars:rvStars,t:$('#rvT').value.trim(),ts:Date.now()});
-    if(!save()){x.reviews.pop();return}$('#gBd').innerHTML=restBody(x);render(true);toast('Grazie per la recensione!')}
+    const x=placeById(f.dataset.id);if(!x||x.reviews.some(r=>r.u===m))return;x.reviews.push({id:uid(),u:m,stars:rvStars,t:$('#rvT').value.trim(),ts:Date.now()});
+    if(!save()){x.reviews.pop();return}regen(placeBody(x));render(true);toast('Grazie per la recensione!')}
+  else if(f.id==='mForm'){
+    const d=$('#mD').value,h=$('#mH').value,pl=$('#mP').value.trim(),n=parseInt($('#mN').value,10),fee=Math.max(0,Math.min(100,parseFloat($('#mF').value)||0));
+    if(pl.length<2)return setErr('#mErr','Indica il luogo','#mP');if(!validISO(d)||d<today())return setErr('#mErr','Scegli una data da oggi in poi','#mD');if(!h)return setErr('#mErr','Indica l\'ora','#mH');if(!(n>=2&&n<=64))return setErr('#mErr','Partecipanti tra 2 e 64','#mN');
+    S.matches.push({id:uid(),ts:Date.now(),sport:$('#mS').value,kind:$('#mK').value,author:m,town:$('#mT').value,place:pl,date:d,time:h,need:n,ext:0,players:[m],level:$('#mL').value,fee:r2(fee),note:$('#mO').value.trim()});
+    if(!save()){S.matches.pop();return}closeSheet(true);F.stab='partite';F.ssport='tutti';F.stown='tutti';F.stipo='tutti';go('sport');toast('Pubblicata: ora possono unirsi altri')}
+  else if(f.id==='rForm'){
+    const fr=$('#rF').value.trim(),to=$('#rT').value.trim(),d=$('#rD').value,h=$('#rH').value,s=parseInt($('#rS').value,10);
+    if(fr.length<2)return setErr('#rErr','Da dove parti?','#rF');if(to.length<2)return setErr('#rErr','Dove vai?','#rT');if(!validISO(d)||d<today())return setErr('#rErr','Scegli una data da oggi in poi','#rD');if(!h)return setErr('#rErr','Indica l\'ora','#rH');if(!(s>=1&&s<=8))return setErr('#rErr','Da 1 a 8 posti','#rS');
+    S.rides.push({id:uid(),ts:Date.now(),u:m,kind:BK.rk,from:fr,to,date:d,time:h,seats:s,riders:[],price:BK.rk==='offro'?r2(Math.max(0,parseFloat(($('#rP')||{}).value)||0)):0,note:$('#rN').value.trim()});
+    if(!save()){S.rides.pop();return}closeSheet(true);F.mtab='pass';F.mtown='tutti';go('mob');toast('Passaggio pubblicato')}
+  else if(f.id==='nForm'){
+    const t=$('#nT').value.trim(),x=$('#nX').value.trim();if(t.length<4)return setErr('#nErr','Scrivi un titolo','#nT');if(x.length<10)return setErr('#nErr','Scrivi qualche dettaglio in più','#nX');
+    S.notices.push({id:uid(),ts:Date.now(),u:m,cat:$('#nC').value,town:$('#nP').value,urgent:$('#nU').checked,title:t,text:x});
+    if(!save()){S.notices.pop();return}closeSheet(true);F.atab='avvisi';F.acat='tutti';F.atown='tutti';go('avvisi');toast('Avviso pubblicato')}
+  else if(f.id==='kForm'){
+    const t=$('#kT').value.trim();if(t.length<3)return setErr('#kErr','Scrivi che lavoro cerchi','#kT');
+    S.seeks.push({id:uid(),ts:Date.now(),u:m,title:t,town:$('#kP').value,type:$('#kY').value,skills:[...new Set($('#kS').value.split(',').map(z=>z.trim()).filter(Boolean))].slice(0,8),desc:$('#kD').value.trim()});
+    if(!save()){S.seeks.pop();return}closeSheet(true);F.jtab='domande';F.jtown='tutti';go('lavoro');toast('Domanda pubblicata')}
+  else if(f.id==='msgForm'){
+    const t=$('#msgT').value.trim();if(t.length<5)return setErr('#msgErr','Scrivi un messaggio','#msgT');
+    S.msgs.push({id:uid(),from:m,to:f.dataset.to,t,ts:Date.now()});if(!save()){S.msgs.pop();return}closeSheet(true);vib(15);toast('Messaggio inviato a @'+f.dataset.to)}
 });
 
 /* ================= RICERCA GLOBALE ================= */
 function resAll(q){
-  const P1=searchPosts(q),J=S.jobs.filter(j=>[j.title,j.company,j.town,j.type,j.desc].join(' ').toLowerCase().includes(q)),Rr=S.rests.filter(x=>[x.name,x.cuisine,x.town,x.desc].join(' ').toLowerCase().includes(q));
-  const n=P1.length+J.length+Rr.length;
-  return `<div class="sec" style="padding-top:0"><h3>${plur(n,'risultato','risultati')}</h3></div>`+(n?P1.map(p=>rowHTML(p)).join('')+J.map(jobHTML).join('')+Rr.map(restHTML).join(''):`<div class="empty">${ic(P.search)}<br>Nessun risultato.</div>`);
+  const has=a=>a.filter(Boolean).join(' ').toLowerCase().includes(q);
+  const P1=searchPosts(q),J=S.jobs.filter(j=>has([j.title,j.company,j.town,j.type,j.desc])),Pl=S.places.filter(x=>has([x.name,x.cuisine,x.town,x.desc,pcat(x),...(x.sports||[]),...(x.items||[]).map(i=>i.n)])),N=S.notices.filter(n=>has([n.title,n.text,n.town,NCATS[n.cat]])),K=S.seeks.filter(k=>has([k.title,k.town,k.desc,...(k.skills||[])]));
+  const n=P1.length+J.length+Pl.length+N.length+K.length;
+  return `<div class="sec" style="padding-top:0"><h3>${plur(n,'risultato','risultati')}</h3></div>`+(n?P1.map(p=>rowHTML(p)).join('')+Pl.map(placeHTML).join('')+J.map(jobHTML).join('')+K.map(seekHTML).join('')+N.map(noticeHTML).join(''):`<div class="empty">${ic(P.search)}<br>Nessun risultato.</div>`);
 }
 
 /* ================= NOTIFICATIONS ================= */
@@ -1102,15 +1733,15 @@ function loadImage(file,max,q){return new Promise((res,rej)=>{
   img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Impossibile leggere l\'immagine (prova JPG o PNG)'))};img.src=url;})}
 
 /* ================= CREATE / EDIT ================= */
-let cType='proposta',cCat='sport',cImg='',editId=null;
+let cType='proposta',cCat='sociali',cImg='',editId=null;
 const counters=[['#cTitle','#cTitleN',70],['#cText','#cTextN',500],['#eName','#eNameN',40],['#eBio','#eBioN',150]];
 const updCounters=()=>counters.forEach(([i,n,mx])=>$(n).textContent=$(i).value.length+'/'+mx);
 counters.forEach(([i,n,mx])=>$(i).addEventListener('input',()=>$(n).textContent=$(i).value.length+'/'+mx));
 function openCreate(t,date,id,from){
   editId=id||null;const p=id?byId(id):null;
-  cType=p?p.type:(TYPES[t]?t:'proposta');cCat=p?p.cat:'sport';cImg=p?safeImg(p.img):'';
+  cType=p?p.type:(TYPES[t]?t:'proposta');cCat=p?p.cat:'sociali';cImg=p?safeImg(p.img):'';
   $('#cForm').reset();setErr('#cErr','');
-  $('#cTitle').value=p?p.title:'';$('#cText').value=p?p.text:'';$('#cDate').value=p?p.date:(date||'');$('#cTime').value=p?(p.time||''):'18:00';$('#cPlace').value=p?p.place:'';
+  $('#cTown').value=p&&p.town?p.town:'Gangi';$('#cTixOn').checked=!!(p&&p.tix);$('#cPrice').value=p&&p.tix?p.tix.price:0;$('#cSeats').value=p&&p.tix?p.tix.seats:50;$('#cTitle').value=p?p.title:'';$('#cText').value=p?p.text:'';$('#cDate').value=p?p.date:(date||'');$('#cTime').value=p?(p.time||''):'18:00';$('#cPlace').value=p?p.place:'';
   $('#cHd').textContent=p?'Modifica post':'Nuovo post';$('#cBtn').textContent=p?'Salva modifiche':'Pubblica';
   $('#cDate').min=today();updCounters();drawCreate();openSheet('#sCreate',from);
 }
@@ -1121,10 +1752,13 @@ function drawCreate(){
   $('#cCats').innerHTML=Object.entries(CATS).map(([k,c])=>`<button type="button" role="radio" class="chip" aria-checked="${k===cCat}" data-c="${k}">${c[0]}</button>`).join('');
   $('#cHint').textContent=lock?'Il tipo di post non si può cambiare dopo la pubblicazione.':TYPES[cType].h;
   $('#cDateL').textContent=cType==='proposta'?'Data indicativa':'Data';
+  const biz=!!(S.users[me()]&&S.users[me()].biz);$('#cTixBox').hidden=cType!=='evento';$('#cTixF').hidden=!$('#cTixOn').checked;$('#cPrice').disabled=!biz;if(!biz)$('#cPrice').value=0;
+  $('#cTixH').textContent=biz?'Pagamenti simulati in questa bozza: nessun incasso reale.':'Solo gli account business possono vendere biglietti: per te la prenotazione dei posti è gratuita.';
   $('#cPv').style.backgroundImage=cImg?`url('${cImg}')`:'';$('#cPv').innerHTML=cImg?'':ic(P.img);$('#cImgT').textContent=cImg?'Foto aggiunta':'Aggiungi una foto';$('#cImgX').hidden=!cImg;
 }
 $('#cTypes').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&!editId){cType=b.dataset.t;drawCreate();$(`[data-t="${cType}"]`).focus()}};
 $('#cCats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cCat=b.dataset.c;drawCreate();$(`[data-c="${cCat}"]`).focus()}};
+$('#cTown').innerHTML=TOWNS.map(t=>`<option>${t}</option>`).join('');$('#cTixOn').onchange=()=>{$('#cTixF').hidden=!$('#cTixOn').checked};
 $('#cImg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#cImgT').textContent='Elaboro la foto…';try{cImg=await loadImage(f,1080,.78);setErr('#cErr','');drawCreate()}catch(er){drawCreate();setErr('#cErr',er.message)}};
 $('#cImgX').onclick=e=>{e.preventDefault();e.stopPropagation();cImg='';drawCreate()};
 $('#cForm').addEventListener('submit',e=>{e.preventDefault();
@@ -1135,12 +1769,15 @@ $('#cForm').addEventListener('submit',e=>{e.preventDefault();
   if(cType!=='proposta'&&!d)return setErr('#cErr','Scegli una data per metterlo in calendario','#cDate');
   if(d&&d<today()&&!(old&&old.date===d))return setErr('#cErr','La data non può essere nel passato','#cDate');
   if(cType!=='proposta'&&!tm)return setErr('#cErr','Indica un orario','#cTime');
+  const town=$('#cTown').value,biz=!!S.users[me()].biz,seats=parseInt($('#cSeats').value,10),price=biz?Math.max(0,Math.min(500,parseFloat($('#cPrice').value)||0)):0;
+  if(cType==='evento'&&$('#cTixOn').checked&&!(seats>=1&&seats<=5000))return setErr('#cErr','Indica quanti posti ci sono (da 1 a 5000)','#cSeats');
+  const tix=cType==='evento'&&$('#cTixOn').checked?{price:r2(price),seats,sold:old&&old.tix?old.tix.sold:0}:null;
   if(old){
-    const bak=JSON.stringify(old);Object.assign(old,{title:t,text:x,date:d,time:tm,place:pl,cat:cCat,img:cImg,edited:Date.now()});
+    const bak=JSON.stringify(old);Object.assign(old,{title:t,text:x,date:d,time:tm,place:pl,town,tix,cat:cCat,img:cImg,edited:Date.now()});
     if(!save()){Object.assign(old,JSON.parse(bak));return}
     closeSheet(true);render(true);toast('Post aggiornato');return;
   }
-  const m=me(),p={id:uid(),type:cType,author:m,title:t,text:x,date:d,time:tm,place:pl,cat:cCat,img:cImg,likes:[],votes:cType==='proposta'?[m]:[],going:cType!=='proposta'?[m]:[],comments:[],ts:Date.now(),promoted:false,edited:0};
+  const m=me(),p={id:uid(),type:cType,author:m,title:t,text:x,date:d,time:tm,place:pl,town,tix,cat:cCat,img:cImg,likes:[],votes:cType==='proposta'?[m]:[],going:cType!=='proposta'?[m]:[],comments:[],ts:Date.now(),promoted:false,edited:0};
   const before=medalOf(m);S.posts.push(p);
   if(!save()){S.posts.pop();return}
   const after=medalOf(m);closeSheet(true);filter='tutti';go('feed');
@@ -1215,30 +1852,44 @@ $('#main').addEventListener('click',e=>{
     case'logout':logout();break;
     case'edit':openEdit(b);break;
     case'install':install();break;
-    case'sub':go(id==='tavoli'?'ristoranti':id);break;
+    case'sub':go(id==='tavoli'?'food':id);break;
+    case'seg':case'fset':F[b.dataset.k]=id;render(true);{const nb=document.querySelector(`#main [data-a="${a}"][data-k="${b.dataset.k}"][data-id="${CSS.escape(id)}"]`);nb&&nb.focus({preventScroll:true})}break;
+    case'place':openPlace(id,b);break;
+    case'tix':p&&openTix(p,b);break;
+    case'order':{const o=S.orders.find(z=>z.id===id);if(o)openGen((KIND[o.kind]||KIND.acquisto)[0],okHTML(o,true),b);break}
+    case'mnew':openGen('Organizza',matchForm(),b);break;
+    case'mjoin':{const x=S.matches.find(z=>z.id===id);if(!x)break;const was=x.players.includes(m);if(!was&&x.players.length+(x.ext||0)>=x.need){toast('Al completo');break}toggle(x.players,m);save();render(true);vib(10);toast(was?'Non partecipi più':x.fee?`Ci sei! Quota di ${eur(x.fee)} da pagare sul posto`:'Ci sei! Ci vediamo in campo');break}
+    case'mdel':{const i=S.matches.findIndex(z=>z.id===id);if(i<0)break;const[x]=S.matches.splice(i,1);save();render(true);toast('Partita annullata',{label:'Annulla',fn:()=>{S.matches.splice(i,0,x);save();render(true)}});break}
+    case'bus':BK={line:id,qty:1,date:today(),time:null};openGen('Biglietto autobus',busForm(),b);break;
+    case'ridenew':BK={rk:'offro'};openGen('Passaggio',rideForm(),b);break;
+    case'ride':{const r=S.rides.find(z=>z.id===id);if(!r)break;const was=r.riders.includes(m);if(!was&&r.kind==='offro'&&r.riders.length>=r.seats){toast('Auto piena');break}toggle(r.riders,m);save();render(true);vib(10);toast(was?'Annullato':r.kind==='offro'?(r.price?`Posto prenotato: contributo di ${eur(r.price)} all'autista`:'Posto prenotato'):'Fatto: @'+r.u+' vedrà la tua offerta');break}
+    case'ridedel':{const i=S.rides.findIndex(z=>z.id===id);if(i<0)break;const[x]=S.rides.splice(i,1);save();render(true);toast('Passaggio eliminato',{label:'Annulla',fn:()=>{S.rides.splice(i,0,x);save();render(true)}});break}
+    case'ntnew':openGen('Nuovo avviso',noticeForm(),b);break;
+    case'ntdel':{const i=S.notices.findIndex(z=>z.id===id);if(i<0)break;const[x]=S.notices.splice(i,1);save();render(true);toast('Avviso eliminato',{label:'Annulla',fn:()=>{S.notices.splice(i,0,x);save();render(true)}});break}
+    case'sknew':openGen('La tua domanda',seekForm(),b);break;
+    case'skdel':{const i=S.seeks.findIndex(z=>z.id===id);if(i<0)break;const[x]=S.seeks.splice(i,1);save();render(true);toast('Domanda eliminata',{label:'Annulla',fn:()=>{S.seeks.splice(i,0,x);save();render(true)}});break}
+    case'skcontact':{const k=S.seeks.find(z=>z.id===id);if(!k)break;openGen('Contatta '+uname(k.u),`<form id="msgForm" data-to="${esc(k.u)}" novalidate><p class="hint" style="margin-top:0">Riguardo a: <b>${esc(k.title)}</b></p><label for="msgT">Messaggio</label><textarea id="msgT" maxlength="400" placeholder="Presenta la tua attività e la proposta"></textarea><div class="err" id="msgErr" role="alert"></div><button class="btn" type="submit">Invia</button></form>`,b);break}
     case'open':go(id);break;
     case'jf':jfilter=id;render(true);break;
-    case'rf':rfilter=id;render(true);break;
     case'job':openJob(id,b);break;
     case'save':{const sv=S.saved[m]=S.saved[m]||[];const on=toggle(sv,id);save();render(true);toast(on?'Offerta salvata':'Offerta rimossa dai salvati');break}
     case'jobnew':openJobNew(b);break;
-    case'rest':openRest(id,b);break;
-    case'cancelBk':{const i=S.bookings.findIndex(x=>x.id===id);if(i<0)break;const [bk]=S.bookings.splice(i,1);save();render(true);toast('Prenotazione annullata',{label:'Annulla',fn:()=>{S.bookings.splice(i,0,bk);save();render(true)}});break}
     case'instx':try{localStorage.setItem('fgg_inst_hide','1')}catch(er){}render(true);break;
   }
 });
+$('#main').addEventListener('change',e=>{const sl=e.target.closest('[data-f]');if(!sl)return;F[sl.dataset.f]=sl.value;render(true);const n=document.getElementById(sl.id);n&&n.focus({preventScroll:true})});
 let lastTap=0,lastId=null;
 $('#main').addEventListener('pointerup',e=>{const c=e.target.closest('[data-dbl]');if(!c||(e.pointerType==='mouse'&&e.button!==0))return;const now=Date.now(),id=c.dataset.dbl;if(now-lastTap<320&&lastId===id){const p=byId(id);p&&like(p,true);lastTap=0}else{lastTap=now;lastId=id}});
 
 /* ================= PROFILE EDIT ================= */
 let eAvatar='';
 function drawEPv(){const pv=$('#ePv');pv.style.backgroundImage=eAvatar?`url('${eAvatar}')`:'';pv.innerHTML=eAvatar?'':ic(P.cam);$('#eImgX').hidden=!eAvatar}
-function openEdit(from){const u=S.users[me()];eAvatar=safeImg(u.avatar);$('#eName').value=u.name;$('#eBio').value=u.bio||'';$('#eHead').value=u.head||'';$('#eSkills').value=(u.skills||[]).join(', ');$('#eOtw').checked=!!u.otw;setErr('#eErr','');updCounters();drawEPv();openSheet('#sEdit',from)}
+function openEdit(from){const u=S.users[me()];eAvatar=safeImg(u.avatar);$('#eName').value=u.name;$('#eBio').value=u.bio||'';$('#eHead').value=u.head||'';$('#eSkills').value=(u.skills||[]).join(', ');$('#eOtw').checked=!!u.otw;$('#eBiz').checked=!!u.biz;setErr('#eErr','');updCounters();drawEPv();openSheet('#sEdit',from)}
 $('#eImg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{eAvatar=await loadImage(f,256,.85);setErr('#eErr','');drawEPv()}catch(er){setErr('#eErr',er.message)}};
 $('#eImgX').onclick=e=>{e.preventDefault();e.stopPropagation();eAvatar='';drawEPv()};
 $('#eForm').addEventListener('submit',e=>{e.preventDefault();const u=S.users[me()],n=$('#eName').value.trim().replace(/\s+/g,' ');
   if(n.length<2)return setErr('#eErr','Il nome deve avere almeno 2 caratteri','#eName');
-  const bak={...u};u.name=n;u.bio=$('#eBio').value.trim();u.avatar=eAvatar;u.head=$('#eHead').value.trim();u.skills=[...new Set($('#eSkills').value.split(',').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))].slice(0,12);u.otw=$('#eOtw').checked;
+  const bak={...u};u.name=n;u.bio=$('#eBio').value.trim();u.avatar=eAvatar;u.head=$('#eHead').value.trim();u.skills=[...new Set($('#eSkills').value.split(',').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))].slice(0,12);u.otw=$('#eOtw').checked;u.biz=$('#eBiz').checked;
   if(!save()){Object.assign(u,bak);return}closeSheet(true);render(true);toast('Profilo aggiornato')});
 let resetArm=0;
 $('#resetBtn').onclick=()=>{const b=$('#resetBtn');if(Date.now()-resetArm>3000){resetArm=Date.now();b.textContent='Tocca di nuovo per confermare';setTimeout(()=>b.textContent='Ripristina dati di esempio',3000);return}

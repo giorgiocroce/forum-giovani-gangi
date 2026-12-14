@@ -1,7 +1,7 @@
 {
  "name": "MadonieLink",
  "short_name": "MadonieLink",
- "description": "Proposte, eventi, uscite e calendario condiviso per i giovani delle Madonie",
+ "description": "Eventi, sport, food, lavoro, alloggi, trasporti, formazione e avvisi delle Madonie",
  "id": "./",
  "start_url": "./",
  "scope": "./",
