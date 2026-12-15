@@ -574,9 +574,13 @@ main.isconv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
     <div id="regOnly" hidden>
       <label for="aName">Nome e cognome</label>
       <input id="aName" autocomplete="name" maxlength="40" placeholder="Es. Giulia Ferrara">
+      <div id="invRow" hidden><label for="aInv">Codice d'invito</label>
+      <input id="aInv" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Te lo dà chi ti ha invitato"></div>
       <label class="check" for="aBiz"><input type="checkbox" id="aBiz">Account business (attività, associazione o ente)</label>
     </div>
-    <label for="aUser">Nome utente</label>
+    <div id="emailRow" hidden><label for="aEmail">Email</label>
+    <input id="aEmail" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="nome@esempio.it" aria-describedby="aErr"></div>
+    <label for="aUser" id="aUserL">Nome utente</label>
     <input id="aUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" placeholder="@nomeutente" aria-describedby="aErr">
     <label for="aPass">Password</label>
     <div class="pw"><input id="aPass" type="password" autocomplete="current-password" maxlength="64" placeholder="Almeno 6 caratteri" aria-describedby="aErr"><button type="button" id="pwEye" aria-label="Mostra password" aria-pressed="false"></button></div>
@@ -1102,7 +1106,7 @@ document.documentElement.lang='it';
 
 /* ================= AUTH ================= */
 let reg=false;
-function setMode(r,focus){reg=r;$('#tLogin').setAttribute('aria-selected',!r);$('#tReg').setAttribute('aria-selected',r);$('#regOnly').hidden=!r;$('#aBtn').textContent=r?'Crea account':'Entra';setErr('#aErr','');$('#aPass').autocomplete=r?'new-password':'current-password';if(focus)(r?$('#aName'):$('#aUser')).focus()}
+function setMode(r,focus){reg=r;if(CLOUD){$('#aUserL').hidden=$('#aUser').hidden=!r;$('#aEmail').autocomplete=r?'email':'username'}$('#tLogin').setAttribute('aria-selected',!r);$('#tReg').setAttribute('aria-selected',r);$('#regOnly').hidden=!r;$('#aBtn').textContent=r?'Crea account':'Entra';setErr('#aErr','');$('#aPass').autocomplete=r?'new-password':'current-password';if(focus)(r?$('#aName'):$('#aUser')).focus()}
 $('#tLogin').onclick=()=>setMode(false,true);$('#tReg').onclick=()=>setMode(true,true);
 $('#pwEye').onclick=()=>{const i=$('#aPass'),show=i.type==='password';i.type=show?'text':'password';$('#pwEye').innerHTML=ic(show?P.eyeoff:P.eye);$('#pwEye').setAttribute('aria-pressed',show);$('#pwEye').setAttribute('aria-label',show?'Nascondi password':'Mostra password')};
 function setErr(sel,msg,field){$(sel).textContent=msg;$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(field){const f=$(field);f.setAttribute('aria-invalid','true');f.focus()}return false}
@@ -1110,11 +1114,17 @@ try{const lu=localStorage.getItem('fgg_lastuser');if(lu)$('#aUser').value=lu}cat
 let busy=false;
 $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
   const u=$('#aUser').value.trim().replace(/^@/,'').toLowerCase(),pw=$('#aPass').value,n=$('#aName').value.trim().replace(/\s+/g,' ');
+  if(CLOUD){const em=$('#aEmail').value.trim().toLowerCase();
+    if(reg&&n.length<2)return setErr('#aErr','Inserisci nome e cognome','#aName');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return setErr('#aErr','Inserisci un indirizzo email valido','#aEmail');
+    if(reg&&!/^[a-z0-9._]{3,20}$/.test(u))return setErr('#aErr','Nome utente: 3-20 caratteri tra lettere, numeri, punto e trattino basso','#aUser');
+    if(pw.length<6)return setErr('#aErr','La password deve avere almeno 6 caratteri','#aPass');
+    const inv=$('#aInv').value.trim().toUpperCase();if(reg&&!inv)return setErr('#aErr','Inserisci il codice d\'invito','#aInv');
+    busy=true;$('#aBtn').disabled=true;try{await cloudAuth(reg,u,pw,n,$('#aBiz').checked,em,inv)}finally{busy=false;$('#aBtn').disabled=false}return}
   if(reg&&n.length<2)return setErr('#aErr','Inserisci nome e cognome','#aName');
   if(!/^[a-z0-9._]{3,20}$/.test(u))return setErr('#aErr','Nome utente: 3-20 caratteri tra lettere, numeri, punto e trattino basso','#aUser');
   if(pw.length<6)return setErr('#aErr','La password deve avere almeno 6 caratteri','#aPass');
   busy=true;$('#aBtn').disabled=true;
-  if(CLOUD){try{await cloudAuth(reg,u,pw,n,$('#aBiz').checked)}finally{busy=false;$('#aBtn').disabled=false}return}
   try{
     const h=await hashPw(u,pw);
     if(reg){
@@ -2281,7 +2291,6 @@ if(PWA){
 /* ================= CLOUD (Supabase): dati condivisi tra tutti gli utenti ================= */
 const SH_ARR=['posts','acts','jobs','apps','matches','seeks','rides','notices','msgs','orders','places','chats','moments'];
 const SH_MAP=['users','wallet','saved'];
-const DOM='@madonielink.app';
 let sb=null,cReady=false,cTimer=null,cBusy=false,cAgain=false,cRT=null,cDirty=false;
 const snap=new Map(),ordOf=new Map();
 function cItems(st){const out=new Map();
@@ -2294,15 +2303,23 @@ function cSetLocal(c,id,d){
   if(d===undefined){if(i>=0)S[c].splice(i,1)}else if(i>=0)S[c][i]=d;else S[c].push(d)}
 function cPushSoon(){cDirty=true;clearTimeout(cTimer);cTimer=setTimeout(cFlush,350)}
 function cloudPush(){if(!sb)return;if(cReady)cPushSoon();else cDirty=true}
+const cDenied=e=>/ML_|42501|row-level|permission/i.test((e&&(e.message||''))+' '+(e&&e.code||''));
 async function cFlush(){
   if(!cReady||!sb)return;if(cBusy){cAgain=true;return}cBusy=true;cDirty=false;
   try{
     const cur=cItems(S),up=[],del=[];let o=Date.now();
     cur.forEach((r,k)=>{const j=JSON.stringify(r.data);if(snap.get(k)!==j){if(!ordOf.has(k))ordOf.set(k,o++);up.push({coll:r.coll,id:r.id,data:r.data,ord:ordOf.get(k),_k:k,_j:j})}});
     snap.forEach((j,k)=>{if(!cur.has(k))del.push(k)});
+    let denied=0;
     for(let i=0;i<up.length;i+=200){const part=up.slice(i,i+200);
-      const{error}=await sb.from('items').upsert(part.map(({_k,_j,...r})=>r));if(error)throw error;
-      part.forEach(r=>snap.set(r._k,r._j))}
+      const{error}=await sb.from('items').upsert(part.map(({_k,_j,...r})=>r));
+      if(!error){part.forEach(r=>snap.set(r._k,r._j));continue}
+      if(!cDenied(error))throw error;
+      for(const r of part){const{_k,_j,...row}=r;const e2=(await sb.from('items').upsert(row)).error;
+        if(!e2){snap.set(_k,_j);continue}if(!cDenied(e2))throw e2;denied++;
+        const{data:srv}=await sb.from('items').select('coll,id,data,ord').eq('coll',row.coll).eq('id',row.id).maybeSingle();
+        if(srv){snap.set(_k,JSON.stringify(srv.data));cSetLocal(srv.coll,srv.id,srv.data)}else{snap.delete(_k);ordOf.delete(_k);cSetLocal(row.coll,row.id,undefined)}}}
+    if(denied){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cRerender();toast('Questa modifica non è consentita: puoi cambiare solo i tuoi contenuti')}
     for(const k of del){const[c,...rest]=k.split('|'),id=rest.join('|');
       const{error}=await sb.from('items').delete().eq('coll',c).eq('id',id);if(error)throw error;snap.delete(k);ordOf.delete(k)}
   }catch(e){console.warn('sync',e);cDirty=true;setTimeout(cPushSoon,5000);if(navigator.onLine!==false)toast('Sincronizzazione non riuscita, riprovo tra poco')}
@@ -2311,6 +2328,8 @@ async function cFlush(){
 async function cPull(){
   const rows=[];for(let f=0;;f+=1000){const{data,error}=await sb.from('items').select('coll,id,data,ord').order('ord').order('id').range(f,f+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
   if(!rows.length){
+    const uidNow=(await sb.auth.getUser()).data.user?.id,ad=await sb.from('admins').select('uid').eq('uid',uidNow||'').maybeSingle();
+    if(!ad.data){SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();return false}
     const sd=seed();if(sd.users.demo)sd.users.demo.name='Account demo';
     SH_ARR.forEach(c=>S[c]=sd[c]||[]);SH_MAP.forEach(c=>S[c]=sd[c]||{});
     snap.clear();ordOf.clear();let o=0;cItems(S).forEach((r,k)=>ordOf.set(k,o++));
@@ -2335,26 +2354,35 @@ async function cSync(){
 function cEnsureUser(u,user,name,biz){
   if(!S.users[u]){S.users[u]={name:name||(user.user_metadata&&user.user_metadata.name)||u,bio:'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))};}
   S.users[u].uid=user.id}
-const cUser=user=>((user.user_metadata&&user.user_metadata.username)||(user.email||'').split('@')[0]).toLowerCase();
-async function cloudAuth(isReg,u,pw,n,biz){
-  const email=u+DOM;let res;
-  if(isReg){res=await sb.auth.signUp({email,password:pw,options:{data:{username:u,name:n,biz:!!biz}}});
-    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/already|registered|exists/i.test(m)?'Questo nome utente è già preso':/password/i.test(m)?'Password troppo debole: usa almeno 6 caratteri':'Registrazione non riuscita: '+m,'#aUser')}
-    if(!res.data.session)return setErr('#aErr','Account creato, ma il server chiede la conferma email. Avvisa l\'amministratore.')}
+const cUser=user=>((user.user_metadata&&user.user_metadata.username)||(user.email||'').split('@')[0].replace(/[^a-z0-9._]/gi,'')).toLowerCase().slice(0,20);
+async function cloudAuth(isReg,u,pw,n,biz,email,inv){let res;
+  if(isReg){
+    const ci=await sb.rpc('check_invite',{code:inv});if(ci.error)return setErr('#aErr','Non riesco a contattare il server, riprova tra poco');
+    if(!ci.data)return setErr('#aErr','Codice d\'invito non valido','#aInv');
+    const un=await sb.from('usernames').select('username').eq('username',u).maybeSingle();if(un.data)return setErr('#aErr','Questo nome utente è già preso','#aUser');
+    res=await sb.auth.signUp({email,password:pw,options:{data:{username:u,name:n,biz:!!biz,invite:inv}}});
+    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/already|registered|exists/i.test(m)?'Esiste già un account con questa email: usa Accedi':/database error/i.test(m)?'Registrazione rifiutata: controlla codice d\'invito e nome utente':/password/i.test(m)?'Password troppo debole: usa almeno 6 caratteri':/email/i.test(m)?'Indirizzo email non accettato, prova con un altro':'Registrazione non riuscita: '+m,/email|already|registered|exists/i.test(m)?'#aEmail':'#aPass')}
+    if(!res.data.session)return setErr('#aErr','Account creato, ma il server chiede la conferma email. Apri il link che ti è arrivato per email, poi accedi.')}
   else{res=await sb.auth.signInWithPassword({email,password:pw});
-    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/invalid|credentials/i.test(m)?'Nome utente o password non corretti':'Accesso non riuscito: '+m,'#aPass')}}
+    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/invalid|credentials/i.test(m)?'Email o password non corretti':/confirm/i.test(m)?'Conferma prima la tua email col link che ti è arrivato':'Accesso non riuscito: '+m,'#aPass')}}
+  try{localStorage.setItem('ml_lastemail',email)}catch(e){}
   setErr('#aErr','Caricamento dei dati…');
   if(!await cSync())return setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.');
-  setErr('#aErr','');cEnsureUser(u,res.data.user,n,biz);login(u)}
+  setErr('#aErr','');login(cClaim(res.data.user,n,biz))}
+/* nome utente unico: se è già di un altro account, aggiunge un numero */
+function cClaim(user,name,biz){
+  const u=cUser(user);
+    if(!S.users[u]||!S.users[u].uid){const old=S.users[u]||{};S.users[u]={...old,name:name||(user.user_metadata&&user.user_metadata.name)||old.name||u,bio:old.bio||'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))}}
+  S.users[u].uid=user.id;return u}
 function cloudLogout(){cReady=false;try{sb.auth.signOut()}catch(e){}if(cRT){try{sb.removeChannel(cRT)}catch(e){}cRT=null}}
 async function cloudBoot(){
-  $('#demoBtn').closest('.demo').hidden=true;const rb=$('#resetBtn');if(rb)rb.hidden=true;
+  $('#demoBtn').closest('.demo').hidden=true;$('#emailRow').hidden=false;$('#invRow').hidden=false;setMode(reg);try{const le=localStorage.getItem('ml_lastemail');if(le)$('#aEmail').value=le}catch(e){}const rb=$('#resetBtn');if(rb)rb.hidden=true;
   sb=window.supabase.createClient(window.ML_SB.url,window.ML_SB.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ml_auth'}});
   const{data}=await sb.auth.getSession();const sess=data&&data.session;
   if(!sess){S.me=null;$('#app').hidden=true;$('#auth').hidden=false;return}
   const u=cUser(sess.user),h=location.hash.slice(1);
   if(S.me===u&&S.users[u]){$('#auth').hidden=true;$('#app').hidden=false;go(h||'menu');cSync().then(ok=>{if(ok){cEnsureUser(u,sess.user);save();cRerender()}})}
-  else{$('#auth').hidden=false;setErr('#aErr','Caricamento dei dati…');if(await cSync()){setErr('#aErr','');cEnsureUser(u,sess.user);login(u)}else setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.')}
+  else{$('#auth').hidden=false;setErr('#aErr','Caricamento dei dati…');if(await cSync()){setErr('#aErr','');login(cClaim(sess.user))}else setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.')}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cReady&&me())cSync().then(()=>cRerender())});
   window.addEventListener('online',()=>{if(cReady&&me()){cSync().then(()=>cRerender())}});
 }
