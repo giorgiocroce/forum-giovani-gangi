@@ -17,6 +17,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script>window.FGG_PWA=1</script>
+<script src="supabase.js"></script>
+<script>window.ML_SB={"url": "https://txtopkfkwgncnsputwwx.supabase.co", "key": "sb_publishable_Y-cnDgNfV3p-Goj0JE8RCw_xBmWXh00"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -728,6 +730,7 @@ main.isconv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
 {
 'use strict';
 const PWA=!!window.FGG_PWA;
+const CLOUD=!!(PWA&&window.ML_SB&&window.ML_SB.url&&window.supabase&&window.supabase.createClient);
 const MARK='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxjaXJjbGUgY3g9IjUwIiBjeT0iMTciIHI9IjguNSIgZmlsbD0iI2ZmYmUwMCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxMyI+PHBhdGggZD0iTTE0IDgwIDMyIDM0IDUwIDY0IiBzdHJva2U9IiMwMGIwMDAiLz48cGF0aCBkPSJNNTAgNjQgNjggMzQgODYgODAiIHN0cm9rZT0iIzAwNmJkZCIvPjwvZz48bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVG8yWldVd01XUmxOeTFsWkRjekxUUXpaalF0T1RZNVpDMWtOelV4TnpnNU9EQTFNekFBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YU9NNWFMTHpST1VmZzJqUlpJQU5HTUFBQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRG94WkdFM1ptWTFOUzFpWkdObUxUUTRZMlF0WVRCa01pMDBOREV5Wm1NMU56UTVaVGxzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9lVGR2N3ZPNmJqUUo5ZDNJK29zTWxnQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdnUmhyRExKaDBYOHdRNFk2OXdqQTVxNmIvcXFGYkJNc1JnL3VzS2dYOXpwYWtabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YU9jbFBmenFBTitNNGJMU2hPN2ttaE1BQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJQjdtbEU1U2FQbExpMXVrMlB6YVY1UGFtWnFabU5JNmRTWjJLY1ZSRkZVVVpHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUUZmWm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPalpsWlRBeFpHVTNMV1ZrTnpNdE5ETm1OQzA1Tmpsa0xXUTNOVEUzT0RrNE1EVXpNQzlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakUyWXpRd01Ea3hMVGsxTVRRdE5HRmtaaTA1T0RBNExURm1ZbVF3TnpGbU5qRmpZM0pqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQkdHc01zbUhSZnpCRGhqcjNDTURtcnB2K3FvVnNFeXhHRCs2d3FCZjNPbHFKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ0J1amswSnNWK0ZMWitUOG9RSXhaZmI2UzR6OWoyUVpTZFNRcTNLUGd0NGlpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdneVlOWk9BTUZmSWkvUXJ0SnlieUt4dWxkRjdkbFBuckZLQkMvNEJuUXVwTjBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUh2RllNSWFMQ3hZSDdwMWVNUFQ3NHUxbG5yTjVzbzA1a2lJdVhsd0NwKzBvWlRwT0EvVW42UnAxT3d5N1FxVjl4N2tac0NMcEhSVWRNNE5QUDFpVFpNPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPg==';
 /* ================= UTIL ================= */
 const $=s=>document.querySelector(s);
@@ -834,7 +837,7 @@ const postCount=u=>S.posts.filter(p=>p.author===u).length;
 const medalOf=u=>{const n=postCount(u);return MEDALS.find(m=>n>=m.min)||null};
 const medalSVG=(m,lbl)=>`<svg class="md" viewBox="0 0 24 24" ${lbl?`role="img" aria-label="Medaglia ${m.l}"`:'aria-hidden="true"'}><path d="M7 1h4l2 7H9z" fill="#006bdd"/><path d="M13 1h4l-2 7h-4z" fill="#00b000"/><circle cx="12" cy="15" r="7.5" fill="${m.c}"/><circle cx="12" cy="15" r="5.3" fill="${m.c2}"/><path d="m12 11.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="${m.c}"/></svg>`;
 const medalTag=u=>{const m=medalOf(u);return m?medalSVG(m,true):''};
-const KEY='fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=3;
+const KEY=CLOUD?'ml_cloud_v1':'fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=3;
 /* tratti arrotondati come nel logo, da usare come decorazione */
 const PIPES=(c,o)=>`<g fill="none" stroke="${c}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"><path d="M170 120 250 10 310 90 360 30 440 130"/><path d="M-40 380 40 270 100 350 150 300 230 400"/></g><circle cx="300" cy="-10" r="40" fill="${c}" opacity="${o}"/>`;
 
@@ -1069,6 +1072,7 @@ function load(){
 }
 let S=load()||seed();
 function save(){
+  if(CLOUD)cloudPush();
   try{localStorage.setItem(KEY,JSON.stringify(S));return true}
   catch(e){toast(e&&e.name==='QuotaExceededError'?'Memoria piena: elimina qualche foto e riprova':'Impossibile salvare su questo dispositivo');return false}
 }
@@ -1110,6 +1114,7 @@ $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)re
   if(!/^[a-z0-9._]{3,20}$/.test(u))return setErr('#aErr','Nome utente: 3-20 caratteri tra lettere, numeri, punto e trattino basso','#aUser');
   if(pw.length<6)return setErr('#aErr','La password deve avere almeno 6 caratteri','#aPass');
   busy=true;$('#aBtn').disabled=true;
+  if(CLOUD){try{await cloudAuth(reg,u,pw,n,$('#aBiz').checked)}finally{busy=false;$('#aBtn').disabled=false}return}
   try{
     const h=await hashPw(u,pw);
     if(reg){
@@ -1125,7 +1130,7 @@ $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)re
 });
 $('#demoBtn').onclick=()=>login('demo');
 function login(u){if(!S.users[u]&&u==='demo')S.users.demo=seed().users.demo;S.me=u;save();try{localStorage.setItem('fgg_lastuser',u)}catch(e){}$('#aPass').value='';setErr('#aErr','');$('#auth').hidden=true;$('#app').hidden=false;go('menu');}
-function logout(){S.me=null;save();closeSheet(true);$('#app').hidden=true;$('#auth').hidden=false;setMode(false)}
+function logout(){if(CLOUD)cloudLogout();S.me=null;save();closeSheet(true);$('#app').hidden=true;$('#auth').hidden=false;setMode(false)}
 
 /* ================= POST RENDER ================= */
 function cover(p){
@@ -2272,8 +2277,90 @@ if(PWA){
     const f=document.createElement('link');f.rel='icon';f.href=MARK;document.head.appendChild(f);}catch(e){}
 }
 
+
+/* ================= CLOUD (Supabase): dati condivisi tra tutti gli utenti ================= */
+const SH_ARR=['posts','acts','jobs','apps','matches','seeks','rides','notices','msgs','orders','places','chats','moments'];
+const SH_MAP=['users','wallet','saved'];
+const DOM='@madonielink.app';
+let sb=null,cReady=false,cTimer=null,cBusy=false,cAgain=false,cRT=null,cDirty=false;
+const snap=new Map(),ordOf=new Map();
+function cItems(st){const out=new Map();
+  SH_ARR.forEach(c=>{(Array.isArray(st[c])?st[c]:[]).forEach(x=>{if(!x||typeof x!=='object')return;if(!x.id)x.id=uid();out.set(c+'|'+x.id,{coll:c,id:String(x.id),data:x})})});
+  SH_MAP.forEach(c=>{const m=st[c]&&typeof st[c]==='object'?st[c]:{};Object.keys(m).forEach(k=>{let d=m[k];if(c==='users'&&d&&(d.hash||d.plain)){d={...d};delete d.hash;delete d.plain}out.set(c+'|'+k,{coll:c,id:k,data:d})})});
+  return out}
+function cSetLocal(c,id,d){
+  if(SH_MAP.includes(c)){S[c]=S[c]||{};if(d===undefined)delete S[c][id];else S[c][id]=d;return}
+  if(!SH_ARR.includes(c))return;S[c]=Array.isArray(S[c])?S[c]:[];const i=S[c].findIndex(x=>String(x.id)===id);
+  if(d===undefined){if(i>=0)S[c].splice(i,1)}else if(i>=0)S[c][i]=d;else S[c].push(d)}
+function cPushSoon(){cDirty=true;clearTimeout(cTimer);cTimer=setTimeout(cFlush,350)}
+function cloudPush(){if(!sb)return;if(cReady)cPushSoon();else cDirty=true}
+async function cFlush(){
+  if(!cReady||!sb)return;if(cBusy){cAgain=true;return}cBusy=true;cDirty=false;
+  try{
+    const cur=cItems(S),up=[],del=[];let o=Date.now();
+    cur.forEach((r,k)=>{const j=JSON.stringify(r.data);if(snap.get(k)!==j){if(!ordOf.has(k))ordOf.set(k,o++);up.push({coll:r.coll,id:r.id,data:r.data,ord:ordOf.get(k),_k:k,_j:j})}});
+    snap.forEach((j,k)=>{if(!cur.has(k))del.push(k)});
+    for(let i=0;i<up.length;i+=200){const part=up.slice(i,i+200);
+      const{error}=await sb.from('items').upsert(part.map(({_k,_j,...r})=>r));if(error)throw error;
+      part.forEach(r=>snap.set(r._k,r._j))}
+    for(const k of del){const[c,...rest]=k.split('|'),id=rest.join('|');
+      const{error}=await sb.from('items').delete().eq('coll',c).eq('id',id);if(error)throw error;snap.delete(k);ordOf.delete(k)}
+  }catch(e){console.warn('sync',e);cDirty=true;setTimeout(cPushSoon,5000);if(navigator.onLine!==false)toast('Sincronizzazione non riuscita, riprovo tra poco')}
+  finally{cBusy=false;if(cAgain){cAgain=false;cPushSoon()}}
+}
+async function cPull(){
+  const rows=[];for(let f=0;;f+=1000){const{data,error}=await sb.from('items').select('coll,id,data,ord').order('ord').order('id').range(f,f+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+  if(!rows.length){
+    const sd=seed();if(sd.users.demo)sd.users.demo.name='Account demo';
+    SH_ARR.forEach(c=>S[c]=sd[c]||[]);SH_MAP.forEach(c=>S[c]=sd[c]||{});
+    snap.clear();ordOf.clear();let o=0;cItems(S).forEach((r,k)=>ordOf.set(k,o++));
+    return true}
+  const keepMine=cDirty?cItems(S):null;
+  SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();
+  rows.forEach(r=>{const k=r.coll+'|'+r.id;cSetLocal(r.coll,r.id,r.data);snap.set(k,JSON.stringify(r.data));ordOf.set(k,r.ord)});
+  if(keepMine)keepMine.forEach((r,k)=>{const j=JSON.stringify(r.data);if(snap.get(k)!==j)cSetLocal(r.coll,r.id,r.data)});
+  return !!keepMine}
+let rTimer;
+function cRerender(){clearTimeout(rTimer);rTimer=setTimeout(()=>{if(!me()||openS)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#main').contains(a))return;render(true)},250)}
+function cLive(){
+  if(cRT)return;
+  cRT=sb.channel('items-live').on('postgres_changes',{event:'*',schema:'public',table:'items'},p=>{
+    const r=p.eventType==='DELETE'?p.old:p.new;if(!r||!r.coll)return;const k=r.coll+'|'+r.id;
+    if(p.eventType==='DELETE'){if(!snap.has(k))return;snap.delete(k);ordOf.delete(k);cSetLocal(r.coll,r.id,undefined)}
+    else{const j=JSON.stringify(r.data);if(snap.get(k)===j)return;snap.set(k,j);ordOf.set(k,r.ord);cSetLocal(r.coll,r.id,r.data)}
+    try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cRerender()}).subscribe()}
+async function cSync(){
+  try{const push=await cPull();cReady=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(push)cFlush();cLive();return true}
+  catch(e){console.warn('pull',e);return false}}
+function cEnsureUser(u,user,name,biz){
+  if(!S.users[u]){S.users[u]={name:name||(user.user_metadata&&user.user_metadata.name)||u,bio:'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))};}
+  S.users[u].uid=user.id}
+const cUser=user=>((user.user_metadata&&user.user_metadata.username)||(user.email||'').split('@')[0]).toLowerCase();
+async function cloudAuth(isReg,u,pw,n,biz){
+  const email=u+DOM;let res;
+  if(isReg){res=await sb.auth.signUp({email,password:pw,options:{data:{username:u,name:n,biz:!!biz}}});
+    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/already|registered|exists/i.test(m)?'Questo nome utente è già preso':/password/i.test(m)?'Password troppo debole: usa almeno 6 caratteri':'Registrazione non riuscita: '+m,'#aUser')}
+    if(!res.data.session)return setErr('#aErr','Account creato, ma il server chiede la conferma email. Avvisa l\'amministratore.')}
+  else{res=await sb.auth.signInWithPassword({email,password:pw});
+    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/invalid|credentials/i.test(m)?'Nome utente o password non corretti':'Accesso non riuscito: '+m,'#aPass')}}
+  setErr('#aErr','Caricamento dei dati…');
+  if(!await cSync())return setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.');
+  setErr('#aErr','');cEnsureUser(u,res.data.user,n,biz);login(u)}
+function cloudLogout(){cReady=false;try{sb.auth.signOut()}catch(e){}if(cRT){try{sb.removeChannel(cRT)}catch(e){}cRT=null}}
+async function cloudBoot(){
+  $('#demoBtn').closest('.demo').hidden=true;const rb=$('#resetBtn');if(rb)rb.hidden=true;
+  sb=window.supabase.createClient(window.ML_SB.url,window.ML_SB.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ml_auth'}});
+  const{data}=await sb.auth.getSession();const sess=data&&data.session;
+  if(!sess){S.me=null;$('#app').hidden=true;$('#auth').hidden=false;return}
+  const u=cUser(sess.user),h=location.hash.slice(1);
+  if(S.me===u&&S.users[u]){$('#auth').hidden=true;$('#app').hidden=false;go(h||'menu');cSync().then(ok=>{if(ok){cEnsureUser(u,sess.user);save();cRerender()}})}
+  else{$('#auth').hidden=false;setErr('#aErr','Caricamento dei dati…');if(await cSync()){setErr('#aErr','');cEnsureUser(u,sess.user);login(u)}else setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.')}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cReady&&me())cSync().then(()=>cRerender())});
+  window.addEventListener('online',()=>{if(cReady&&me()){cSync().then(()=>cRerender())}});
+}
+
 /* ================= BOOT ================= */
-if(me()){$('#auth').hidden=true;$('#app').hidden=false;const h=location.hash.slice(1);go(h||'menu')}
+if(CLOUD)cloudBoot();else if(me()){$('#auth').hidden=true;$('#app').hidden=false;const h=location.hash.slice(1);go(h||'menu')}
 }
 </script>
 
