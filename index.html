@@ -578,8 +578,6 @@ main.isconv{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
       <input id="aInv" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Te lo dà chi ti ha invitato"></div>
       <label class="check" for="aBiz"><input type="checkbox" id="aBiz">Account business (attività, associazione o ente)</label>
     </div>
-    <div id="emailRow" hidden><label for="aEmail">Email</label>
-    <input id="aEmail" type="email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" placeholder="nome@esempio.it" aria-describedby="aErr"></div>
     <label for="aUser" id="aUserL">Nome utente</label>
     <input id="aUser" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="21" placeholder="@nomeutente" aria-describedby="aErr">
     <label for="aPass">Password</label>
@@ -1106,7 +1104,7 @@ document.documentElement.lang='it';
 
 /* ================= AUTH ================= */
 let reg=false;
-function setMode(r,focus){reg=r;if(CLOUD){$('#aUserL').hidden=$('#aUser').hidden=!r;$('#aEmail').autocomplete=r?'email':'username'}$('#tLogin').setAttribute('aria-selected',!r);$('#tReg').setAttribute('aria-selected',r);$('#regOnly').hidden=!r;$('#aBtn').textContent=r?'Crea account':'Entra';setErr('#aErr','');$('#aPass').autocomplete=r?'new-password':'current-password';if(focus)(r?$('#aName'):$('#aUser')).focus()}
+function setMode(r,focus){reg=r;$('#tLogin').setAttribute('aria-selected',!r);$('#tReg').setAttribute('aria-selected',r);$('#regOnly').hidden=!r;$('#aBtn').textContent=r?'Crea account':'Entra';setErr('#aErr','');$('#aPass').autocomplete=r?'new-password':'current-password';if(focus)(r?$('#aName'):$('#aUser')).focus()}
 $('#tLogin').onclick=()=>setMode(false,true);$('#tReg').onclick=()=>setMode(true,true);
 $('#pwEye').onclick=()=>{const i=$('#aPass'),show=i.type==='password';i.type=show?'text':'password';$('#pwEye').innerHTML=ic(show?P.eyeoff:P.eye);$('#pwEye').setAttribute('aria-pressed',show);$('#pwEye').setAttribute('aria-label',show?'Nascondi password':'Mostra password')};
 function setErr(sel,msg,field){$(sel).textContent=msg;$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(field){const f=$(field);f.setAttribute('aria-invalid','true');f.focus()}return false}
@@ -1114,10 +1112,9 @@ try{const lu=localStorage.getItem('fgg_lastuser');if(lu)$('#aUser').value=lu}cat
 let busy=false;
 $('#authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
   const u=$('#aUser').value.trim().replace(/^@/,'').toLowerCase(),pw=$('#aPass').value,n=$('#aName').value.trim().replace(/\s+/g,' ');
-  if(CLOUD){const em=$('#aEmail').value.trim().toLowerCase();
+  if(CLOUD){const em=u+'@utenti.madonielink.app';
     if(reg&&n.length<2)return setErr('#aErr','Inserisci nome e cognome','#aName');
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))return setErr('#aErr','Inserisci un indirizzo email valido','#aEmail');
-    if(reg&&!/^[a-z0-9._]{3,20}$/.test(u))return setErr('#aErr','Nome utente: 3-20 caratteri tra lettere, numeri, punto e trattino basso','#aUser');
+    if(!/^[a-z0-9._]{3,20}$/.test(u))return setErr('#aErr','Nome utente: 3-20 caratteri tra lettere, numeri, punto e trattino basso','#aUser');
     if(pw.length<6)return setErr('#aErr','La password deve avere almeno 6 caratteri','#aPass');
     const inv=$('#aInv').value.trim().toUpperCase();if(reg&&!inv)return setErr('#aErr','Inserisci il codice d\'invito','#aInv');
     busy=true;$('#aBtn').disabled=true;try{await cloudAuth(reg,u,pw,n,$('#aBiz').checked,em,inv)}finally{busy=false;$('#aBtn').disabled=false}return}
@@ -2355,17 +2352,13 @@ function cEnsureUser(u,user,name,biz){
   if(!S.users[u]){S.users[u]={name:name||(user.user_metadata&&user.user_metadata.name)||u,bio:'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))};}
   S.users[u].uid=user.id}
 const cUser=user=>((user.user_metadata&&user.user_metadata.username)||(user.email||'').split('@')[0].replace(/[^a-z0-9._]/gi,'')).toLowerCase().slice(0,20);
-async function cloudAuth(isReg,u,pw,n,biz,email,inv){let res;
+async function cloudAuth(isReg,u,pw,n,biz,email,inv){
   if(isReg){
-    const ci=await sb.rpc('check_invite',{code:inv});if(ci.error)return setErr('#aErr','Non riesco a contattare il server, riprova tra poco');
-    if(!ci.data)return setErr('#aErr','Codice d\'invito non valido','#aInv');
-    const un=await sb.from('usernames').select('username').eq('username',u).maybeSingle();if(un.data)return setErr('#aErr','Questo nome utente è già preso','#aUser');
-    res=await sb.auth.signUp({email,password:pw,options:{data:{username:u,name:n,biz:!!biz,invite:inv}}});
-    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/already|registered|exists/i.test(m)?'Esiste già un account con questa email: usa Accedi':/database error/i.test(m)?'Registrazione rifiutata: controlla codice d\'invito e nome utente':/password/i.test(m)?'Password troppo debole: usa almeno 6 caratteri':/email/i.test(m)?'Indirizzo email non accettato, prova con un altro':'Registrazione non riuscita: '+m,/email|already|registered|exists/i.test(m)?'#aEmail':'#aPass')}
-    if(!res.data.session)return setErr('#aErr','Account creato, ma il server chiede la conferma email. Apri il link che ti è arrivato per email, poi accedi.')}
-  else{res=await sb.auth.signInWithPassword({email,password:pw});
-    if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/invalid|credentials/i.test(m)?'Email o password non corretti':/confirm/i.test(m)?'Conferma prima la tua email col link che ti è arrivato':'Accesso non riuscito: '+m,'#aPass')}}
-  try{localStorage.setItem('ml_lastemail',email)}catch(e){}
+    const r=await sb.rpc('ml_register',{username:u,password:pw,name:n,biz:!!biz,invite:inv});
+    if(r.error){const m=String(r.error.message||'');return /ML_USERNAME_TAKEN/.test(m)?setErr('#aErr','Questo nome utente è già preso','#aUser'):/ML_BAD_INVITE/.test(m)?setErr('#aErr','Codice d\'invito non valido','#aInv'):/ML_WEAK/.test(m)?setErr('#aErr','La password deve avere almeno 6 caratteri','#aPass'):/ML_BAD_NAME/.test(m)?setErr('#aErr','Inserisci nome e cognome','#aName'):/ML_BAD_USERNAME/.test(m)?setErr('#aErr','Nome utente: 3-20 caratteri tra lettere, numeri, punto e trattino basso','#aUser'):setErr('#aErr','Registrazione non riuscita: '+m)}}
+  const res=await sb.auth.signInWithPassword({email,password:pw});
+  if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/invalid|credentials/i.test(m)?'Nome utente o password non corretti':'Accesso non riuscito: '+m,'#aPass')}
+  try{localStorage.setItem('fgg_lastuser',u)}catch(e){}
   setErr('#aErr','Caricamento dei dati…');
   if(!await cSync())return setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.');
   setErr('#aErr','');login(cClaim(res.data.user,n,biz))}
@@ -2376,7 +2369,7 @@ function cClaim(user,name,biz){
   S.users[u].uid=user.id;return u}
 function cloudLogout(){cReady=false;try{sb.auth.signOut()}catch(e){}if(cRT){try{sb.removeChannel(cRT)}catch(e){}cRT=null}}
 async function cloudBoot(){
-  $('#demoBtn').closest('.demo').hidden=true;$('#emailRow').hidden=false;$('#invRow').hidden=false;setMode(reg);try{const le=localStorage.getItem('ml_lastemail');if(le)$('#aEmail').value=le}catch(e){}const rb=$('#resetBtn');if(rb)rb.hidden=true;
+  $('#demoBtn').closest('.demo').hidden=true;$('#invRow').hidden=false;setMode(reg);const rb=$('#resetBtn');if(rb)rb.hidden=true;
   sb=window.supabase.createClient(window.ML_SB.url,window.ML_SB.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ml_auth'}});
   const{data}=await sb.auth.getSession();const sess=data&&data.session;
   if(!sess){S.me=null;$('#app').hidden=true;$('#auth').hidden=false;return}
