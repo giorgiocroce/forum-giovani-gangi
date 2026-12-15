@@ -2346,8 +2346,9 @@ function cLive(){
     else{const j=JSON.stringify(r.data);if(snap.get(k)===j)return;snap.set(k,j);ordOf.set(k,r.ord);cSetLocal(r.coll,r.id,r.data)}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cRerender()}).subscribe()}
 async function cSync(){
-  try{const push=await cPull();cReady=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(push)cFlush();cLive();return true}
-  catch(e){console.warn('pull',e);return false}}
+  try{const push=await cPull();cReady=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(push)cFlush();try{cLive()}catch(e){console.warn('live',e)}return true}
+  catch(e){console.warn('pull',e);cErr=String((e&&(e.message||e.error_description||e.hint))||e)+(e&&e.code?' ['+e.code+']':'');return false}}
+let cErr='';
 function cEnsureUser(u,user,name,biz){
   if(!S.users[u]){S.users[u]={name:name||(user.user_metadata&&user.user_metadata.name)||u,bio:'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))};}
   S.users[u].uid=user.id}
@@ -2360,7 +2361,7 @@ async function cloudAuth(isReg,u,pw,n,biz,email,inv){
   if(res.error){const m=String(res.error.message||'');return setErr('#aErr',/invalid|credentials/i.test(m)?'Nome utente o password non corretti':'Accesso non riuscito: '+m,'#aPass')}
   try{localStorage.setItem('fgg_lastuser',u)}catch(e){}
   setErr('#aErr','Caricamento dei dati…');
-  if(!await cSync())return setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.');
+  if(!await cSync())return setErr('#aErr','Non riesco a scaricare i dati. Dettaglio: '+cErr);
   setErr('#aErr','');login(cClaim(res.data.user,n,biz))}
 /* nome utente unico: se è già di un altro account, aggiunge un numero */
 function cClaim(user,name,biz){
@@ -2375,7 +2376,7 @@ async function cloudBoot(){
   if(!sess){S.me=null;$('#app').hidden=true;$('#auth').hidden=false;return}
   const u=cUser(sess.user),h=location.hash.slice(1);
   if(S.me===u&&S.users[u]){$('#auth').hidden=true;$('#app').hidden=false;go(h||'menu');cSync().then(ok=>{if(ok){cEnsureUser(u,sess.user);save();cRerender()}})}
-  else{$('#auth').hidden=false;setErr('#aErr','Caricamento dei dati…');if(await cSync()){setErr('#aErr','');login(cClaim(sess.user))}else setErr('#aErr','Non riesco a scaricare i dati. Controlla la connessione e riprova.')}
+  else{$('#auth').hidden=false;setErr('#aErr','Caricamento dei dati…');if(await cSync()){setErr('#aErr','');login(cClaim(sess.user))}else setErr('#aErr','Non riesco a scaricare i dati. Dettaglio: '+cErr)}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cReady&&me())cSync().then(()=>cRerender())});
   window.addEventListener('online',()=>{if(cReady&&me()){cSync().then(()=>cRerender())}});
 }
