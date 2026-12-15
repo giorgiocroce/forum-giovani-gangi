@@ -2324,13 +2324,7 @@ async function cFlush(){
 }
 async function cPull(){
   const rows=[];for(let f=0;;f+=1000){const{data,error}=await sb.from('items').select('coll,id,data,ord').order('ord').order('id').range(f,f+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
-  if(!rows.length){
-    const uidNow=(await sb.auth.getUser()).data.user?.id,ad=await sb.from('admins').select('uid').eq('uid',uidNow||'').maybeSingle();
-    if(!ad.data){SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();return false}
-    const sd=seed();if(sd.users.demo)sd.users.demo.name='Account demo';
-    SH_ARR.forEach(c=>S[c]=sd[c]||[]);SH_MAP.forEach(c=>S[c]=sd[c]||{});
-    snap.clear();ordOf.clear();let o=0;cItems(S).forEach((r,k)=>ordOf.set(k,o++));
-    return true}
+  if(!rows.length){SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();return false}
   const keepMine=cDirty?cItems(S):null;
   SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();
   rows.forEach(r=>{const k=r.coll+'|'+r.id;cSetLocal(r.coll,r.id,r.data);snap.set(k,JSON.stringify(r.data));ordOf.set(k,r.ord)});
@@ -2369,7 +2363,7 @@ function cClaim(user,name,biz){
     if(!S.users[u]||!S.users[u].uid){const old=S.users[u]||{};S.users[u]={...old,name:name||(user.user_metadata&&user.user_metadata.name)||old.name||u,bio:old.bio||'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))}}
   S.users[u].uid=user.id;return u}
 function cloudLogout(){cReady=false;try{sb.auth.signOut()}catch(e){}if(cRT){try{sb.removeChannel(cRT)}catch(e){}cRT=null}}
-async function cloudBoot(){
+async function cloudBoot(){document.head.insertAdjacentHTML('beforeend','<style>.sample{display:none!important}</style>');
   $('#demoBtn').closest('.demo').hidden=true;$('#invRow').hidden=false;setMode(reg);const rb=$('#resetBtn');if(rb)rb.hidden=true;
   sb=window.supabase.createClient(window.ML_SB.url,window.ML_SB.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ml_auth'}});
   const{data}=await sb.auth.getSession();const sess=data&&data.session;
