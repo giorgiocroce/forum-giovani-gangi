@@ -1518,7 +1518,7 @@ function coHTML(){
   ${free?'':`<span class="lab">Pagamento</span><div class="paym" role="radiogroup" aria-label="Metodo di pagamento"><button type="button" role="radio" data-g="pay" data-id="card" aria-checked="${PAY==='card'}">${ic(P.card)}<span>Carta di prova •••• 4242<small>Pagamento simulato: nessun addebito</small></span></button>${d.onsite?`<button type="button" role="radio" data-g="pay" data-id="site" aria-checked="${PAY==='site'}">${ic(P.cash)}<span>${d.kind==='ordine'?'Paga al ritiro o alla consegna':'Paga sul posto'}<small>Contanti o carta</small></span></button>`:''}</div>`}
   <div style="height:14px"></div><button type="button" class="btn" data-g="pay-go" id="payBtn">${free||PAY==='site'?'Conferma':'Paga '+eur(d.total)}</button>
   ${d.back?'<div style="height:8px"></div><button type="button" class="btn ghost" data-g="co-back">Indietro</button>':''}
-  <p class="sample" style="padding-top:14px">Bozza dimostrativa: nessun pagamento reale e nessun dato di carta richiesto.</p>`;
+  <p class="sample keep" style="padding-top:14px">Bozza dimostrativa: nessun pagamento reale e nessun dato di carta richiesto.</p>`;
 }
 function checkout(d){DR=d;PAY='card';setGen('Riepilogo',coHTML())}
 function payGo(btn){
@@ -1541,7 +1541,7 @@ function okHTML(o,view){
   ${off?'':qr(o.code)}<div class="code">${esc(o.code)}</div><p class="hint">${off?'Prenotazione annullata.':o.kind==='ordine'?'Mostra il codice al ritiro o alla consegna.':'Mostra il codice all\'arrivo.'}</p>
   <div class="sum" style="text-align:left"><div class="r"><span>Stato</span><span>${esc(o.st)}</span></div><div class="r"><span>Totale</span><span>${o.total?eur(o.total):'Gratis'}</span></div></div></div>
   ${view?(!off&&(!o.date||(o.end||o.date)>=today())?`<button type="button" class="btn danger" data-g="ocancel" data-id="${o.id}">Annulla</button>`:''):`<button type="button" class="btn" data-g="toorders">Vedi le mie prenotazioni</button><div style="height:8px"></div><button type="button" class="btn ghost" data-g="close">Chiudi</button>`}
-  <p class="sample" style="padding-top:14px">Bozza dimostrativa: la struttura non riceve ancora la richiesta.</p>`;
+  <p class="sample keep" style="padding-top:14px">Bozza dimostrativa: la struttura non riceve ancora la richiesta.</p>`;
 }
 function myOrders(){
   const m=me(),O=S.orders.filter(o=>o.u===m).sort((a,b)=>b.ts-a.ts),t=today();
@@ -2363,7 +2363,7 @@ function cClaim(user,name,biz){
     if(!S.users[u]||!S.users[u].uid){const old=S.users[u]||{};S.users[u]={...old,name:name||(user.user_metadata&&user.user_metadata.name)||old.name||u,bio:old.bio||'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))}}
   S.users[u].uid=user.id;return u}
 function cloudLogout(){cReady=false;try{sb.auth.signOut()}catch(e){}if(cRT){try{sb.removeChannel(cRT)}catch(e){}cRT=null}}
-async function cloudBoot(){document.head.insertAdjacentHTML('beforeend','<style>.sample{display:none!important}</style>');
+async function cloudBoot(){document.head.insertAdjacentHTML('beforeend','<style>.sample:not(.keep){display:none!important}</style>');
   $('#demoBtn').closest('.demo').hidden=true;$('#invRow').hidden=false;setMode(reg);const rb=$('#resetBtn');if(rb)rb.hidden=true;
   sb=window.supabase.createClient(window.ML_SB.url,window.ML_SB.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ml_auth'}});
   const{data}=await sb.auth.getSession();const sess=data&&data.session;
