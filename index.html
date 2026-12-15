@@ -839,7 +839,7 @@ const postCount=u=>S.posts.filter(p=>p.author===u).length;
 const medalOf=u=>{const n=postCount(u);return MEDALS.find(m=>n>=m.min)||null};
 const medalSVG=(m,lbl)=>`<svg class="md" viewBox="0 0 24 24" ${lbl?`role="img" aria-label="Medaglia ${m.l}"`:'aria-hidden="true"'}><path d="M7 1h4l2 7H9z" fill="#006bdd"/><path d="M13 1h4l-2 7h-4z" fill="#00b000"/><circle cx="12" cy="15" r="7.5" fill="${m.c}"/><circle cx="12" cy="15" r="5.3" fill="${m.c2}"/><path d="m12 11.6 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="${m.c}"/></svg>`;
 const medalTag=u=>{const m=medalOf(u);return m?medalSVG(m,true):''};
-const KEY=CLOUD?'ml_cloud_v1':'fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=3;
+const KEY=CLOUD?'ml_cloud_v2':'fgg_v2',OLD_KEYS=['fgg_v1'],SCHEMA=3;
 /* tratti arrotondati come nel logo, da usare come decorazione */
 const PIPES=(c,o)=>`<g fill="none" stroke="${c}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"><path d="M170 120 250 10 310 90 360 30 440 130"/><path d="M-40 380 40 270 100 350 150 300 230 400"/></g><circle cx="300" cy="-10" r="40" fill="${c}" opacity="${o}"/>`;
 
@@ -2299,7 +2299,7 @@ function cSetLocal(c,id,d){
   if(!SH_ARR.includes(c))return;S[c]=Array.isArray(S[c])?S[c]:[];const i=S[c].findIndex(x=>String(x.id)===id);
   if(d===undefined){if(i>=0)S[c].splice(i,1)}else if(i>=0)S[c][i]=d;else S[c].push(d)}
 function cPushSoon(){cDirty=true;clearTimeout(cTimer);cTimer=setTimeout(cFlush,350)}
-function cloudPush(){if(!sb)return;if(cReady)cPushSoon();else cDirty=true}
+function cloudPush(){if(sb&&cReady)cPushSoon()}
 const cDenied=e=>/ML_|42501|row-level|permission/i.test((e&&(e.message||''))+' '+(e&&e.code||''));
 async function cFlush(){
   if(!cReady||!sb)return;if(cBusy){cAgain=true;return}cBusy=true;cDirty=false;
@@ -2325,11 +2325,9 @@ async function cFlush(){
 async function cPull(){
   const rows=[];for(let f=0;;f+=1000){const{data,error}=await sb.from('items').select('coll,id,data,ord').order('ord').order('id').range(f,f+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
   if(!rows.length){SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();return false}
-  const keepMine=cDirty?cItems(S):null;
   SH_ARR.forEach(c=>S[c]=[]);SH_MAP.forEach(c=>S[c]={});snap.clear();ordOf.clear();
   rows.forEach(r=>{const k=r.coll+'|'+r.id;cSetLocal(r.coll,r.id,r.data);snap.set(k,JSON.stringify(r.data));ordOf.set(k,r.ord)});
-  if(keepMine)keepMine.forEach((r,k)=>{const j=JSON.stringify(r.data);if(snap.get(k)!==j)cSetLocal(r.coll,r.id,r.data)});
-  return !!keepMine}
+  return false}
 let rTimer;
 function cRerender(){clearTimeout(rTimer);rTimer=setTimeout(()=>{if(!me()||openS)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#main').contains(a))return;render(true)},250)}
 function cLive(){
@@ -2339,8 +2337,26 @@ function cLive(){
     if(p.eventType==='DELETE'){if(!snap.has(k))return;snap.delete(k);ordOf.delete(k);cSetLocal(r.coll,r.id,undefined)}
     else{const j=JSON.stringify(r.data);if(snap.get(k)===j)return;snap.set(k,j);ordOf.set(k,r.ord);cSetLocal(r.coll,r.id,r.data)}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cRerender()}).subscribe()}
+const ID_F={posts:'author',jobs:'author',matches:'author',acts:'from',msgs:'from',chats:'owner',apps:'u',seeks:'u',rides:'u',notices:'u',moments:'u',orders:'u'};
+/* amministratore: elimina dal server i contenuti di esempio, cioè quelli che non appartengono a un account vero */
+async function cPurgeFake(){
+  try{
+    const uid=(await sb.auth.getUser()).data.user?.id;if(!uid)return;
+    const ad=await sb.from('admins').select('uid').eq('uid',uid).maybeSingle();if(!ad.data)return;
+    const un=await sb.from('usernames').select('username');if(un.error||!un.data||!un.data.length)return;
+    const real=new Set(un.data.map(x=>x.username)),bad={};
+    snap.forEach((j,k)=>{const[c,...r]=k.split('|'),id=r.join('|');let who;
+      if(['users','wallet','saved'].includes(c))who=id;else if(ID_F[c]){try{who=JSON.parse(j)[ID_F[c]]}catch(e){}}else who=null;
+      if(!who||!real.has(who))(bad[c]=bad[c]||[]).push(id)});
+    let n=0;
+    for(const c in bad){const ids=bad[c];for(let i=0;i<ids.length;i+=100){const part=ids.slice(i,i+100);
+      const{error}=await sb.from('items').delete().eq('coll',c).in('id',part);if(error){console.warn('purge',error);continue}
+      part.forEach(id=>{snap.delete(c+'|'+id);ordOf.delete(c+'|'+id);cSetLocal(c,id,undefined)});n+=part.length}}
+    if(n){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cRerender()}
+  }catch(e){console.warn('purge',e)}}
 async function cSync(){
-  try{const push=await cPull();cReady=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(push)cFlush();try{cLive()}catch(e){console.warn('live',e)}return true}
+  if(cReady&&cDirty){try{await cFlush()}catch(e){}}
+  try{const push=await cPull();cReady=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(push)cFlush();cPurgeFake();try{cLive()}catch(e){console.warn('live',e)}return true}
   catch(e){console.warn('pull',e);cErr=String((e&&(e.message||e.error_description||e.hint))||e)+(e&&e.code?' ['+e.code+']':'');return false}}
 let cErr='';
 function cEnsureUser(u,user,name,biz){
@@ -2363,7 +2379,7 @@ function cClaim(user,name,biz){
     if(!S.users[u]||!S.users[u].uid){const old=S.users[u]||{};S.users[u]={...old,name:name||(user.user_metadata&&user.user_metadata.name)||old.name||u,bio:old.bio||'',joined:Date.now(),biz:!!(biz||(user.user_metadata&&user.user_metadata.biz))}}
   S.users[u].uid=user.id;return u}
 function cloudLogout(){cReady=false;try{sb.auth.signOut()}catch(e){}if(cRT){try{sb.removeChannel(cRT)}catch(e){}cRT=null}}
-async function cloudBoot(){document.head.insertAdjacentHTML('beforeend','<style>.sample:not(.keep){display:none!important}</style>');
+async function cloudBoot(){try{localStorage.removeItem('ml_cloud_v1')}catch(e){}document.head.insertAdjacentHTML('beforeend','<style>.sample:not(.keep){display:none!important}</style>');
   $('#demoBtn').closest('.demo').hidden=true;$('#invRow').hidden=false;setMode(reg);const rb=$('#resetBtn');if(rb)rb.hidden=true;
   sb=window.supabase.createClient(window.ML_SB.url,window.ML_SB.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'ml_auth'}});
   const{data}=await sb.auth.getSession();const sess=data&&data.session;
