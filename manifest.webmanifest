@@ -1,7 +1,7 @@
 {
  "name": "MadonieLink",
  "short_name": "MadonieLink",
- "description": "Eventi, sport, food, lavoro, alloggi, trasporti, formazione e avvisi delle Madonie",
+ "description": "Eventi, sport, food e lavoro sulle Madonie",
  "id": "./",
  "start_url": "./",
  "scope": "./",
