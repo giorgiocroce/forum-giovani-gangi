@@ -2276,7 +2276,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me()&&!op
 
 /* ================= PWA ================= */
 if(PWA){
-  if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  if('serviceWorker' in navigator)window.addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})});
 }else{
   try{const mf={name:'MadonieLink',short_name:'MadonieLink',start_url:location.href.split('#')[0],display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',lang:'it',icons:[{src:MARK,sizes:'any',type:'image/svg+xml'}]};
     const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(mf));document.head.appendChild(l);
